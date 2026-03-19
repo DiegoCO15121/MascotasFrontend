@@ -1,0 +1,67 @@
+import React from "react";
+import {
+  type Control,
+  type FieldValues,
+  type Path,
+  useController,
+} from "react-hook-form";
+import { View } from "react-native";
+import {
+  FormControl,
+  FormControlError,
+  FormControlErrorText,
+  FormControlLabel,
+  FormControlLabelText,
+} from "../gluestack/form-control";
+import { Input, InputField } from "../gluestack/input";
+
+export type InputFormProps<T extends FieldValues> = {
+  label: string;
+  placeholder: string;
+  name: Path<T>;
+  control: Control<T>;
+  isInvalid: boolean;
+  type?: "text" | "password";
+  required?: string;
+  validate?: (password: string) => string | true;
+};
+
+export default function InputForm<T extends FieldValues>({
+  label,
+  type,
+  placeholder,
+  control,
+  name,
+  isInvalid,
+  required,
+  validate,
+}: InputFormProps<T>) {
+  const {
+    field: { value, onChange },
+    fieldState: { error },
+  } = useController({ name, control, rules: { required, validate } });
+  return (
+    <FormControl isInvalid={isInvalid}>
+      <View className="gap-y-1">
+        <FormControlLabel>
+          <FormControlLabelText className="text-slate-500">
+            {label}
+          </FormControlLabelText>
+        </FormControlLabel>
+
+        <Input>
+          <InputField
+            type={type}
+            placeholder={placeholder}
+            value={value}
+            onChangeText={onChange}
+          />
+        </Input>
+
+        <FormControlError>
+          <FormControlErrorText>{error?.message}</FormControlErrorText>
+        </FormControlError>
+      </View>
+    </FormControl>
+  );
+}
