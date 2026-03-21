@@ -14,6 +14,7 @@ import {
   FormControlLabelText,
 } from "../gluestack/form-control";
 import { Input, InputField } from "../gluestack/input";
+import { Textarea, TextareaInput } from "../gluestack/textarea";
 
 export type InputFormProps<T extends FieldValues> = {
   label: string;
@@ -24,6 +25,7 @@ export type InputFormProps<T extends FieldValues> = {
   type?: "text" | "password";
   required?: string;
   validate?: (password: string) => string | true;
+  textArea?: boolean;
 };
 
 export default function InputForm<T extends FieldValues>({
@@ -35,6 +37,7 @@ export default function InputForm<T extends FieldValues>({
   isInvalid,
   required,
   validate,
+  textArea = false,
 }: InputFormProps<T>) {
   const {
     field: { value, onChange },
@@ -49,14 +52,28 @@ export default function InputForm<T extends FieldValues>({
           </FormControlLabelText>
         </FormControlLabel>
 
-        <Input>
-          <InputField
-            type={type}
-            placeholder={placeholder}
-            value={value}
-            onChangeText={onChange}
-          />
-        </Input>
+        {!textArea ? (
+          <>
+            <Input>
+              <InputField
+                type={type}
+                placeholder={placeholder}
+                value={value}
+                onChangeText={onChange}
+              />
+            </Input>
+          </>
+        ) : (
+          <>
+            <Textarea>
+              <TextareaInput
+                placeholder={placeholder}
+                onChangeText={onChange}
+                value={value}
+              />
+            </Textarea>
+          </>
+        )}
 
         <FormControlError>
           <FormControlErrorText>{error?.message}</FormControlErrorText>

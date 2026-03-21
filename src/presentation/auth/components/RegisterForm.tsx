@@ -1,30 +1,67 @@
+import { useImageField } from "@/shared/hooks/useImageField";
 import InputForm from "@/shared/ui/inputs/InputForm";
+import InputImage from "@/shared/ui/inputs/InputImage";
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useController, useForm } from "react-hook-form";
 import { View } from "react-native";
 
 export default function RegisterForm() {
   const [isInvalid, setIsInvalid] = useState(false);
-  const { control } = useForm();
+  const [isUser, setIsUser] = useState(true);
+  const [image, setImage] = useState("");
+  const {
+    control,
+    formState: { errors },
+  } = useForm();
+  const {
+    field: { onChange },
+  } = useController({ control, name: "" });
+  const { handlePickImage } = useImageField(setImage);
+
   return (
     <View className="gap-y-3">
-      <View className="h-30 w-40 bg-gray-300 rounded-lg"></View>
+      <InputImage onPress={handlePickImage} value={image} />
 
-      <InputForm
-        control={control}
-        name="firstName"
-        placeholder="Tu nombre"
-        label="Nombre"
-        isInvalid={isInvalid}
-      />
+      {/* <InputSelect /> */}
 
-      <InputForm
-        control={control}
-        name="lastName"
-        placeholder="Tus apellidos"
-        label="Apellidos"
-        isInvalid={isInvalid}
-      />
+      {isUser ? (
+        <>
+          <InputForm
+            control={control}
+            name="firstName"
+            placeholder="Tu nombre"
+            label="Nombre"
+            isInvalid={isInvalid}
+          />
+
+          <InputForm
+            control={control}
+            name="lastName"
+            placeholder="Tus apellidos"
+            label="Apellidos"
+            isInvalid={isInvalid}
+          />
+        </>
+      ) : (
+        <>
+          <InputForm
+            control={control}
+            name="name"
+            placeholder="Nombre de la empresa"
+            label="Nombre"
+            isInvalid={isInvalid}
+          />
+
+          <InputForm
+            control={control}
+            name="description"
+            placeholder="Describe tu empresa..."
+            label="Descripción"
+            isInvalid={isInvalid}
+            textArea
+          />
+        </>
+      )}
 
       <InputForm
         control={control}

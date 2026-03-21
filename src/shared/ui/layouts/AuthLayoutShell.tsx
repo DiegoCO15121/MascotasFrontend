@@ -1,13 +1,17 @@
 import React, { PropsWithChildren } from "react";
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function AuthLayoutShell({ children }: PropsWithChildren) {
   return (
-    <View className="bg-slate-100 ">
-      <View className="w-11/12 mx-auto">
-        <SafeAreaView>{children}</SafeAreaView>
-      </View>
-    </View>
+    <SafeAreaView className="flex-1 bg-slate-100">
+      <ScrollView
+      /* contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true} */
+      >
+        <View className="w-11/12 self-center">{children}</View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
