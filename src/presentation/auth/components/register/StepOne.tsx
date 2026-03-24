@@ -1,30 +1,45 @@
 import { useImageField } from "@/shared/hooks/useImageField";
 import InputForm from "@/shared/ui/inputs/InputForm";
 import InputImage from "@/shared/ui/inputs/InputImage";
+import InputSelect from "@/shared/ui/inputs/InputSelect";
 import React, { useState } from "react";
-import { useController, useForm } from "react-hook-form";
+import { useController, useFormContext } from "react-hook-form";
 import { View } from "react-native";
+import { RegisterFormValuesType } from "../../forms/register/register.types";
 
-export default function RegisterForm() {
+const userTypes = [
+  { label: "Usuario", value: "user" },
+  { label: "Refugio", value: "shelter" },
+];
+
+export default function StepOne() {
   const [isInvalid, setIsInvalid] = useState(false);
-  const [isUser, setIsUser] = useState(true);
-  const [image, setImage] = useState("");
+  const [isUser, setIsUser] = useState("user");
+
   const {
     control,
     formState: { errors },
-  } = useForm();
+    setValue,
+  } = useFormContext<RegisterFormValuesType>();
+
   const {
-    field: { onChange },
-  } = useController({ control, name: "" });
-  const { handlePickImage } = useImageField(setImage);
+    field: { onChange: onChangeImage, value: image },
+  } = useController({ control, name: "profileImageUrl" });
+
+  const { handlePickImage } = useImageField(onChangeImage);
 
   return (
-    <View className="gap-y-3">
+    <View className="gap-y-3 flex-1">
       <InputImage onPress={handlePickImage} value={image} />
 
-      {/* <InputSelect /> */}
+      <InputSelect
+        data={userTypes}
+        label="Tipo de usuario"
+        onChange={setIsUser}
+        value={isUser}
+      />
 
-      {isUser ? (
+      {isUser === "user" ? (
         <>
           <InputForm
             control={control}
@@ -47,15 +62,15 @@ export default function RegisterForm() {
           <InputForm
             control={control}
             name="name"
-            placeholder="Nombre de la empresa"
-            label="Nombre"
+            placeholder="Nombre de refugio"
+            label="Nombre de Refugio"
             isInvalid={isInvalid}
           />
 
           <InputForm
             control={control}
             name="description"
-            placeholder="Describe tu empresa..."
+            placeholder="Describe tu refugio..."
             label="Descripción"
             isInvalid={isInvalid}
             textArea
@@ -65,17 +80,17 @@ export default function RegisterForm() {
 
       <InputForm
         control={control}
-        name="email"
-        placeholder="example@example.com"
-        label="Email"
-        isInvalid={isInvalid}
-      />
-
-      <InputForm
-        control={control}
         name="phone"
         placeholder="123 123 1234"
         label="Telefóno"
+        isInvalid={isInvalid}
+      />
+
+      {/* <InputForm
+        control={control}
+        name="email"
+        placeholder="example@example.com"
+        label="Email"
         isInvalid={isInvalid}
       />
 
@@ -86,7 +101,7 @@ export default function RegisterForm() {
         placeholder="Tu contraseña"
         label="Password"
         isInvalid={isInvalid}
-      />
+      /> */}
     </View>
   );
 }

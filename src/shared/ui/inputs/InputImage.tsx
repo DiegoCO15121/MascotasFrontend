@@ -9,7 +9,7 @@ type InputImageProps = {
 
 export default function InputImage({ value, onPress }: InputImageProps) {
   return (
-    <View className="gap-y-5">
+    <View className="gap-y-3">
       <View
         className="h-30 w-30 bg-gray-300 rounded-full mx-auto 
         outline-4 outline-dashed outline-slate-500 outline-offset-3 
@@ -31,8 +31,10 @@ export default function InputImage({ value, onPress }: InputImageProps) {
         </Pressable>
       </View>
 
-      <Text className="text-center text-lg text-slate-500">
-        Sube tu Foto de Perfil
+      <Text className="text-center text-lg text-slate-500 font-bold">
+        {!value
+          ? "Sube tu Foto de Perfil "
+          : "Presiona para cargar otra imagen"}
       </Text>
     </View>
   );

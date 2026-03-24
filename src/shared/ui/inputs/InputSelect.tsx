@@ -1,41 +1,61 @@
 import Entypo from "@expo/vector-icons/Entypo";
 import React from "react";
+import { Text, View } from "react-native";
 import {
-    Select,
-    SelectBackdrop,
-    SelectContent,
-    SelectDragIndicator,
-    SelectDragIndicatorWrapper,
-    SelectIcon,
-    SelectInput,
-    SelectItem,
-    SelectPortal,
-    SelectTrigger,
+  Select,
+  SelectBackdrop,
+  SelectContent,
+  SelectDragIndicator,
+  SelectDragIndicatorWrapper,
+  SelectInput,
+  SelectItem,
+  SelectPortal,
+  SelectTrigger,
 } from "../gluestack/select";
 
-export default function InputSelect() {
+type InputSelectProps = {
+  data: { label: string; value: string }[];
+  label: string;
+  onChange: (dta: string) => void;
+  value: string;
+};
+
+export default function InputSelect({
+  data,
+  label,
+  onChange,
+  value,
+}: InputSelectProps) {
+  const intialLabel = data.find((d) => d.value === value)?.label;
+
   return (
-    <Select>
-      <SelectTrigger variant="outline" size="md">
-        <SelectInput placeholder="Select option" />
-        <SelectIcon className="mr-3" as={Entypo} />
-      </SelectTrigger>
-      <SelectPortal>
-        <SelectBackdrop />
-        <SelectContent>
-          <SelectDragIndicatorWrapper>
-            <SelectDragIndicator />
-          </SelectDragIndicatorWrapper>
-          <SelectItem label="UX Research" value="ux" />
-          <SelectItem label="Web Development" value="web" />
-          <SelectItem
-            label="Cross Platform Development Process"
-            value="Cross Platform Development Process"
-          />
-          <SelectItem label="UI Designing" value="ui" isDisabled={true} />
-          <SelectItem label="Backend Development" value="backend" />
-        </SelectContent>
-      </SelectPortal>
-    </Select>
+    <View className="gap-y-2">
+      <Text className="text-slate-500 font-bold">{label}</Text>
+      <Select
+        defaultValue={value}
+        initialLabel={intialLabel}
+        onValueChange={onChange}
+      >
+        <SelectTrigger
+          variant="outline"
+          size="md"
+          className="flex flex-row justify-between"
+        >
+          <SelectInput className="text-slate-500" placeholder="Select option" />
+          <Entypo name="chevron-down" size={24} color="#62748e" />
+        </SelectTrigger>
+        <SelectPortal>
+          <SelectBackdrop />
+          <SelectContent>
+            <SelectDragIndicatorWrapper>
+              <SelectDragIndicator />
+            </SelectDragIndicatorWrapper>
+            {data.map((d) => (
+              <SelectItem key={d.value} label={d.label} value={d.value} />
+            ))}
+          </SelectContent>
+        </SelectPortal>
+      </Select>
+    </View>
   );
 }

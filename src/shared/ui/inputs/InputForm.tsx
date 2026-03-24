@@ -1,4 +1,5 @@
-import React from "react";
+import Feather from "@expo/vector-icons/Feather";
+import React, { useState } from "react";
 import {
   type Control,
   type FieldValues,
@@ -13,7 +14,7 @@ import {
   FormControlLabel,
   FormControlLabelText,
 } from "../gluestack/form-control";
-import { Input, InputField } from "../gluestack/input";
+import { Input, InputField, InputIcon, InputSlot } from "../gluestack/input";
 import { Textarea, TextareaInput } from "../gluestack/textarea";
 
 export type InputFormProps<T extends FieldValues> = {
@@ -43,6 +44,9 @@ export default function InputForm<T extends FieldValues>({
     field: { value, onChange },
     fieldState: { error },
   } = useController({ name, control, rules: { required, validate } });
+
+  const [showPassword, setShowPassword] = useState(true);
+
   return (
     <FormControl isInvalid={isInvalid}>
       <View className="gap-y-1">
@@ -61,6 +65,17 @@ export default function InputForm<T extends FieldValues>({
                 value={value}
                 onChangeText={onChange}
               />
+              <InputSlot onPress={() => setShowPassword((prev) => !prev)}>
+                <InputIcon
+                  as={() =>
+                    showPassword ? (
+                      <Feather name="eye" size={14} color="black" />
+                    ) : (
+                      <Feather name="eye-off" size={14} color="black" />
+                    )
+                  }
+                />
+              </InputSlot>
             </Input>
           </>
         ) : (
