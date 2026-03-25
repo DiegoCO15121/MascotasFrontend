@@ -1,5 +1,5 @@
 import InputForm from "@/shared/ui/inputs/InputForm";
-import Map from "@/shared/ui/map/Map";
+import MapComponent from "@/shared/ui/mapView/Map";
 import React, { useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { View } from "react-native";
@@ -15,7 +15,7 @@ export default function StepTwo() {
   return (
     <View className="gap-y-3">
       <View className="w-50 h-50">
-        <Map />
+        <MapComponent />
       </View>
       <InputForm
         control={control}

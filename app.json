@@ -22,7 +22,7 @@
       "predictiveBackGestureEnabled": false,
       "config": {
         "googleMaps": {
-          "apiKey": "AIzaSyCCfPx3oq3w6bt8wFD3v4P00FA0N117KfA"
+          "apiKey": "process.env.GOOGLE_MAPS_API_KEY"
         }
       },
       "permissions": [
@@ -62,6 +62,13 @@
         "expo-location",
         {
           "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
+        }
+      ],
+      [
+        "react-native-maps",
+        {
+          "androidGoogleMapsApiKey": "process.env.GOOGLE_MAPS_API_KEY",
+          "iosGoogleMapsApiKey": "process.env.GOOGLE_MAPS_API_KEY"
         }
       ]
     ],
