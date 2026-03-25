@@ -9,11 +9,7 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true,
-      "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "Necesitamos tu ubicación para mostrar el mapa",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "Necesitamos tu ubicación para funciones avanzadas"
-      }
+      "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
