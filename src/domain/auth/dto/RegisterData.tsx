@@ -1,4 +1,5 @@
-import { Location, USER_TYPES } from "../entites";
+import { Coordinates } from "@/domain/shared/value-objects/Coordinates";
+import { USER_TYPES } from "../entities/User";
 
 export type RegisterData =
   | {
@@ -7,7 +8,7 @@ export type RegisterData =
       password: string;
       phone: string;
       profileImageUrl: string;
-      location: Location;
+      location: Coordinates;
       firstName: string;
       lastName: string;
     }
@@ -17,7 +18,7 @@ export type RegisterData =
       password: string;
       phone: string;
       profileImageUrl: string;
-      location: Location;
+      location: Coordinates;
       name: string;
       description: string;
     };

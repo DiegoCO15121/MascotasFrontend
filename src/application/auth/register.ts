@@ -1,6 +1,7 @@
-import { RegisterData } from "@/domain/dto/RegisterData";
-import { USER_TYPES } from "@/domain/entites";
-import { AuthRepository } from "@/domain/repositories/AuthRepository";
+
+import { RegisterData } from "@/domain/auth/dto";
+import { USER_TYPES } from "@/domain/auth/entities/User";
+import { AuthRepository } from "@/domain/auth/repositories/AuthRepository";
 
 export const register = async (
   authRepo: AuthRepository,

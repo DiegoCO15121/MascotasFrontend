@@ -1,4 +1,4 @@
-import { PersonProfile, ShelterProfile } from "../entites";
+import { PersonProfile, ShelterProfile } from "../entities";
 
 export interface ProfileRepository {
   getPersonProfile(userId: string): Promise<PersonProfile>;

@@ -1,12 +1,14 @@
+import { useCurrentLocation } from "@/shared/hooks/useCurrentLocation";
+import MapComponent from "@/shared/ui/appMapView/AppMapView";
 import InputForm from "@/shared/ui/inputs/InputForm";
-import MapComponent from "@/shared/ui/mapView/Map";
 import React, { useState } from "react";
 import { useFormContext } from "react-hook-form";
-import { View } from "react-native";
+import { Text, View } from "react-native";
 import { RegisterFormValuesType } from "../../forms/register/register.types";
 
 export default function StepTwo() {
   const [isInvalid, setIsInvalid] = useState(false);
+  const { location, error } = useCurrentLocation();
 
   const {
     control,
@@ -14,9 +16,18 @@ export default function StepTwo() {
   } = useFormContext<RegisterFormValuesType>();
   return (
     <View className="gap-y-3">
-      <View className="w-50 h-50">
-        <MapComponent />
+      <View className="w-full h-70 gap-y-2">
+        <Text className="text-slate-500 font-bold">
+          Proporciona tu ubicación
+        </Text>
+        {location && (
+          <MapComponent
+            latitude={location?.latitude}
+            longitude={location?.longitude}
+          />
+        )}
       </View>
+
       <InputForm
         control={control}
         name="email"

@@ -58,24 +58,42 @@ export default function InputForm<T extends FieldValues>({
 
         {!textArea ? (
           <>
-            <Input>
+            <Input className="p-1">
               <InputField
-                type={type}
+                type={
+                  type === "password"
+                    ? showPassword
+                      ? "text"
+                      : "password"
+                    : type
+                }
                 placeholder={placeholder}
                 value={value}
                 onChangeText={onChange}
               />
-              <InputSlot onPress={() => setShowPassword((prev) => !prev)}>
-                <InputIcon
-                  as={() =>
-                    showPassword ? (
-                      <Feather name="eye" size={14} color="black" />
-                    ) : (
-                      <Feather name="eye-off" size={14} color="black" />
-                    )
-                  }
-                />
-              </InputSlot>
+              {type === "password" && (
+                <InputSlot onPress={() => setShowPassword((prev) => !prev)}>
+                  <InputIcon
+                    as={() =>
+                      showPassword ? (
+                        <Feather
+                          name="eye"
+                          size={22}
+                          color="black"
+                          className="pr-4"
+                        />
+                      ) : (
+                        <Feather
+                          name="eye-off"
+                          size={22}
+                          color="black"
+                          className="pr-4"
+                        />
+                      )
+                    }
+                  />
+                </InputSlot>
+              )}
             </Input>
           </>
         ) : (

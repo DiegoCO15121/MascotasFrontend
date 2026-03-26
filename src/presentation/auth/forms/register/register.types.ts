@@ -1,4 +1,4 @@
-import { UserType } from "@/domain/entites";
+import { UserType } from "@/domain/profile/entities/entites";
 
 export type RegisterFormValuesType = {
   type: UserType;
