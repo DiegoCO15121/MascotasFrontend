@@ -1,0 +1,19 @@
+import type { CodegenConfig } from "@graphql-codegen/cli";
+import * as dotenv from "dotenv";
+
+dotenv.config();
+
+const config: CodegenConfig = {
+  schema: process.env.GRAPHQL_API!,
+  documents: [
+    "src/infrastructure/**/*.graphql",
+  ],
+  generates: {
+    "./src/infrastructure/graphql/generated/": {
+      preset: "client",
+      plugins: [],
+    },
+  },
+};
+
+export default config;
