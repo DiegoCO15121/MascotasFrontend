@@ -7,7 +7,7 @@ type MapComponentProps = {
   latitude: number;
   longitude: number;
   readonly?: boolean;
-  onChangeLocation?: (lat: number, lng: number) => void;
+  onChangeLocation?: ({ latitude, longitude }: { latitude: number; longitude: number }) => void;
 };
 
 export default function AppMapView({
@@ -22,16 +22,11 @@ export default function AppMapView({
     ltdDelta: 0.003,
     lngDelta: 0.003,
   });
-  const handlePress = (e: MapPressEvent) => {
-    if (readonly || !onChangeLocation) return;
-
-    const { latitude, longitude } = e.nativeEvent.coordinate;
-    onChangeLocation(latitude, longitude);
-  };
 
   return (
     <View className="flex-1 relative">
       <MapView
+        loadingEnabled
         zoomEnabled={true}
         region={{
           latitude: coords.ltd,
@@ -46,8 +41,13 @@ export default function AppMapView({
             ltdDelta: newRegion.latitudeDelta,
             lngDelta: newRegion.longitudeDelta,
           });
+
+          if (!onChangeLocation) return;
+          onChangeLocation({
+            latitude: newRegion.latitude,
+            longitude: newRegion.longitude,
+          });
         }}
-        onPress={handlePress}
         provider={PROVIDER_GOOGLE}
         style={styles.map}
       ></MapView>

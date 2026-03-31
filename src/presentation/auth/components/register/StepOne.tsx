@@ -2,25 +2,25 @@ import { useImageField } from "@/shared/hooks/useImageField";
 import InputForm from "@/shared/ui/inputs/InputForm";
 import InputImage from "@/shared/ui/inputs/InputImage";
 import InputSelect from "@/shared/ui/inputs/InputSelect";
-import React, { useState } from "react";
+import React from "react";
 import { useController, useFormContext } from "react-hook-form";
 import { View } from "react-native";
 import { RegisterFormValuesType } from "../../forms/register/register.types";
 
 const userTypes = [
-  { label: "Usuario", value: "user" },
+  { label: "Persona", value: "person" },
   { label: "Refugio", value: "shelter" },
 ];
 
 export default function StepOne() {
-  const [isInvalid, setIsInvalid] = useState(false);
-  const [isUser, setIsUser] = useState("user");
-
   const {
     control,
     formState: { errors },
-    setValue,
   } = useFormContext<RegisterFormValuesType>();
+
+  const {
+    field: { onChange: onChangeUser, value: user },
+  } = useController({ control, name: "userType" });
 
   const {
     field: { onChange: onChangeImage, value: image },
@@ -35,18 +35,19 @@ export default function StepOne() {
       <InputSelect
         data={userTypes}
         label="Tipo de usuario"
-        onChange={setIsUser}
-        value={isUser}
+        onChange={onChangeUser}
+        value={user}
       />
 
-      {isUser === "user" ? (
+      {user === "person" ? (
         <>
           <InputForm
             control={control}
             name="firstName"
             placeholder="Tu nombre"
             label="Nombre"
-            isInvalid={isInvalid}
+            isInvalid={!!errors.firstName}
+            required="El nombre es requerido"
           />
 
           <InputForm
@@ -54,7 +55,8 @@ export default function StepOne() {
             name="lastName"
             placeholder="Tus apellidos"
             label="Apellidos"
-            isInvalid={isInvalid}
+            isInvalid={!!errors.lastName}
+            required="Los apellidos son requeridos"
           />
         </>
       ) : (
@@ -64,7 +66,8 @@ export default function StepOne() {
             name="name"
             placeholder="Nombre de refugio"
             label="Nombre de Refugio"
-            isInvalid={isInvalid}
+            isInvalid={!!errors.name}
+            required="El nombre del refugio es requerido"
           />
 
           <InputForm
@@ -72,7 +75,8 @@ export default function StepOne() {
             name="description"
             placeholder="Describe tu refugio..."
             label="Descripción"
-            isInvalid={isInvalid}
+            isInvalid={!!errors.description}
+            required="La descripción es requerida"
             textArea
           />
         </>
@@ -83,25 +87,9 @@ export default function StepOne() {
         name="phone"
         placeholder="123 123 1234"
         label="Telefóno"
-        isInvalid={isInvalid}
+        isInvalid={!!errors.phone}
+        required="El número de teléfono es requerido"
       />
-
-      {/* <InputForm
-        control={control}
-        name="email"
-        placeholder="example@example.com"
-        label="Email"
-        isInvalid={isInvalid}
-      />
-
-      <InputForm
-        control={control}
-        name="password"
-        type="password"
-        placeholder="Tu contraseña"
-        label="Password"
-        isInvalid={isInvalid}
-      /> */}
     </View>
   );
 }

@@ -1,11 +1,14 @@
 import { useForm } from "react-hook-form";
 import { registerDefaultValues } from "../forms/register/register.default";
 import { RegisterFormValuesType } from "../forms/register/register.types";
+import { useRegister } from "./useRegister";
 
 export const useRegisterForm = () => {
   const methods = useForm<RegisterFormValuesType>({
     defaultValues: registerDefaultValues,
   });
+
+  const { mutate } = useRegister();
 
   const { trigger, handleSubmit } = methods;
 
@@ -17,12 +20,13 @@ export const useRegisterForm = () => {
       "description",
       "phone",
       "profileImageUrl",
-      "type",
+      "userType",
     ]);
   };
 
-  const submit = handleSubmit(async (data) => {
-    /* await registerUser(data); */
+  const submit = handleSubmit((data) => {
+    const { profileImageUrl, confirmPassword, ...registerData } = data;
+    mutate(registerData);
   });
 
   return {

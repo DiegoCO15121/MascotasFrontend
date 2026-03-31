@@ -1,7 +1,7 @@
-import { UserType } from "@/domain/profile/entities/entites";
+import { UserType } from "@/domain/auth/entities";
 
 export type RegisterFormValuesType = {
-  type: UserType;
+  userType: UserType;
 
   email: string;
   password: string;
@@ -14,8 +14,9 @@ export type RegisterFormValuesType = {
 
   name: string;
   description: string;
-
-  latitude: number;
-  longitude: number;
-  address: string;
+  
+  location: {
+    latitude: number;
+    longitude: number;
+  };
 };

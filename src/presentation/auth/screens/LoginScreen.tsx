@@ -27,8 +27,6 @@ export default function LoginScreen() {
 
       <View className="gap-y-6">
         <LoginForm />
-
-        <StandarButton text="Inciar Sesión" />
       </View>
 
       <View className="relative">

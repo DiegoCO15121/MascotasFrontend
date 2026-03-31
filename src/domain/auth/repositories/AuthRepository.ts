@@ -1,9 +1,13 @@
 import { RegisterData } from "../dto/RegisterData";
-import { User } from "../entities/User";
+import { LoginResult, RefreshTokenResult, RegisterResult } from "../entities";
 
 
 export interface AuthRepository {
-  login(email: string, password: string): Promise<User>;
+  login(email: string, password: string): Promise<LoginResult>;
 
-  register(data: RegisterData): Promise<User>;
+  register(data: RegisterData): Promise<RegisterResult>;
+
+  refreshToken(token: string): Promise<RefreshTokenResult>
+
+  logOut(token: string): Promise<String>
 }

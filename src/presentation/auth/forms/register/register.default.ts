@@ -1,7 +1,7 @@
 import { USER_TYPES } from "@/domain/auth/entities/User";
 
 export const registerDefaultValues = {
-  type: USER_TYPES.PERSON,
+  userType: USER_TYPES.PERSON,
 
   email: "",
   password: "",
@@ -15,7 +15,8 @@ export const registerDefaultValues = {
   name: "",
   description: "",
 
-  latitude: 0,
-  longitude: 0,
-  address: "",
+  location: {
+    latitude: 17.074145120215753,
+    longitude: -96.72309607023104
+  }
 };

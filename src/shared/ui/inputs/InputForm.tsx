@@ -25,7 +25,7 @@ export type InputFormProps<T extends FieldValues> = {
   isInvalid: boolean;
   type?: "text" | "password";
   required?: string;
-  validate?: (password: string) => string | true;
+  validate?: (value: string) => string | true;
   textArea?: boolean;
 };
 
@@ -45,7 +45,7 @@ export default function InputForm<T extends FieldValues>({
     fieldState: { error },
   } = useController({ name, control, rules: { required, validate } });
 
-  const [showPassword, setShowPassword] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <FormControl isInvalid={isInvalid}>

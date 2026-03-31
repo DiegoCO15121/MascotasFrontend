@@ -1,19 +1,38 @@
 import { useCurrentLocation } from "@/shared/hooks/useCurrentLocation";
 import MapComponent from "@/shared/ui/appMapView/AppMapView";
 import InputForm from "@/shared/ui/inputs/InputForm";
-import React, { useState } from "react";
-import { useFormContext } from "react-hook-form";
+import React, { useEffect } from "react";
+import { useController, useFormContext, useWatch } from "react-hook-form";
 import { Text, View } from "react-native";
 import { RegisterFormValuesType } from "../../forms/register/register.types";
+import {
+  validateEmail,
+  validatePassword,
+} from "../../forms/register/register.rules";
 
 export default function StepTwo() {
-  const [isInvalid, setIsInvalid] = useState(false);
-  const { location, error } = useCurrentLocation();
-
+  const { location } = useCurrentLocation();
   const {
     control,
+    setValue,
     formState: { errors },
   } = useFormContext<RegisterFormValuesType>();
+
+  const password = useWatch({ name: "password", control });
+  
+  const {
+    field: { onChange, value },
+  } = useController<RegisterFormValuesType, "location">({
+    name: "location",
+    control,
+  });
+
+  useEffect(() => {
+    if (location) {
+      setValue("location", location);
+    }
+  }, [location]);
+
   return (
     <View className="gap-y-3">
       <View className="w-full h-70 gap-y-2">
@@ -22,8 +41,9 @@ export default function StepTwo() {
         </Text>
         {location && (
           <MapComponent
-            latitude={location?.latitude}
-            longitude={location?.longitude}
+            onChangeLocation={onChange}
+            latitude={value.latitude}
+            longitude={value.longitude}
           />
         )}
       </View>
@@ -33,7 +53,9 @@ export default function StepTwo() {
         name="email"
         placeholder="example@example.com"
         label="Email"
-        isInvalid={isInvalid}
+        isInvalid={!!errors.email}
+        required="El email es requerido"
+        validate={validateEmail}
       />
 
       <InputForm
@@ -42,7 +64,9 @@ export default function StepTwo() {
         type="password"
         placeholder="Tu contraseña"
         label="Password"
-        isInvalid={isInvalid}
+        isInvalid={!!errors.password}
+        validate={validatePassword}
+        required="La contraseña es requerida"
       />
 
       <InputForm
@@ -51,7 +75,11 @@ export default function StepTwo() {
         type="password"
         placeholder="Tu contraseña"
         label="Confirmar contraseña"
-        isInvalid={isInvalid}
+        isInvalid={!!errors.confirmPassword}
+        validate={(value) =>
+          value === password || "Las contraseñas no coinciden"
+        }
+        required="Confirmar la contraseña es requerido"
       />
     </View>
   );

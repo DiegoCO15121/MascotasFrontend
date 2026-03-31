@@ -1,0 +1,16 @@
+import { z } from "zod";
+
+export const LoginResponseSchema = z.object({
+  accessToken: z.string(),
+  refreshToken: z.string(),
+});
+
+export const RegisterResponseSchema = z.object({
+  message: z.string(),
+});
+
+export const RefreshTokenResultSchema = z.object ({
+  accessToken: z.string(),
+  refreshToken: z.string(),
+})
+

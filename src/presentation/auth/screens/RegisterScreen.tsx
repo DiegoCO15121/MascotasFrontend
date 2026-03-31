@@ -13,6 +13,7 @@ import {
 import StepOne from "../components/register/StepOne";
 import StepTwo from "../components/register/StepTwo";
 import { useRegisterForm } from "../hooks/useRegisterForm";
+import StandarButton from "@/shared/ui/buttons/StandarButton";
 
 const { width } = Dimensions.get("window");
 
@@ -61,8 +62,9 @@ export default function RegisterScreen() {
             {step === 0 && <StepOne />}
           </View>
 
-          <View style={{ width }} className="pr-10">
+          <View style={{ width }} className="pr-10 gap-y-5">
             {step === 1 && <StepTwo />}
+            <StandarButton text="Crear Cuenta" onPress={submit} />
           </View>
         </Animated.View>
 
@@ -84,7 +86,7 @@ export default function RegisterScreen() {
             <View className="border border-slate-200 w-full " />
             <Text
               className="bg-slate-100 text-slate-500 absolute self-center-safe 
-        -translate-y-3 px-2 rounded-xl uppercase "
+                        -translate-y-3 px-2 rounded-xl uppercase "
             >
               O regístrare con
             </Text>

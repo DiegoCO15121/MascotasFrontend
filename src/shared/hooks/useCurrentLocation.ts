@@ -5,7 +5,7 @@ export const useCurrentLocation = () => {
   const [location, setLocation] = useState<{
     latitude: number;
     longitude: number;
-  } | null>(null);
+  }>({ latitude: 17.074145120215753, longitude: -96.72309607023104 });
 
   const [error, setError] = useState<string | null>(null);
 
@@ -17,7 +17,6 @@ export const useCurrentLocation = () => {
         setError(res.error ?? null);
         return;
       }
-
       setLocation(res);
     })();
   }, []);
