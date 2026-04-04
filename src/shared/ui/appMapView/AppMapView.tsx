@@ -1,5 +1,5 @@
 import FontAwesome from "@expo/vector-icons/FontAwesome";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import MapView, { MapPressEvent, PROVIDER_GOOGLE } from "react-native-maps";
 
@@ -17,11 +17,21 @@ export default function AppMapView({
   onChangeLocation,
 }: MapComponentProps) {
   const [coords, setCoords] = useState({
-    ltd: latitude,
-    lng: longitude,
+     latitude,
+     longitude,
     ltdDelta: 0.003,
     lngDelta: 0.003,
   });
+
+  //console.log(coords)
+
+  useEffect(() => {
+  setCoords((prev) => ({
+    ...prev,
+    latitude,
+    longitude,
+  }));
+}, [latitude, longitude]);
 
   return (
     <View className="flex-1 relative">
@@ -29,15 +39,15 @@ export default function AppMapView({
         loadingEnabled
         zoomEnabled={true}
         region={{
-          latitude: coords.ltd,
-          longitude: coords.lng,
+          latitude: coords.latitude,
+          longitude: coords.longitude,
           latitudeDelta: coords.ltdDelta,
           longitudeDelta: coords.lngDelta,
         }}
         onRegionChangeComplete={(newRegion) => {
           setCoords({
-            ltd: newRegion.latitude,
-            lng: newRegion.longitude,
+            latitude: newRegion.latitude,
+            longitude: newRegion.longitude,
             ltdDelta: newRegion.latitudeDelta,
             lngDelta: newRegion.longitudeDelta,
           });

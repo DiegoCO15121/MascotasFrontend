@@ -12,14 +12,13 @@ import {
 } from "react-native";
 import StepOne from "../components/register/StepOne";
 import StepTwo from "../components/register/StepTwo";
-import { useRegisterForm } from "../hooks/useRegisterForm";
+import { useRegisterForm } from "../hooks/register/useRegisterForm";
 import StandarButton from "@/shared/ui/buttons/StandarButton";
 
 const { width } = Dimensions.get("window");
 
 export default function RegisterScreen() {
   const { methods, validateStep1, submit } = useRegisterForm();
-
   const [step, setStep] = useState(0);
   const translateX = useRef(new Animated.Value(0)).current;
 

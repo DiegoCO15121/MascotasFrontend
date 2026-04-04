@@ -18,8 +18,10 @@ export default function StepTwo() {
     formState: { errors },
   } = useFormContext<RegisterFormValuesType>();
 
+  //console.log(location)
+
   const password = useWatch({ name: "password", control });
-  
+
   const {
     field: { onChange, value },
   } = useController<RegisterFormValuesType, "location">({
@@ -42,8 +44,8 @@ export default function StepTwo() {
         {location && (
           <MapComponent
             onChangeLocation={onChange}
-            latitude={value.latitude}
-            longitude={value.longitude}
+            latitude={value?.latitude ?? location.latitude}
+            longitude={value?.longitude ?? location.longitude}
           />
         )}
       </View>

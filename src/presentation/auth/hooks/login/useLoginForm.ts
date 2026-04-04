@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
-import { LoginFormValuesType } from "../forms/login/login.types";
-import { loginDefaultValues } from "../forms/login/login.default";
+import { LoginFormValuesType } from "../../forms/login/login.types";
+import { loginDefaultValues } from "../../forms/login/login.default";
 import { useLogin } from "./useLogin";
 
 export const useLoginForm = () => {

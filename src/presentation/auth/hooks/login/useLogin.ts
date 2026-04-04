@@ -2,7 +2,7 @@ import { loginUseCase } from "@/infrastructure/auth/container/authContainer";
 import { useAppToast } from "@/shared/ui/toast/useAppToast";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { LoginFormValuesType } from "../forms/login/login.types";
+import { LoginFormValuesType } from "../../forms/login/login.types";
 
 export const useLogin = () => {
   const { showToast } = useAppToast();

@@ -12,3 +12,10 @@ export interface RegisterResult {
   message: string;
 }
 
+export interface VerifyEmailResult {
+  message: string
+}
+
+export interface ResendVerifyEmailResult {
+  message: string
+}

@@ -2,7 +2,7 @@ import InputForm from "@/shared/ui/inputs/InputForm";
 import { Link } from "expo-router";
 import React from "react";
 import { Text, View } from "react-native";
-import { useLoginForm } from "../hooks/useLoginForm";
+import { useLoginForm } from "../hooks/login/useLoginForm";
 import StandarButton from "@/shared/ui/buttons/StandarButton";
 
 export default function LoginForm() {

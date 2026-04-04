@@ -1,4 +1,5 @@
-import { z } from "zod";
+import { Token } from "graphql";
+import { z, ZodSchema } from "zod";
 
 export const LoginResponseSchema = z.object({
   accessToken: z.string(),
@@ -9,8 +10,15 @@ export const RegisterResponseSchema = z.object({
   message: z.string(),
 });
 
-export const RefreshTokenResultSchema = z.object ({
+export const RefreshTokenResultSchema = z.object({
   accessToken: z.string(),
   refreshToken: z.string(),
-})
+});
 
+export const VerifyEmailSchema = z.object({
+  message: z.string(),
+});
+
+export const ResendVerifyEmailSchema = z.object({
+  message: z.string(),
+});
