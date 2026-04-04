@@ -43,7 +43,7 @@ export const useAppToast = () => {
       render: () => {
         return (
           <Toast nativeID={`toast-${id}`} action={type} className={getToastStyles(type)}>
-            <ToastTitle className="text-white">{title}</ToastTitle>
+            <ToastTitle className="text-white text-center">{title}</ToastTitle>
 
             {description && <ToastDescription className="text-white">{description}</ToastDescription>}
           </Toast>

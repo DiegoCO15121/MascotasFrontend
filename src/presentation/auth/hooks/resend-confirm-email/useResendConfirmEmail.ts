@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 
 export const useResendConfirmEmail = () => {
   const { showToast } = useAppToast();
-  const router = useRouter();
+  
 
   const {mutate} =  useMutation({
     mutationFn: (data: string) => resendVerifyEmailUseCase.execute(data),
@@ -15,11 +15,10 @@ export const useResendConfirmEmail = () => {
         title: "Email Enviado Correctamente",
         description: "Revisa tu correo",
       });
-
-      router.replace("/auth/login");
     },
     onError: (error) => {
       showToast({
+        type: 'error',
         title: "Error",
         description: error.message,
       });
@@ -28,6 +27,7 @@ export const useResendConfirmEmail = () => {
 
 
   const handleResendEmail = (email: string| null) => {
+    console.log('enivando')
     if(!email) return
     mutate(email)
   }

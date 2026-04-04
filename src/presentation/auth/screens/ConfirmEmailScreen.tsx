@@ -16,6 +16,7 @@ export default function ConfirmEmailScreen() {
   const { userEmail } = useAuthStore();
   const { handleResendEmail } = useResendConfirmEmail();
 
+  console.log(userEmail)
   return (
     <View className="flex-1 items-center gap-y-10">
       <View className="mx-auto mt-15">

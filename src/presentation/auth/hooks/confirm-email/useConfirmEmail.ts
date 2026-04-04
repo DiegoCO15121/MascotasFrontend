@@ -20,6 +20,7 @@ export const useConfirmEmail = () => {
     },
     onError: (error) => {
       showToast({
+        type: 'error',
         title: "Error",
         description: error.message,
       });
