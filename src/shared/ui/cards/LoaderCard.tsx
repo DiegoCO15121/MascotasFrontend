@@ -1,0 +1,53 @@
+import React, { useEffect, useRef } from "react";
+import { View, Animated, Easing } from "react-native";
+
+export default function LoaderCard() {
+  const animatedValue = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.loop(
+      Animated.timing(animatedValue, {
+        toValue: 1,
+        duration: 1000,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    ).start();
+  }, [animatedValue]);
+
+  const translateX = animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [-185, 230],
+  });
+
+  return (
+    <View
+      className="bg-white items-center justify-center h-auto w-80 rounded-xl"
+  
+    >
+      <View
+        className="relative overflow-hidden"
+      >
+        <View className="gap-y-3">
+          <View className="bg-neutral-200 h-60 w-75 rounded-lg" />
+
+          <View className="bg-neutral-200 w-full h-3 rounded-xs"  />
+
+          <View className="bg-neutral-200 w-full h-4 rounded-xs"  />
+        </View>
+
+        <Animated.View
+          className="absolute top-0 bottom-0 w-10 "
+          style={{
+            transform: [{ translateX }],
+            backgroundColor: "rgba(255, 255, 255, 0.5)",
+            shadowColor: "#FFF",
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0.5,
+            shadowRadius: 20,
+          }}
+        />
+      </View>
+    </View>
+  );
+}

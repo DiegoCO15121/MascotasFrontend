@@ -3,7 +3,6 @@ import { useAppToast } from "@/shared/ui/toast/useAppToast";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { LoginFormValuesType } from "../../forms/login/login.types";
-import { routingQueue } from "expo-router/build/global-state/routing";
 
 export const useLogin = () => {
   const { showToast } = useAppToast();
@@ -17,7 +16,7 @@ export const useLogin = () => {
         description: "Sesión Iniciada correctamente",
       });
 
-      router.replace("/(protected)/home");
+      router.replace("/(protected)/(tabs)/home");
     },
 
     onError: (error) => {

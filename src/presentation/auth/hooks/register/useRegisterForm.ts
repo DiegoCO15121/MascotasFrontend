@@ -3,13 +3,14 @@ import { registerDefaultValues } from "../../forms/register/register.default";
 import { RegisterFormValuesType } from "../../forms/register/register.types";
 import { useRegister } from "./useRegister";
 import { useAuthStore } from "../../store/auth.store";
+import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 
 export const useRegisterForm = () => {
   const methods = useForm<RegisterFormValuesType>({
     defaultValues: registerDefaultValues,
   });
 
-  const { mutate } = useRegister();
+  const { mutate, isPending } = useRegister();
 
   const { setUserEmail } = useAuthStore();
 
@@ -26,6 +27,8 @@ export const useRegisterForm = () => {
       "userType",
     ]);
   };
+
+  useAutoLoader(isPending);
 
   const submit = handleSubmit((data) => {
     const { profileImageUrl, confirmPassword, ...registerData } = data;
