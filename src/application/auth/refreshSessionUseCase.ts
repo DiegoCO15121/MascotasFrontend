@@ -7,7 +7,7 @@ export class RefreshSessionUseCase {
     private secureStorage: SecureStorage,
   ) {}
 
-  async excute() {
+  async execute() {
     const refreshToken = await this.secureStorage.getRefreshToken();
 
     if (!refreshToken) {

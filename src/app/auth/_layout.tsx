@@ -1,3 +1,4 @@
+import AuthGuard from "@/presentation/auth/guards/auth.guard";
 import GlobalAppLayout from "@/shared/ui/layouts/GlobalAppLayout";
 import { Stack } from "expo-router";
 import React from "react";
@@ -7,7 +8,9 @@ export default function AuthLayout() {
     <Stack
       screenOptions={{ headerShown: false }}
       screenLayout={({ children }) => (
-        <GlobalAppLayout>{children}</GlobalAppLayout>
+        <AuthGuard>
+          <GlobalAppLayout>{children}</GlobalAppLayout>
+        </AuthGuard>
       )}
     >
       <Stack.Screen name="login" />

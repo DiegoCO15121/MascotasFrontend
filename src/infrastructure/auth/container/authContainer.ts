@@ -1,6 +1,6 @@
 import { RegisterUseCase } from "@/application/auth/register/registerUseCase";
 import { AuthRepositoryImpl } from "../repositories/AuthRepositoryImpl";
-import { LoginUserCase } from "@/application/auth/loginUseCase";
+import { LoginUseCase } from "@/application/auth/loginUseCase";
 import { RefreshSessionUseCase } from "@/application/auth/refreshSessionUseCase";
 import { LogOutUseCase } from "@/application/auth/logOutUseCase";
 import { VerifyEmailUseCase } from "@/application/auth/verfiy-email/verifyEmailUseCase";
@@ -19,7 +19,7 @@ export const createAuthContainer = () => {
 
   return {
     registerUseCase: new RegisterUseCase(authRepository),
-    loginUseCase: new LoginUserCase(authRepository),
+    loginUseCase: new LoginUseCase(authRepository, secureStorage),
     refreshSessionUseCase,
     logOutUseCase: new LogOutUseCase(authRepository), // aun falta inyectar el secureStorage
     verifyEmailUseCase: new VerifyEmailUseCase(authRepository),

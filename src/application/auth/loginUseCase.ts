@@ -3,7 +3,7 @@ import { LoginData } from "@/domain/auth/dto";
 import { LoginResult } from "@/domain/auth/entities";
 import { AuthRepository } from "@/domain/auth/repositories/AuthRepository";
 
-export class LoginUserCase {
+export class LoginUseCase {
   constructor(
     private authRepository: AuthRepository,
     private secureStorage: SecureStorage,
@@ -19,10 +19,12 @@ export class LoginUserCase {
       normalizedEmail,
       data.password,
     );
+
     await this.secureStorage.setTokens(
       response.accessToken,
       response.refreshToken,
     );
+  
 
     return response;
   }

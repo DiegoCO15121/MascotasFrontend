@@ -11,12 +11,12 @@ export const useLoginForm = () => {
     formState: { errors },
   } = useForm<LoginFormValuesType>({ defaultValues: loginDefaultValues });
 
-  const { mutate, isPending } = useLogin()
-   useAutoLoader(isPending);  
+  const { mutate, isPending } = useLogin();
+  useAutoLoader(isPending);
 
-  const submit = handleSubmit((data) => mutate(data));
-
-  
+  const submit = handleSubmit((data) => {
+    mutate(data);
+  });
 
   return { control, errors, submit };
 };

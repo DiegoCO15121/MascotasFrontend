@@ -1,3 +1,4 @@
+import ProtectedGuard from "@/presentation/auth/guards/protected.guard";
 import GlobalAppLayout from "@/shared/ui/layouts/GlobalAppLayout";
 import { Stack, useSegments } from "expo-router";
 
@@ -13,12 +14,15 @@ export default function RootLayout() {
         headerShadowVisible: false,
         headerStyle: { backgroundColor: "#f1f5f9" },
       }}
-      screenLayout={({ children }) => {
-        if (isTabs) {
-          return <>{children}</>;
-        }
-        return <GlobalAppLayout>{children}</GlobalAppLayout>;
-      }}
+      screenLayout={({ children }) => (
+        <ProtectedGuard>
+          {isTabs ? (
+            <>{children}</>
+          ) : (
+            <GlobalAppLayout>{children}</GlobalAppLayout>
+          )}
+        </ProtectedGuard>
+      )}
     >
       <Stack.Screen
         name="(tabs)"

@@ -15,12 +15,14 @@ import {
 } from "@/domain/auth/entities";
 
 export class AuthRepositoryImpl implements AuthRepository {
-  private url : string = '/auth'
+  private url: string = "/auth";
 
   async login(email: string, password: string) {
     try {
-      
-      const { data } = await restClient.post(`${this.url}/sign-in`, { email, password });
+      const { data } = await restClient.post(`${this.url}/sign-in`, {
+        email,
+        password,
+      });
 
       const response = LoginResponseSchema.safeParse(data);
 
@@ -63,11 +65,15 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async refreshToken(token: string) {
     try {
-      const { data } = await restClient.post(`${this.url}/refresh`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const { data } = await restClient.post(
+        `${this.url}/refresh`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       const response = RefreshTokenResultSchema.safeParse(data);
 
@@ -77,6 +83,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
       return response.data;
     } catch (error) {
+      console.log(error);
       if (isAxiosError(error)) {
         throw new Error(error.response?.data.message ?? "Error en el servidor");
       }
@@ -103,7 +110,10 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async verifyEmail(email: string, token: string): Promise<VerifyEmailResult> {
     try {
-      const { data } = await restClient.post(`${this.url}/confirm-email`, { email, token });
+      const { data } = await restClient.post(`${this.url}/confirm-email`, {
+        email,
+        token,
+      });
 
       const response = VerifyEmailSchema.safeParse(data);
 
@@ -123,7 +133,10 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async resendVerifyEmail(email: string): Promise<ResendVerifyEmailResult> {
     try {
-      const { data } = await restClient.post(`${this.url}/resend-email-verfication`, { email });
+      const { data } = await restClient.post(
+        `${this.url}/resend-email-verfication`,
+        { email },
+      );
 
       const response = ResendVerifyEmailSchema.safeParse(data);
 

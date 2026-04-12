@@ -3,11 +3,13 @@ import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { LoginFormValuesType } from "../../forms/login/login.types";
 import { createAuthContainer } from "@/infrastructure/auth/container/authContainer";
+import { useAuthSessionStore } from "@/store/authSession.store";
 
 export const useLogin = () => {
   const { showToast } = useAppToast();
   const router = useRouter();
-  const {loginUseCase} = createAuthContainer();
+  const { loginUseCase } = createAuthContainer();
+  const { setAuth } = useAuthSessionStore();
 
   return useMutation({
     mutationFn: async (data: LoginFormValuesType) => loginUseCase.execute(data),
@@ -16,6 +18,7 @@ export const useLogin = () => {
         title: "¡Bienvenido!",
         description: "Sesión Iniciada correctamente",
       });
+      setAuth(true);
       router.replace("/(protected)/(tabs)/home");
     },
 
