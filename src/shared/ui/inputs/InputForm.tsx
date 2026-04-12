@@ -19,7 +19,7 @@ import { Textarea, TextareaInput } from "../gluestack/textarea";
 
 export type InputFormProps<T extends FieldValues> = {
   label: string;
-  placeholder: string;
+  placeholder?: string;
   name: Path<T>;
   control: Control<T>;
   isInvalid: boolean;
@@ -58,7 +58,7 @@ export default function InputForm<T extends FieldValues>({
 
         {!textArea ? (
           <>
-            <Input className="p-1">
+            <Input className="p-1 border-slate-500">
               <InputField
                 type={
                   type === "password"

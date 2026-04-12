@@ -1,13 +1,21 @@
+import { SecureStorage } from "@/core/contracts/secureStorage";
 import { AuthRepository } from "@/domain/auth/repositories/AuthRepository";
 
 export class RefreshSessionUseCase {
-  constructor(private authRepository: AuthRepository) {}
+  constructor(
+    private authRepository: AuthRepository,
+    private secureStorage: SecureStorage,
+  ) {}
 
-  async excute(token: string) {
-    if (!token) {
-      throw new Error("Invalid Token");
+  async excute() {
+    const refreshToken = await this.secureStorage.getRefreshToken();
+
+    if (!refreshToken) {
+      throw new Error("No refresh Token");
     }
 
-    return this.authRepository.logOut(token);
+    const tokens = await this.authRepository.refreshToken(refreshToken);
+
+    await this.secureStorage.setTokens(tokens.accessToken, tokens.refreshToken);
   }
 }

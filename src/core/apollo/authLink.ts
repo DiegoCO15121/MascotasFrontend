@@ -1,13 +1,15 @@
+
 import { SetContextLink } from "@apollo/client/link/context";
-import * as SecureStore from "expo-secure-store";
+import { SecureStorage } from "../contracts/secureStorage";
 
-export const authLink = new SetContextLink(async (prevContext, operation) => {
-  const token = await SecureStore.getItemAsync("token");
+export const createAuthLink = (secureStorage: SecureStorage) =>
+  new SetContextLink(async (prevContext) => {
+    const token = await secureStorage.getAccessToken();
 
-  return {
-    headers: {
-      ...prevContext.headers,
-      authorization: token ? `Bearer ${token}` : "",
-    },
-  };
-});
+    return {
+      headers: {
+        ...prevContext.headers,
+        authorization: token ? `Bearer ${token}` : "",
+      },
+    };
+  });

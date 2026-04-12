@@ -1,9 +1,9 @@
 import axios from "axios";
 import { Platform } from "react-native";
+import Constants from "expo-constants";
 
-const baseURL =
-  Platform.OS === "android"
-    ? "http://192.168.0.11:3000/api/auth"
-    : "http://localhost:3000/api/auth";
+const { apiUrlAndroid, apiUrlIos } = Constants.expoConfig?.extra ?? {};
+
+const baseURL = Platform.OS === "android" ? apiUrlAndroid : apiUrlIos;
 
 export const restClient = axios.create({ baseURL });

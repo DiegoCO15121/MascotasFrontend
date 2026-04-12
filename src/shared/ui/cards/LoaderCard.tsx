@@ -17,23 +17,25 @@ export default function LoaderCard() {
 
   const translateX = animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [-185, 230],
+    outputRange: [-185, 500],
   });
 
   return (
     <View
-      className="bg-white items-center justify-center h-auto w-80 rounded-xl"
+      className="bg-white items-center justify-center h-auto w-auto p-3 rounded-xl"
   
     >
       <View
-        className="relative overflow-hidden"
+        className="relative overflow-hidden w-full"
       >
         <View className="gap-y-3">
-          <View className="bg-neutral-200 h-60 w-75 rounded-lg" />
+          <View className="bg-neutral-200 w-fulll rounded-lg h-5/6" />
 
-          <View className="bg-neutral-200 w-full h-3 rounded-xs"  />
+          <View className="gap-y-3">
+            <View className="bg-neutral-200 w-full h-3 rounded-xs"  />
 
           <View className="bg-neutral-200 w-full h-4 rounded-xs"  />
+          </View>
         </View>
 
         <Animated.View

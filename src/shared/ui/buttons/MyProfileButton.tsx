@@ -1,22 +1,27 @@
 import { FontAwesome } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React from "react";
 import { Image, Pressable, View } from "react-native";
 
 type MyProfileButtonProps = {
-  onPress: () => void;
-  value: string | null
+  value: string | null;
 };
 
-export default function MyProfileButton({ onPress, value }: MyProfileButtonProps) {
+export default function MyProfileButton({
+  value,
+}: MyProfileButtonProps) {
+  const router = useRouter();
+
   return (
     <View
       className="size-15 bg-gray-300 rounded-full 
         outline-2 outline-primary-color outline-offset-1
         overflow-hidden"
+     
     >
       <Pressable
         className="w-full h-full flex justify-center items-center"
-        onPress={onPress}
+        onPress={ () => router.navigate('/(protected)/myProfile')}
       >
         {value ? (
           <Image

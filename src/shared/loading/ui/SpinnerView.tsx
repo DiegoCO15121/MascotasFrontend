@@ -8,7 +8,7 @@ export default function SpinnerView() {
   const {isLoading} = useSpinnerStore()
   return (
     <Modal transparent visible={isLoading} animationType="fade">
-      <View className="flex-1 justify-center items-center bg-slate-500/50">
+      <View className="flex-1 justify-center items-center bg-slate-300/50">
         <MainSpinner size={1.5} />
       </View>
     </Modal>

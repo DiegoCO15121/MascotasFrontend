@@ -1,14 +1,10 @@
 import { FontAwesome } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React from "react";
-import { Image, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
-type NotificationButtonProps = {
-  onPress: () => void;
-};
-
-export default function NotificationButton({
-  onPress,
-}: NotificationButtonProps) {
+export default function NotificationButton() {
+  const router = useRouter();
   return (
     <View
       className="size-12 bg-gray-300 rounded-full 
@@ -16,7 +12,7 @@ export default function NotificationButton({
     >
       <Pressable
         className="w-full h-full flex justify-center items-center"
-        onPress={onPress}
+        onPress={() => router.navigate("/(protected)/notifications")}
       >
         <FontAwesome name="bell" size={22} color="#62748e" />
       </Pressable>

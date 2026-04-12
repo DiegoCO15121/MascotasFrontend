@@ -1,4 +1,4 @@
-import { verifyEmailUseCase } from "@/infrastructure/auth/container/authContainer";
+import { createAuthContainer } from "@/infrastructure/auth/container/authContainer";
 import { useMutation } from "@tanstack/react-query";
 import { useAppToast } from "@/shared/ui/toast/useAppToast";
 import { useRouter } from "expo-router";
@@ -6,6 +6,7 @@ import { useRouter } from "expo-router";
 export const useConfirmEmail = () => {
   const { showToast } = useAppToast();
   const router = useRouter();
+  const {verifyEmailUseCase} = createAuthContainer()
 
   return useMutation({
     mutationFn: ({email, token}:{email: string, token: string}) =>

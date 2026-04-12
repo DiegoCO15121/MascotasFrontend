@@ -1,14 +1,13 @@
-import { registerUseCase } from "@/infrastructure/auth/container/authContainer";
 import { useAppToast } from "@/shared/ui/toast/useAppToast";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { RegisterDataType } from "@/application/auth/register/registerData";
-import { useAuthStore } from "../../store/auth.store";
+import { createAuthContainer } from "@/infrastructure/auth/container/authContainer";
 
 export const useRegister = () => {
   const { showToast } = useAppToast();
   const router = useRouter();
-  const {setUserEmail} = useAuthStore()
+  const {registerUseCase} = createAuthContainer()
 
 
   return useMutation({

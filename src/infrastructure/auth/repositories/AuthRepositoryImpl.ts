@@ -13,13 +13,14 @@ import {
   ResendVerifyEmailResult,
   VerifyEmailResult,
 } from "@/domain/auth/entities";
-import { catchError } from "@/shared/lib/catchError";
 
 export class AuthRepositoryImpl implements AuthRepository {
+  private url : string = '/auth'
+
   async login(email: string, password: string) {
     try {
-      console.log(email, password);
-      const { data } = await restClient.post("/sign-in", { email, password });
+      
+      const { data } = await restClient.post(`${this.url}/sign-in`, { email, password });
 
       const response = LoginResponseSchema.safeParse(data);
 
@@ -40,7 +41,7 @@ export class AuthRepositoryImpl implements AuthRepository {
   async register(data: RegisterData) {
     try {
       const { data: registerResponseData } = await restClient.post<string>(
-        "/sign-up",
+        `${this.url}/sign-up`,
         data,
       );
 
@@ -62,7 +63,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async refreshToken(token: string) {
     try {
-      const { data } = await restClient.post("/refresh", {
+      const { data } = await restClient.post(`${this.url}/refresh`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -86,7 +87,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async logOut(token: string) {
     try {
-      const { data } = await restClient.post<string>("/sign-out", {
+      const { data } = await restClient.post<string>(`${this.url}/sign-out`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -102,7 +103,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async verifyEmail(email: string, token: string): Promise<VerifyEmailResult> {
     try {
-      const { data } = await restClient.post("/confirm-email", { email, token });
+      const { data } = await restClient.post(`${this.url}/confirm-email`, { email, token });
 
       const response = VerifyEmailSchema.safeParse(data);
 
@@ -122,7 +123,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async resendVerifyEmail(email: string): Promise<ResendVerifyEmailResult> {
     try {
-      const { data } = await restClient.post("/resend-email-verication", { email });
+      const { data } = await restClient.post(`${this.url}/resend-email-verfication`, { email });
 
       const response = ResendVerifyEmailSchema.safeParse(data);
 

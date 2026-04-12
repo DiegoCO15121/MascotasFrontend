@@ -1,15 +1,31 @@
-import { ApolloClient, HttpLink, InMemoryCache, gql } from "@apollo/client";
+import {
+  ApolloClient,
+  ApolloLink,
+  HttpLink,
+  InMemoryCache,
+} from "@apollo/client";
 import { Platform } from "react-native";
-import { authLink } from "./authLink";
+import { createAuthLink } from "./authLink";
+import { SecureStorage } from "../contracts/secureStorage";
+import { createErrorLink } from "./errorLink";
+import { AuthManager } from "../contracts/AuthManager";
 
-const httpLink = new HttpLink({
-  uri:
-    Platform.OS === "android"
-      ? process.env.GRAPHQL_API_ANDROID
-      : process.env.GRAPHQL_API,
-});
+export const createApolloClient = (
+  secureStorage: SecureStorage,
+  authManager: AuthManager,
+) => {
+  const httpLink = new HttpLink({
+    uri:
+      Platform.OS === "android"
+        ? process.env.GRAPHQL_API_ANDROID
+        : process.env.GRAPHQL_API,
+  });
 
-export const client = new ApolloClient({
-  link: authLink.concat(httpLink),
-  cache: new InMemoryCache(),
-});
+  const authLink = createAuthLink(secureStorage);
+  const errorLink = createErrorLink(authManager);
+
+  return new ApolloClient({
+    link: ApolloLink.from([authLink, httpLink, errorLink]),
+    cache: new InMemoryCache(),
+  });
+};

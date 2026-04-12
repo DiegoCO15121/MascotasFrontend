@@ -1,9 +1,11 @@
 import CustomTabBarButton from "@/shared/ui/buttons/CustomTabBarButton";
+import TabsNavigationHeader from "@/shared/ui/headers/TabsNavigationHeader";
 import AppLayoutShell from "@/shared/ui/layouts/AppLayoutShell";
 import {
   Entypo,
-  FontAwesome, MaterialCommunityIcons,
-  MaterialIcons
+  FontAwesome,
+  MaterialCommunityIcons,
+  MaterialIcons,
 } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 
@@ -13,7 +15,7 @@ export default function _layout() {
       screenOptions={{
         tabBarActiveTintColor: "#80c8ed",
         tabBarInactiveTintColor: "#45556c",
-        headerShown: false,
+        header: () => <TabsNavigationHeader />,
       }}
       screenLayout={({ children }) => (
         <AppLayoutShell>{children}</AppLayoutShell>
@@ -42,7 +44,7 @@ export default function _layout() {
       <Tabs.Screen
         name="createPost"
         options={{
-          tabBarButton: CustomTabBarButton,
+          tabBarButton: (props) => <CustomTabBarButton {...props} />,
         }}
       />
 
@@ -59,7 +61,7 @@ export default function _layout() {
       <Tabs.Screen
         name="chat"
         options={{
-          title: "chat",
+          title: "ChatGPT",
           tabBarIcon: ({ color }) => (
             <Entypo size={28} name="chat" color={color} />
           ),

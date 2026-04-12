@@ -1,10 +1,11 @@
-import { resendVerifyEmailUseCase } from "@/infrastructure/auth/container/authContainer";
+import { createAuthContainer } from "@/infrastructure/auth/container/authContainer";
 import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 import { useAppToast } from "@/shared/ui/toast/useAppToast";
 import { useMutation } from "@tanstack/react-query";
 
 export const useResendConfirmEmail = () => {
   const { showToast } = useAppToast();
+  const { resendVerifyEmailUseCase } = createAuthContainer();
 
   const { mutate, isPending } = useMutation({
     mutationFn: (data: string) => resendVerifyEmailUseCase.execute(data),

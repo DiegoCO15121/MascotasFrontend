@@ -5,12 +5,25 @@ import { RefreshSessionUseCase } from "@/application/auth/refreshSessionUseCase"
 import { LogOutUseCase } from "@/application/auth/logOutUseCase";
 import { VerifyEmailUseCase } from "@/application/auth/verfiy-email/verifyEmailUseCase";
 import { ResendVerifyEmailUseCase } from "@/application/auth/verfiy-email/resendVerifyEmailUseCase";
+import { SecureStorageImpl } from "@/infrastructure/storage/SecureStorageImpl";
+import { AuthManagerImpl } from "@/application/auth/AuthManager";
 
-const authRespository = new AuthRepositoryImpl();
+export const createAuthContainer = () => {
+  const authRepository = new AuthRepositoryImpl();
+  const secureStorage = new SecureStorageImpl();
 
-export const registerUseCase = new RegisterUseCase(authRespository);
-export const loginUseCase = new LoginUserCase(authRespository);
-export const refreshSessionUseCase = new RefreshSessionUseCase(authRespository);
-export const logOutUseCase = new LogOutUseCase(authRespository);
-export const verifyEmailUseCase = new VerifyEmailUseCase(authRespository);
-export const resendVerifyEmailUseCase = new ResendVerifyEmailUseCase(authRespository);
+  const refreshSessionUseCase = new RefreshSessionUseCase(
+    authRepository,
+    secureStorage
+  );
+
+  return {
+    registerUseCase: new RegisterUseCase(authRepository),
+    loginUseCase: new LoginUserCase(authRepository),
+    refreshSessionUseCase,
+    logOutUseCase: new LogOutUseCase(authRepository), // aun falta inyectar el secureStorage
+    verifyEmailUseCase: new VerifyEmailUseCase(authRepository),
+    resendVerifyEmailUseCase: new ResendVerifyEmailUseCase(authRepository),
+    authManager: new AuthManagerImpl(refreshSessionUseCase)
+  };
+};
