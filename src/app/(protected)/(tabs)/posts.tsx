@@ -1,10 +1,8 @@
-import { View, Text } from 'react-native'
 import React from 'react'
+import MyPostsScreen from '@/presentation/myPosts/screen/MyPostsScreen'
 
 export default function posts() {
   return (
-    <View>
-      <Text>post</Text>
-    </View>
+    <MyPostsScreen />
   )
 }

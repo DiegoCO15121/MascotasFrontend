@@ -12,7 +12,7 @@ export default function NotificationButton() {
     >
       <Pressable
         className="w-full h-full flex justify-center items-center"
-        onPress={() => router.navigate("/(protected)/notifications")}
+        onPress={() => router.navigate("/(protected)/(stack)/notifications")}
       >
         <FontAwesome name="bell" size={22} color="#62748e" />
       </Pressable>

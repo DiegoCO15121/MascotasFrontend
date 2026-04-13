@@ -1,4 +1,5 @@
-import { AuthManager } from "@/core/contracts/AuthManager";
+
+import { AuthManager } from "@/core/contracts/authManager";
 import { RefreshSessionUseCase } from "./refreshSessionUseCase";
 
 export class AuthManagerImpl implements AuthManager {
@@ -17,7 +18,7 @@ export class AuthManagerImpl implements AuthManager {
     this.isRefreshing = true;
 
     try {
-      await this.refresSession.excute();
+      await this.refresSession.execute();
 
       this.pendingRequests.forEach((resolve) => resolve());
       this.pendingRequests = [];

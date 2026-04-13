@@ -21,7 +21,7 @@ export default function MyProfileButton({
     >
       <Pressable
         className="w-full h-full flex justify-center items-center"
-        onPress={ () => router.navigate('/(protected)/myProfile')}
+        onPress={ () => router.navigate('/(protected)/(stack)/myProfile')}
       >
         {value ? (
           <Image
