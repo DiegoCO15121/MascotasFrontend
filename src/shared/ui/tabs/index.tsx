@@ -250,33 +250,9 @@ const TabsList = React.forwardRef<
       >
         {indicator}
 
-        <AnimatedFlatList
-          ref={flatListRef}
-          horizontal
-          data={triggers}
-          renderItem={({ item }) => item as any}
-          keyExtractor={(item: any, index) =>
-            item?.props?.value ?? `tab-${index}`
-          }
-          showsHorizontalScrollIndicator={false}
-          scrollEventThrottle={16}
-          style={{ zIndex: 100 }}
-          onScroll={
-            Platform.OS === 'web' ? handleWebScroll : nativeScrollHandler
-          }
-          onScrollToIndexFailed={(info) => {
-            setTimeout(() => {
-              try {
-                flatListRef.current?.scrollToIndex({
-                  index: info.index,
-                  animated: false,
-                  viewPosition: 0.5,
-                });
-              } catch {}
-            }, 500);
-          }}
-          {...props}
-        />
+        <View style={{ flexDirection: 'row', flex: 1, zIndex: 100 }}>
+        {triggers}
+      </View>
       </View>
     );
   }
