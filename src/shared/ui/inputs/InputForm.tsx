@@ -16,17 +16,18 @@ import {
 } from "../gluestack/form-control";
 import { Input, InputField, InputIcon, InputSlot } from "../gluestack/input";
 import { Textarea, TextareaInput } from "../gluestack/textarea";
+import { KeyboardTypeOptions } from "react-native";
 
 export type InputFormProps<T extends FieldValues> = {
   label: string;
   placeholder?: string;
   name: Path<T>;
   control: Control<T>;
-  isInvalid: boolean;
   type?: "text" | "password";
   required?: string;
   validate?: (value: string) => string | true;
   textArea?: boolean;
+  keyboardType?: KeyboardTypeOptions
 };
 
 export default function InputForm<T extends FieldValues>({
@@ -35,10 +36,10 @@ export default function InputForm<T extends FieldValues>({
   placeholder,
   control,
   name,
-  isInvalid,
   required,
   validate,
   textArea = false,
+  keyboardType
 }: InputFormProps<T>) {
   const {
     field: { value, onChange },
@@ -48,7 +49,7 @@ export default function InputForm<T extends FieldValues>({
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <FormControl isInvalid={isInvalid}>
+    <FormControl isInvalid={!!error}>
       <View className="gap-y-1">
         <FormControlLabel>
           <FormControlLabelText className="text-slate-500">
@@ -70,6 +71,7 @@ export default function InputForm<T extends FieldValues>({
                 placeholder={placeholder}
                 value={value}
                 onChangeText={onChange}
+                keyboardType={keyboardType}
               />
               {type === "password" && (
                 <InputSlot onPress={() => setShowPassword((prev) => !prev)}>
@@ -103,6 +105,7 @@ export default function InputForm<T extends FieldValues>({
                 placeholder={placeholder}
                 onChangeText={onChange}
                 value={value}
+                className="text-slate-500"
               />
             </Textarea>
           </>

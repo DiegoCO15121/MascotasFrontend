@@ -14,6 +14,7 @@ import StepOne from "../components/register/StepOne";
 import StepTwo from "../components/register/StepTwo";
 import { useRegisterForm } from "../hooks/register/useRegisterForm";
 import StandarButton from "@/shared/ui/buttons/StandarButton";
+import ArrowButton from "@/shared/ui/buttons/ArrowButton";
 
 const { width } = Dimensions.get("window");
 
@@ -68,7 +69,7 @@ export default function RegisterScreen() {
         </Animated.View>
 
         <View className="items-center">
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={step === 0 ? handleNext : () => goToStep(0)}
             className="w-14 h-14 bg-primary-color rounded-full items-center justify-center"
           >
@@ -77,7 +78,12 @@ export default function RegisterScreen() {
               size={24}
               color="white"
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
+
+          <ArrowButton
+            onPress={step === 0 ? handleNext : () => goToStep(0)}
+            right={step === 0}
+          />
         </View>
 
         <View className="gap-y-10">

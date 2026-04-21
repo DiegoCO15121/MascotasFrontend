@@ -16,7 +16,6 @@ export default function LoginForm() {
           name="email"
           placeholder="example@example.com"
           label="Email"
-          isInvalid={!!errors.email}
         />
 
         <InputForm
@@ -25,7 +24,6 @@ export default function LoginForm() {
           type="password"
           placeholder="Tu contraseña"
           label="Password"
-          isInvalid={!!errors.password}
         />
 
         <Link href={"/auth/login"}>

@@ -46,7 +46,6 @@ export default function StepOne() {
             name="firstName"
             placeholder="Tu nombre"
             label="Nombre"
-            isInvalid={!!errors.firstName}
             required="El nombre es requerido"
           />
 
@@ -55,7 +54,6 @@ export default function StepOne() {
             name="lastName"
             placeholder="Tus apellidos"
             label="Apellidos"
-            isInvalid={!!errors.lastName}
             required="Los apellidos son requeridos"
           />
         </>
@@ -66,7 +64,6 @@ export default function StepOne() {
             name="name"
             placeholder="Nombre de refugio"
             label="Nombre de Refugio"
-            isInvalid={!!errors.name}
             required="El nombre del refugio es requerido"
           />
 
@@ -75,7 +72,6 @@ export default function StepOne() {
             name="description"
             placeholder="Describe tu refugio..."
             label="Descripción"
-            isInvalid={!!errors.description}
             required="La descripción es requerida"
             textArea
           />
@@ -87,8 +83,8 @@ export default function StepOne() {
         name="phone"
         placeholder="123 123 1234"
         label="Telefóno"
-        isInvalid={!!errors.phone}
         required="El número de teléfono es requerido"
+        keyboardType='phone-pad'
       />
     </View>
   );

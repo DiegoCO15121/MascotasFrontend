@@ -35,11 +35,12 @@ export default function InputSelect({
         defaultValue={value}
         initialLabel={intialLabel}
         onValueChange={onChange}
+        className="border-slate-500!"
       >
         <SelectTrigger
           variant="outline"
           size="md"
-          className="flex flex-row justify-between"
+          className="flex flex-row justify-between border-slate-500!"
         >
           <SelectInput className="text-slate-500" placeholder="Select option" />
           <Entypo name="chevron-down" size={24} color="#62748e" />

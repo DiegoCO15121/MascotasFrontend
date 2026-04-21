@@ -13,7 +13,7 @@ export default function RehydrateSessionProvider({
 
   useEffect(() => {
     const init = async () => {
-      setIsLoading(true);
+      setIsLoading(false);
 
       try {
         await auth.refreshSessionUseCase.execute();

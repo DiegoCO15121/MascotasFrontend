@@ -9,10 +9,12 @@ import {
   TabsContent,
   TabsIndicator,
 } from "@/shared/ui/tabs";
+import RequestContent from "../components/RequestContent";
+import ApplicationContent from "../components/ApplicationContent";
 
 export default function AdoptionsScreen() {
   return (
-    <View className=" bg-green-200 ">
+    <View className="">
       <Tabs defaultValue="requests">
         <TabsList>
           <TabsTrigger value="requests">
@@ -25,13 +27,13 @@ export default function AdoptionsScreen() {
           <TabsIndicator />
         </TabsList>
 
-        <TabsContentWrapper>
+        <TabsContentWrapper className={"mt-8"}>
           <TabsContent value="requests">
-            <Text>Requests</Text>
+            <RequestContent />
           </TabsContent>
 
           <TabsContent value="applications">
-            <Text>Applications</Text>
+            <ApplicationContent />
           </TabsContent>
         </TabsContentWrapper>
       </Tabs>
