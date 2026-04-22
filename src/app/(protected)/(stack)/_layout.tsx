@@ -5,8 +5,9 @@ export default function RootLayout() {
   return (
     <Stack
       screenOptions={{
-        headerBackTitle: "",
-        headerTitle: "",
+        /* headerBackTitle: "",
+        headerTitle: "Regresar al inicio", */
+        headerTitleStyle: { color: "#80c8ed" },
         headerShadowVisible: false,
         headerStyle: { backgroundColor: "#f1f5f9" },
       }}
@@ -14,15 +15,9 @@ export default function RootLayout() {
         <GlobalAppLayout>{children}</GlobalAppLayout>
       )}
     >
-      <Stack.Screen name="myProfile" />
-      <Stack.Screen name="notifications" />
-      <Stack.Screen
-        name="posts/steps"
-        options={{
-          headerTitle: "Regresar al inicio",
-          headerTitleStyle: { color: "#80c8ed" },
-        }}
-      />
+      <Stack.Screen name="myProfile" options={{headerTitle: 'Mi Perfil'}} />
+      <Stack.Screen name="notifications" options={{headerTitle: 'Notificaciones'}} />
+      <Stack.Screen name="posts/steps" options={{headerTitle: 'Regresar al Inicio'}}/>
     </Stack>
   );
 }
