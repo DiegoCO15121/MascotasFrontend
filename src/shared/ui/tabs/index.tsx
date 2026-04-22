@@ -29,7 +29,7 @@ const tabsStyle = tva({
 });
 
 const tabsListStyle = tva({
-  base: 'flex relative w-full z-10 bg-slate-500 p-1 rounded-lg',
+  base: 'flex relative w-full z-10 bg-primary-color p-1 rounded-lg',
   variants: {
     orientation: {
       horizontal: 'flex-row',
@@ -42,6 +42,7 @@ const tabsTriggerStyle = tva({
   base: 'justify-center relative z-30 flex-1 items-center web:outline-none data-[disabled=true]:opacity-40 data-[focus-visible=true]:web:ring-2 data-[focus-visible=true]:web:ring-primary/20  px-3 py-1.5 flex-row gap-1',
   parentVariants: {
     variant: {
+      
       underlined: '',
       filled: 'rounded-lg',
     },
@@ -49,7 +50,7 @@ const tabsTriggerStyle = tva({
 });
 
 const tabsTriggerTextStyle = tva({
-  base: 'text-foreground/70 data-[selected=true]:text-foreground font-medium data-[hover=true]:text-foreground/90 ',
+  base: 'text-slate-700  data-[selected=true]:text-foreground font-bold data-[hover=true]:text-foreground/90 ',
  
 });
 
@@ -71,7 +72,7 @@ const tabsIndicatorStyle = tva({
   parentVariants: {
     variant: {
       underlined: 'border-b  border-primary',
-      filled: 'bg-background z-20  rounded-lg',
+      filled: 'bg-white z-20  rounded-lg',
     },
   },
 });
