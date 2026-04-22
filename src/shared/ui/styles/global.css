@@ -27,6 +27,7 @@
     --ring: 212 212 212;
     --accent: 247 247 247;
     --accent-foreground: 52 52 52;
+    --color-primary: 128 200 237;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -110,5 +111,5 @@
   --color-ring: rgb(var(--ring));
   --color-accent: rgb(var(--accent));
   --color-accent-foreground: rgb(var(--accent-foreground));
-  --color-primary-color: "#80c8ed";
+  --color-primary-color: rgb(var(--color-primary)) ;
 }
