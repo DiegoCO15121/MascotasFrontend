@@ -15,10 +15,7 @@ export default function StepTwo() {
   const {
     control,
     setValue,
-    formState: { errors },
   } = useFormContext<RegisterFormValuesType>();
-
-  //console.log(location)
 
   const password = useWatch({ name: "password", control });
 
@@ -55,7 +52,6 @@ export default function StepTwo() {
         name="email"
         placeholder="example@example.com"
         label="Email"
-        isInvalid={!!errors.email}
         required="El email es requerido"
         validate={validateEmail}
       />
@@ -66,7 +62,6 @@ export default function StepTwo() {
         type="password"
         placeholder="Tu contraseña"
         label="Password"
-        isInvalid={!!errors.password}
         validate={validatePassword}
         required="La contraseña es requerida"
       />
@@ -77,7 +72,6 @@ export default function StepTwo() {
         type="password"
         placeholder="Tu contraseña"
         label="Confirmar contraseña"
-        isInvalid={!!errors.confirmPassword}
         validate={(value) =>
           value === password || "Las contraseñas no coinciden"
         }

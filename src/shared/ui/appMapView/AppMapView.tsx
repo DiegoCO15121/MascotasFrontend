@@ -23,8 +23,6 @@ export default function AppMapView({
     lngDelta: 0.003,
   });
 
-  //console.log(coords)
-
   useEffect(() => {
   setCoords((prev) => ({
     ...prev,

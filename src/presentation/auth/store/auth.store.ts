@@ -15,7 +15,7 @@ export const useAuthStore = create<AuthState>()(
         userEmail: null,
 
         setUserEmail: (userEmail) => {
-          set({ userEmail }, false, "auth/setUserEmail");
+          set({ userEmail: userEmail.toLocaleLowerCase() }, false, "auth/setUserEmail");
         },
 
         clearUserEmail: () => {

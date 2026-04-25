@@ -21,7 +21,7 @@ export const createAuthContainer = () => {
     registerUseCase: new RegisterUseCase(authRepository),
     loginUseCase: new LoginUseCase(authRepository, secureStorage),
     refreshSessionUseCase,
-    logOutUseCase: new LogOutUseCase(authRepository), // aun falta inyectar el secureStorage
+    logOutUseCase: new LogOutUseCase(authRepository, secureStorage),
     verifyEmailUseCase: new VerifyEmailUseCase(authRepository),
     resendVerifyEmailUseCase: new ResendVerifyEmailUseCase(authRepository),
     authManager: new AuthManagerImpl(refreshSessionUseCase)

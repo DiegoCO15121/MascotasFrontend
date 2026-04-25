@@ -70,7 +70,7 @@ export class AuthRepositoryImpl implements AuthRepository {
         {},
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${"asdf"}`,
           },
         },
       );
@@ -83,7 +83,6 @@ export class AuthRepositoryImpl implements AuthRepository {
 
       return response.data;
     } catch (error) {
-      console.log(error);
       if (isAxiosError(error)) {
         throw new Error(error.response?.data.message ?? "Error en el servidor");
       }
@@ -134,7 +133,7 @@ export class AuthRepositoryImpl implements AuthRepository {
   async resendVerifyEmail(email: string): Promise<ResendVerifyEmailResult> {
     try {
       const { data } = await restClient.post(
-        `${this.url}/resend-email-verfication`,
+        `${this.url}/resend-email-verification`,
         { email },
       );
 

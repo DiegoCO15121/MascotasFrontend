@@ -9,7 +9,6 @@ export default function RehydrateSessionProvider({
   const { setAuth } = useAuthSessionStore();
   const { setIsLoading } = useSpinnerStore();
   const auth = useMemo(() => createAuthContainer(), []);
-  
 
   useEffect(() => {
     const init = async () => {
