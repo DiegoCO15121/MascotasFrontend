@@ -1,4 +1,4 @@
-import { SecureStorage } from "@/core/contracts/secureStorage";
+import { SecureStorage } from "@/core/contracts";
 import * as SecureStore from "expo-secure-store";
 
 export class SecureStorageImpl implements SecureStorage {

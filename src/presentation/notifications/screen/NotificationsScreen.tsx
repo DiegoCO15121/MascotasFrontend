@@ -1,6 +1,5 @@
-import { View, Text } from 'react-native'
-import React from 'react'
 import NotificationCard from '../components/NotificationCard'
+import { View, Text } from 'react-native'
 
 export default function NotificationsScreen() {
   return (

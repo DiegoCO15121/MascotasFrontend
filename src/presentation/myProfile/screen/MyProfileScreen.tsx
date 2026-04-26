@@ -1,10 +1,7 @@
-import { View, Text, Pressable } from "react-native";
-import React from "react";
-import InputImage from "@/shared/ui/inputs/InputImage";
-import InputForm from "@/shared/ui/inputs/InputForm";
+import { InputForm, InputImage } from "@/shared/ui/inputs";
+import { StandarButton, UbicationButton } from "@/shared/ui/buttons";
 import { useMyProfileForm } from "../hooks/useMyProfileForm";
-import StandarButton from "@/shared/ui/buttons/StandarButton";
-import UbicationButton from "@/shared/ui/buttons/UbicationButton";
+import { View } from "react-native";
 
 export default function MyProfileScreen() {
   const { control, errors } = useMyProfileForm();

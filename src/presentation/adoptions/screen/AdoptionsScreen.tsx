@@ -1,5 +1,3 @@
-import { View, Text } from "react-native";
-import React from "react";
 import {
   Tabs,
   TabsContentWrapper,
@@ -11,6 +9,8 @@ import {
 } from "@/shared/ui/tabs";
 import RequestContent from "../components/RequestContent";
 import ApplicationContent from "../components/ApplicationContent";
+import { View } from "react-native";
+import React from "react";
 
 export default function AdoptionsScreen() {
   return (

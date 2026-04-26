@@ -1,6 +1,6 @@
+import AdoptionCard from './AdoptionCard'
 import { View } from 'react-native'
 import React from 'react'
-import AdoptionCard from './AdoptionCard'
 
 export default function RequestContent() {
   return (

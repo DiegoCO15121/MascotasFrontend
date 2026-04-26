@@ -1,13 +1,11 @@
-import { Text, View } from "react-native";
-import React from "react";
-import { useController, useFormContext } from "react-hook-form";
+import {InputGroupRadios, InputForm, InputSelect} from "@/shared/ui/inputs/";
+import {ArrowButton, } from "@/shared/ui/buttons";
 import { CreatePostFormValuesType } from "../form/createPost.types";
-import InputSelect from "@/shared/ui/inputs/InputSelect";
 import { petSize, petSterilized, petVaccinated } from "../data/createPost.data";
-import InputForm from "@/shared/ui/inputs/InputForm";
-import InputGroupRadios from "@/shared/ui/inputs/InputGroupRadios";
-import ArrowButton from "@/shared/ui/buttons/ArrowButton";
 import { useRouter } from "expo-router";
+import { useController, useFormContext } from "react-hook-form";
+import { Text, View } from "react-native";
+
 
 export default function StepTwoScreen() {
   const { trigger, control } = useFormContext<CreatePostFormValuesType>();

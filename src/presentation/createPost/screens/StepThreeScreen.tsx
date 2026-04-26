@@ -1,12 +1,13 @@
-import { ScrollView, Text, View } from "react-native";
-import React from "react";
-import InputImage from "@/shared/ui/inputs/InputImage";
-import StandarButton from "@/shared/ui/buttons/StandarButton";
-import ArrowButton from "@/shared/ui/buttons/ArrowButton";
-import { useRouter } from "expo-router";
-import UbicationButton from "@/shared/ui/buttons/UbicationButton";
-import { useFormContext } from "react-hook-form";
+import { InputImage } from "@/shared/ui/inputs";
+import {
+  StandarButton,
+  ArrowButton,
+  UbicationButton,
+} from "@/shared/ui/buttons";
 import { CreatePostFormValuesType } from "../form/createPost.types";
+import { useRouter } from "expo-router";
+import { useFormContext } from "react-hook-form";
+import { ScrollView, Text, View } from "react-native";
 
 export default function StepThreeScreen() {
   const router = useRouter();

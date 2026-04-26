@@ -1,5 +1,4 @@
-import { Token } from "graphql";
-import { z, ZodSchema } from "zod";
+import { z } from "zod";
 
 export const LoginResponseSchema = z.object({
   accessToken: z.string(),

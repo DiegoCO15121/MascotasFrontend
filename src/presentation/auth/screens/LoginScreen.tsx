@@ -1,9 +1,8 @@
-import SocialMediaButtons from "@/shared/ui/buttons/SocialMediaButtons";
-import StandarButton from "@/shared/ui/buttons/StandarButton";
+import { SocialMediaButtons } from "@/shared/ui/buttons";
+import LoginForm from "../components/LoginForm";
 import { Link } from "expo-router";
 import React from "react";
 import { Image, Text, View } from "react-native";
-import LoginForm from "../components/LoginForm";
 
 export default function LoginScreen() {
   return (

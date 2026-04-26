@@ -1,6 +1,5 @@
-import { View, Text } from "react-native";
-import React from "react";
 import Entypo from "@expo/vector-icons/Entypo";
+import { View, Text } from "react-native";
 
 export default function NotificationCard() {
   return (

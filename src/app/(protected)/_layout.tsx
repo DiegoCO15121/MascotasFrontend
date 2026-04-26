@@ -4,9 +4,9 @@ import { Stack } from "expo-router";
 export default function RootLayout() {
   return (
     <>
-      <ProtectedGuard>
+    {/*   <ProtectedGuard>
+      </ProtectedGuard> */}
         <Stack screenOptions={{ headerShown: false }} />
-      </ProtectedGuard>
     </>
   );
 }

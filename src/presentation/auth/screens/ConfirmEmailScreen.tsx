@@ -1,16 +1,16 @@
-import { View, Text, Image } from "react-native";
-import React, { useEffect, useRef, useState } from "react";
-import StandarButton from "@/shared/ui/buttons/StandarButton";
-import DashedOTPInput from "../components/input/DashedOTPInput";
-import { useConfirmEmailForm } from "../hooks/confirm-email/useConfirmEmailForm";
+import { StandarButton } from "@/shared/ui/buttons";
+import { useButtonColdown } from "@/shared/loading/hooks/useButtonCooldown";
 import {
   FormControl,
   FormControlError,
   FormControlErrorText,
 } from "@/shared/ui/gluestack/form-control";
-import { useResendConfirmEmail } from "../hooks/resend-confirm-email/useResendConfirmEmail";
+import DashedOTPInput from "../components/input/DashedOTPInput";
+import { useConfirmEmailForm } from "../hooks";
+import { useResendConfirmEmail } from "../hooks";
 import { useAuthStore } from "../store/auth.store";
-import { useButtonColdown } from "@/shared/loading/hooks/useButtonCooldown";
+import { View, Text, Image } from "react-native";
+import React from "react";
 
 export default function ConfirmEmailScreen() {
   const { errors, onChange, value, submit } = useConfirmEmailForm();

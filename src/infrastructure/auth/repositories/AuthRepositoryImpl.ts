@@ -1,5 +1,10 @@
-import { AuthRepository } from "@/domain/auth/repositories/AuthRepository";
-import { RegisterData } from "@/domain/auth/dto";
+import { isAxiosError } from "axios";
+import {
+  AuthRepository,
+  RegisterData,
+  ResendVerifyEmailResult,
+  VerifyEmailResult,
+} from "@/domain/auth";
 import { restClient } from "../api/restClient";
 import {
   LoginResponseSchema,
@@ -8,11 +13,6 @@ import {
   ResendVerifyEmailSchema,
   VerifyEmailSchema,
 } from "../validation/auth.schema";
-import { isAxiosError } from "axios";
-import {
-  ResendVerifyEmailResult,
-  VerifyEmailResult,
-} from "@/domain/auth/entities";
 
 export class AuthRepositoryImpl implements AuthRepository {
   private url: string = "/auth";

@@ -1,9 +1,6 @@
+import { InputSearch } from "@/shared/ui/inputs";
+import { SummaryCard, LoaderCard, MiniCard } from "@/shared/ui/cards";
 import { View, ScrollView, Text } from "react-native";
-import React from "react";
-import InputSearch from "@/shared/ui/inputs/InputSearch";
-import MiniCard from "@/shared/ui/cards/MiniCard";
-import LoaderCard from "@/shared/ui/cards/LoaderCard";
-import SummaryCard from "@/shared/ui/cards/SummaryCard";
 
 export default function Feed() {
   return (
@@ -14,11 +11,15 @@ export default function Feed() {
 
       <View className="gap-y-5">
         <View className="gap-y-2">
-          <Text className="bg-red-200 rounded-full py-1 px-3  
-          text-red-800 font-bold max-w-3/12 text-center">
+          <Text
+            className="bg-red-200 rounded-full py-1 px-3  
+          text-red-800 font-bold max-w-3/12 text-center"
+          >
             Urgencia
           </Text>
-          <Text className="text-xl font-semibold text-slate-700">Recientemente Pérdidos</Text>
+          <Text className="text-xl font-semibold text-slate-700">
+            Recientemente Pérdidos
+          </Text>
         </View>
 
         <ScrollView horizontal>

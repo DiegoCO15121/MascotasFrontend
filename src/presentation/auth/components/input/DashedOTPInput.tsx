@@ -1,7 +1,7 @@
-import { View, Text, Alert } from "react-native";
 import { OTPInput, type SlotProps } from "input-otp-native";
 import type { OTPInputRef } from "input-otp-native";
 import { useRef } from "react";
+import { View, Text } from "react-native";
 
 import Animated, {
   useAnimatedStyle,

@@ -1,11 +1,9 @@
-import { useImageField } from "@/shared/hooks/useImageField";
-import InputForm from "@/shared/ui/inputs/InputForm";
-import InputImage from "@/shared/ui/inputs/InputImage";
-import InputSelect from "@/shared/ui/inputs/InputSelect";
-import React from "react";
+import { useImageField } from "@/shared/hooks";
+import { InputForm, InputImage, InputSelect } from "@/shared/ui/inputs";
+import { RegisterFormValuesType } from "../../forms/register/register.types";
 import { useController, useFormContext } from "react-hook-form";
 import { View } from "react-native";
-import { RegisterFormValuesType } from "../../forms/register/register.types";
+import React from "react";
 
 const userTypes = [
   { label: "Persona", value: "person" },
@@ -13,10 +11,7 @@ const userTypes = [
 ];
 
 export default function StepOne() {
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext<RegisterFormValuesType>();
+  const { control } = useFormContext<RegisterFormValuesType>();
 
   const {
     field: { onChange: onChangeUser, value: user },
@@ -84,7 +79,7 @@ export default function StepOne() {
         placeholder="123 123 1234"
         label="Telefóno"
         required="El número de teléfono es requerido"
-        keyboardType='phone-pad'
+        keyboardType="phone-pad"
       />
     </View>
   );

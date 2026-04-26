@@ -1,6 +1,7 @@
-
-import { AuthManager } from "@/core/contracts/authManager";
+import { AuthManager } from "@/core/contracts/AuthManager";
 import { RefreshSessionUseCase } from "./refreshSessionUseCase";
+
+
 
 export class AuthManagerImpl implements AuthManager {
   private isRefreshing = false;

@@ -1,6 +1,6 @@
-import { View, Text } from "react-native";
-import React from "react";
 import AdoptionCard from "./AdoptionCard";
+import { View } from "react-native";
+import React from "react";
 
 export default function ApplicationContent() {
   return (

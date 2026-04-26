@@ -1,4 +1,4 @@
-import { createApolloClient } from "@/core/apollo/client";
+import { createApolloClient } from "@/core/apollo";
 import { createAuthContainer } from "@/infrastructure/auth/container/authContainer";
 import { SecureStorageImpl } from "@/infrastructure/storage/SecureStorageImpl";
 

@@ -1,20 +1,15 @@
-import SocialMediaButtons from "@/shared/ui/buttons/SocialMediaButtons";
-import { FontAwesome } from "@expo/vector-icons";
-import { Link } from "expo-router";
-import React, { useRef, useState } from "react";
-import { FormProvider } from "react-hook-form";
 import {
-  Animated,
-  Dimensions,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+  SocialMediaButtons,
+  StandarButton,
+  ArrowButton,
+} from "@/shared/ui/buttons";
 import StepOne from "../components/register/StepOne";
 import StepTwo from "../components/register/StepTwo";
 import { useRegisterForm } from "../hooks/register/useRegisterForm";
-import StandarButton from "@/shared/ui/buttons/StandarButton";
-import ArrowButton from "@/shared/ui/buttons/ArrowButton";
+import { Link } from "expo-router";
+import { FormProvider } from "react-hook-form";
+import { Animated, Dimensions, Text, View } from "react-native";
+import React, { useRef, useState } from "react";
 
 const { width } = Dimensions.get("window");
 
