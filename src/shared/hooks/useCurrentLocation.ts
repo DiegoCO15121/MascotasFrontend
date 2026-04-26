@@ -5,21 +5,34 @@ export const useCurrentLocation = () => {
   const [location, setLocation] = useState<{
     latitude: number;
     longitude: number;
-  }>({ latitude: 17.074145120215753, longitude: -96.72309607023104 });
-
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    /*   let cancelled = false; */
+
     (async () => {
       const res = await getCurrentLocation();
+      /*   if (cancelled) return; */
 
       if ("error" in res) {
         setError(res.error ?? null);
-        return;
+        setLocation({
+          latitude: 17.074145120215753,
+          longitude: -96.72309607023104,
+        });
+      } else {
+        setLocation(res);
       }
-      setLocation(res);
+
+      setLoading(false);
     })();
+
+    /* return () => {
+      cancelled = true;
+    }; */
   }, []);
 
-  return { location, error };
+  return { location, error, loading };
 };

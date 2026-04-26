@@ -16,7 +16,7 @@ export const registerDefaultValues = {
   description: "",
 
   location: {
-    latitude: 17.074145120215753,
-    longitude: -96.72309607023104
+    /* latitude: 17.074145120215753,
+    longitude: -96.72309607023104 */
   }
 };

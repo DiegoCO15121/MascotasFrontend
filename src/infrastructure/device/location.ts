@@ -7,7 +7,7 @@ export const getCurrentLocation = async () => {
     return { error: "PERMISSION_DENIED" };
   }
 
-  const location = await Location.getCurrentPositionAsync({});
+  const location = await Location.getCurrentPositionAsync();
 
   return {
     latitude: location.coords.latitude,

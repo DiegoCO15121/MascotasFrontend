@@ -9,28 +9,25 @@ import {
   validateEmail,
   validatePassword,
 } from "../../forms/register/register.rules";
+import SecondarySpinner from "@/shared/loading/ui/SecondarySpinner";
 
 export default function StepTwo() {
-  const { location } = useCurrentLocation();
-  const {
-    control,
-    setValue,
-  } = useFormContext<RegisterFormValuesType>();
-
-  const password = useWatch({ name: "password", control });
-
+  const { location, loading } = useCurrentLocation();
+  const { control, setValue } = useFormContext<RegisterFormValuesType>();
   const {
     field: { onChange, value },
+    fieldState: { isTouched },
   } = useController<RegisterFormValuesType, "location">({
     name: "location",
     control,
   });
+  const password = useWatch({ name: "password", control });
 
   useEffect(() => {
-    if (location) {
+    if (location && !isTouched) {
       setValue("location", location);
     }
-  }, [location]);
+  }, [location?.latitude, location?.longitude]);
 
   return (
     <View className="gap-y-3">
@@ -38,12 +35,15 @@ export default function StepTwo() {
         <Text className="text-slate-500 font-bold">
           Proporciona tu ubicación
         </Text>
-        {location && (
+
+        {!loading ? (
           <MapComponent
             onChangeLocation={onChange}
-            latitude={value?.latitude ?? location.latitude}
-            longitude={value?.longitude ?? location.longitude}
+            latitude={value?.latitude ?? location!.latitude}
+            longitude={value?.longitude ?? location!.longitude}
           />
+        ) : (
+          <SecondarySpinner />
         )}
       </View>
 
