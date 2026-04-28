@@ -2,8 +2,8 @@ import { View, Text } from "react-native";
 import React from "react";
 import SpinnerView from "@/shared/loading/ui/SpinnerView";
 import { SafeAreaView } from "react-native-safe-area-context";
-import MyProfileButton from "../buttons/MyProfileButton";
 import NotificationButton from "../buttons/NotificationButton";
+import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 
 export default function TabsNavigationHeader() {
   return (
@@ -11,9 +11,10 @@ export default function TabsNavigationHeader() {
       <SpinnerView />
       <SafeAreaView>
         <View className="flex flex-row w-full justify-between items-center px-5">
-          <View className="flex-row items-center gap-x-4">
-            <MyProfileButton value={null} />
-            <Text className="text-slate-800 font-semibold">Usuario</Text>
+          <View className="flex-row items-center">
+            <Text className="text-primary-color uppercase text-xl font-bold">
+              Masc<FontAwesome5 name="paw" size={20} color="#80c8ed"/>tas
+            </Text>
           </View>
 
           <View>

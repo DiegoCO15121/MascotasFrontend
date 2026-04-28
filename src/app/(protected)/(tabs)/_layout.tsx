@@ -58,12 +58,22 @@ export default function _layout() {
         }}
       />
 
-      <Tabs.Screen
+      {/* <Tabs.Screen
         name="chat"
         options={{
           title: "ChatGPT",
           tabBarIcon: ({ color }) => (
             <Entypo size={28} name="chat" color={color} />
+          ),
+        }}
+      /> */}
+
+      <Tabs.Screen
+        name="myProfile"
+        options={{
+          title: "Mi perfil",
+          tabBarIcon: ({ color }) => (
+            <FontAwesome name="user" size={28} color={color} />
           ),
         }}
       />

@@ -15,7 +15,6 @@ export default function RootLayout() {
         <GlobalAppLayout>{children}</GlobalAppLayout>
       )}
     >
-      <Stack.Screen name="myProfile" options={{headerTitle: 'Mi Perfil'}} />
       <Stack.Screen name="notifications" options={{headerTitle: 'Notificaciones'}} />
       <Stack.Screen name="posts/steps" options={{headerTitle: 'Regresar al Inicio'}}/>
     </Stack>
