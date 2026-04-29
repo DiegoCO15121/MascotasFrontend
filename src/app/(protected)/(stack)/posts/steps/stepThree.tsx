@@ -1,6 +1,6 @@
 import { View, Text } from 'react-native'
 import React from 'react'
-import StepThreeScreen from '@/presentation/createPost/screens/StepThreeScreen'
+import StepThreeScreen from '@/presentation/posts/createPost/screens/StepThreeScreen'
 
 export default function index() {
   return (

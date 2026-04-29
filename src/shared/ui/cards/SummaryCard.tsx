@@ -1,9 +1,17 @@
+import { useRouter } from "expo-router";
 import React from "react";
-import { View, Text } from "react-native";
+import { View, Text, Pressable } from "react-native";
+
+type SummaryCardProps = {
+  id: string
+}
 
 export default function SummaryCard() {
+  const router = useRouter();
+
   return (
-    <View className="bg-white rounded-xl">
+    <Pressable onPress={() => router.push('/posts/detail/1')}>
+      <View className="bg-white rounded-xl">
       <View className="bg-slate-700 w-full h-70 rounded-t-xl rounded-b-lg" />
 
       <View className="flex-row justify-between items-center p-3">
@@ -23,5 +31,6 @@ export default function SummaryCard() {
         </View>
       </View>
     </View>
+    </Pressable>
   );
 }

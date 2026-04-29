@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import React from "react";
-import StepOneScreen from "@/presentation/createPost/screens/StepOneScreen";
+import StepOneScreen from "@/presentation/posts/createPost/screens/StepOneScreen";
 
 export default function stepOne() {
   return (

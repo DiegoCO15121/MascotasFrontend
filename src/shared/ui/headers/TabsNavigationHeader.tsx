@@ -7,7 +7,7 @@ import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 
 export default function TabsNavigationHeader() {
   return (
-    <View className="bg-white border-b border-slate-200 rounded-lg w-full">
+    <View className="bg-white border-b border-slate-200 rounded-2xl shadow-lg shadow-blue-200 w-full">
       <SpinnerView />
       <SafeAreaView>
         <View className="flex flex-row w-full justify-between items-center px-5">
