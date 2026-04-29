@@ -1,2 +1,1 @@
-export * from './AuthResult';
-export * from './User';
+export * from './Auth';

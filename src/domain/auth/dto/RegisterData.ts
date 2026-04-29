@@ -1,5 +1,5 @@
-import { Coordinates } from "@/domain/shared/value-objects/Coordinates";
-import { USER_TYPES } from "../entities/User";
+import { Location } from "@/domain/shared/value-objects/location";
+import { USER_TYPES } from "../../user/enums/User";
 
 export type RegisterData =
   | {
@@ -7,7 +7,7 @@ export type RegisterData =
       email: string;
       password: string;
       phone: string;
-      location: Coordinates;
+      location: Location;
       person: {
         firstName: string;
         lastName: string;
@@ -18,7 +18,7 @@ export type RegisterData =
       email: string;
       password: string;
       phone: string;
-      location: Coordinates;
+      location: Location;
       shelter: {
         name: string;
         description: string;

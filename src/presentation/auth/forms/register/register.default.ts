@@ -1,4 +1,4 @@
-import { USER_TYPES } from "@/domain/auth/entities/User";
+import { USER_TYPES } from "@/domain/user/enums/User";
 
 export const registerDefaultValues = {
   userType: USER_TYPES.PERSON,

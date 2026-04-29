@@ -1,7 +1,7 @@
-import { RegisterResult } from "@/domain/auth/entities";
 import { AuthRepository } from "@/domain/auth/repositories/AuthRepository";
 import { RegisterDataType } from "./registerData";
 import { mapToRegisterDTO } from "./register.mapper";
+import { RegisterResult } from "@/domain/auth/responses/AuthResponse";
 
 export class RegisterUseCase {
   constructor(private authRepository: AuthRepository) {}

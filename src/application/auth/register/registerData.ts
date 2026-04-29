@@ -1,4 +1,4 @@
-import { USER_TYPES, UserType } from "@/domain/auth/entities";
+import { USER_TYPES } from "@/domain/user/enums/User";
 
 export type RegisterDataType =
   | {
