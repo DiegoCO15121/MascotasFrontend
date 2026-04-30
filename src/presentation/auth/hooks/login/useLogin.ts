@@ -13,6 +13,7 @@ export const useLogin = () => {
 
   return useMutation({
     mutationFn: async (data: LoginFormValuesType) => loginUseCase.execute(data),
+    retry: false,
     onSuccess: (data) => {
       showToast({
         title: "¡Bienvenido!",

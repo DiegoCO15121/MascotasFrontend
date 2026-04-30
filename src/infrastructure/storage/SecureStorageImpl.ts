@@ -23,4 +23,8 @@ export class SecureStorageImpl implements SecureStorage {
       SecureStore.deleteItemAsync("refresh_token"),
     ]);
   }
+
+  async setUserType(userType: string): Promise<void> {
+    await SecureStore.setItemAsync('userType', userType )
+  }
 }

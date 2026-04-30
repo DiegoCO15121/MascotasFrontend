@@ -3,4 +3,5 @@ export interface SecureStorage {
     getRefreshToken() : Promise<string | null>
     setTokens(accessToken: string, refreshToken: string) : Promise<void>
     clearTokens() : Promise<void>
+    setUserType(userType: string) : Promise<void>
 }

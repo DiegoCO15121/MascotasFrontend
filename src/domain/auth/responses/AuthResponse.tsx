@@ -13,6 +13,6 @@ export interface ResendVerifyEmailResult {
 }
 
 export interface LoginResult {
-  session: Auth;
+  tokens: Auth;
   userType: string;
 }

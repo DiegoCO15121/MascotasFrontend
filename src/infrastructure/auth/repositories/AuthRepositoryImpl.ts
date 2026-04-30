@@ -1,9 +1,5 @@
 import { isAxiosError } from "axios";
-import {
-  AuthRepository,
-  RegisterData,
- 
-} from "@/domain/auth";
+import { AuthRepository, RegisterData } from "@/domain/auth";
 import { restClient } from "../api/restClient";
 import {
   LoginResponseSchema,
@@ -12,8 +8,10 @@ import {
   ResendVerifyEmailSchema,
   VerifyEmailSchema,
 } from "../validation/auth.schema";
-import { mapLoginResponse } from "@/application/auth/login/mapper";
-import { ResendVerifyEmailResult, VerifyEmailResult } from "@/domain/auth/responses/AuthResponse";
+import {
+  ResendVerifyEmailResult,
+  VerifyEmailResult,
+} from "@/domain/auth/responses/AuthResponse";
 
 export class AuthRepositoryImpl implements AuthRepository {
   private url: string = "/auth";
@@ -31,9 +29,7 @@ export class AuthRepositoryImpl implements AuthRepository {
         throw new Error("Respuesta inválida del servidor");
       }
 
-      const responseMapped = mapLoginResponse(data)
-
-      return responseMapped;
+      return response.data;
     } catch (error) {
       if (isAxiosError(error)) {
         throw new Error(error.response?.data.message ?? "Error en el servidor");

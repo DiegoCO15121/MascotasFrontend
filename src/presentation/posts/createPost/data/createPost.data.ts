@@ -1,5 +1,5 @@
-import { PETS_SEX, PETS_SIZE } from "@/domain/pets/entities/Pets";
 import { POST_TYPE } from "@/domain/post/entities/Post";
+import { PET_SEX, PET_SIZE } from "@/domain/shared/value-objects/pet";
 
 export const postTypes = [
   { label: "Adopción", value: POST_TYPE.ADOPTION },
@@ -7,15 +7,15 @@ export const postTypes = [
 ];
 
 export const petSex = [
-  { label: "Macho", value: PETS_SEX.MALE },
-  { label: "Hembra", value: PETS_SEX.FEMALE },
+  { label: "Macho", value: PET_SEX.MALE },
+  { label: "Hembra", value: PET_SEX.FEMALE },
 ];
 
 export const petSize = [
-  { label: "Pequeño", value: PETS_SIZE.SMALL },
-  { label: "Mediano", value: PETS_SIZE.MEDIUM },
-  { label: "Grande", value: PETS_SIZE.LARGE },
-  { label: "Extra Grande", value: PETS_SIZE.EXTRA_LARGE },
+  { label: "Pequeño", value: PET_SIZE.SMALL },
+  { label: "Mediano", value: PET_SIZE.MEDIUM },
+  { label: "Grande", value: PET_SIZE.LARGE },
+  { label: "Extra Grande", value: PET_SIZE.EXTRA_LARGE },
 ];
 
 export const petSterilized = [

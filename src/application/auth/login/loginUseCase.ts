@@ -2,7 +2,6 @@ import { SecureStorage } from "@/core/contracts/secureStorage";
 import { LoginData } from "@/domain/auth/dto";
 import { AuthRepository } from "@/domain/auth/repositories/AuthRepository";
 import { LoginResult } from "@/domain/auth/responses/AuthResponse";
-import { mapLoginResponse } from "./mapper";
 
 export class LoginUseCase {
   constructor(
@@ -21,15 +20,12 @@ export class LoginUseCase {
       data.password,
     );
 
-    const responseMapped = mapLoginResponse(response)
-
-    const {session, userType} = responseMapped
-
-    await this.secureStorage.setTokens(
-      session.accessToken,
-      session.refreshToken
-    );
-  
+    const { tokens, userType } = response;
+    
+    await Promise.all([
+      this.secureStorage.setTokens(tokens.accessToken, tokens.refreshToken),
+      this.secureStorage.setUserType(userType),
+    ]);
 
     return response;
   }
