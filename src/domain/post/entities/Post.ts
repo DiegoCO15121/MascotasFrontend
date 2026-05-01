@@ -1,25 +1,29 @@
-export enum POST_TYPE {
- ADOPTION = 'adoption',
- LOST = 'lost'
-}
+import { Location } from "@/domain/shared/value-objects/location";
+import { POST_TYPE } from "../enums";
+import { PET_SEX, PET_SIZE } from "@/domain/shared/value-objects/pet";
 
-export enum SEX_PET {
+export interface Post {
+  id: string;
+  userId: string;
 
-}
+  postType: POST_TYPE;
 
-export interface posts {
-    postType: POST_TYPE,
-    petName: string,
-    yearOfBirth: string
-    sex: string
-    breedId: string
-    location: {
-        latitude: number,
-        longitude: number,
-    }
-    size: string, 
-    description: string,
-    color: string,
-    isSterilized: string,
-    isVaccinate: string
+  location: Location;
+
+  pet: {
+    name: string;
+    yearOfBirth?: number;
+    sex: PET_SEX;
+    breed?: string;
+    size?: PET_SIZE;
+    color?: string;
+    description?: string;
+    isSterilized?: boolean;
+    isVaccinated?: boolean;
+  };
+
+  images: string[];
+
+  createdAt: Date;
+  updatedAt: Date;
 }

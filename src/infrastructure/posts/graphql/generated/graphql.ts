@@ -1,0 +1,432 @@
+/* eslint-disable */
+import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
+export type Maybe<T> = T | null;
+export type InputMaybe<T> = T | null | undefined;
+export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
+export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
+export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+/** All built-in and custom scalars, mapped to their actual values */
+export type Scalars = {
+  ID: { input: string; output: string; }
+  String: { input: string; output: string; }
+  Boolean: { input: boolean; output: boolean; }
+  Int: { input: number; output: number; }
+  Float: { input: number; output: number; }
+  /** A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format. */
+  DateTime: { input: any; output: any; }
+};
+
+export type AdoptionRequest = {
+  __typename?: 'AdoptionRequest';
+  acceptsFollowUpVisits: Scalars['Boolean']['output'];
+  allergyDetails?: Maybe<Scalars['String']['output']>;
+  allowsPets?: Maybe<Scalars['Boolean']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  hasAllergies: Scalars['Boolean']['output'];
+  hasChildren: Scalars['Boolean']['output'];
+  hasOtherPets: Scalars['Boolean']['output'];
+  hoursAlone: Scalars['Float']['output'];
+  housingType: HousingType;
+  id: Scalars['ID']['output'];
+  isOwned: Scalars['Boolean']['output'];
+  otherPetsDetails?: Maybe<Scalars['String']['output']>;
+  petPost: PetPost;
+  petStayLocation: PetStayLocatioin;
+  requesterUser: User;
+  status: AdoptionRequestStatus;
+};
+
+export enum AdoptionRequestStatus {
+  Approved = 'APPROVED',
+  Cancelled = 'CANCELLED',
+  Pending = 'PENDING',
+  Rejected = 'REJECTED'
+}
+
+export type Breed = {
+  __typename?: 'Breed';
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  specie: Specie;
+};
+
+export type BreedsResponse = {
+  __typename?: 'BreedsResponse';
+  data: Array<Breed>;
+  total: Scalars['Int']['output'];
+};
+
+export type CanRequestAdoption = {
+  __typename?: 'CanRequestAdoption';
+  canRequest: Scalars['Boolean']['output'];
+  reason?: Maybe<Scalars['String']['output']>;
+};
+
+export type Comment = {
+  __typename?: 'Comment';
+  content: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  user: User;
+};
+
+export type CommentResponse = {
+  __typename?: 'CommentResponse';
+  childrenCount: Scalars['Int']['output'];
+  content: Scalars['String']['output'];
+  createdAt: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  profileImageUrl?: Maybe<Scalars['String']['output']>;
+  userId: Scalars['ID']['output'];
+  userName: Scalars['String']['output'];
+};
+
+export type CommentsResponse = {
+  __typename?: 'CommentsResponse';
+  comments: Array<CommentResponse>;
+  total: Scalars['Int']['output'];
+};
+
+export type CreateAdoptionRequestInput = {
+  acceptsFollowUpVisits: Scalars['Boolean']['input'];
+  allergyDetails?: InputMaybe<Scalars['String']['input']>;
+  allowsPets?: InputMaybe<Scalars['Boolean']['input']>;
+  hasAllergies: Scalars['Boolean']['input'];
+  hasChildren: Scalars['Boolean']['input'];
+  hasOtherPets: Scalars['Boolean']['input'];
+  hoursAlone: Scalars['Float']['input'];
+  housingType: HousingType;
+  isOwned: Scalars['Boolean']['input'];
+  otherPetsDetails?: InputMaybe<Scalars['String']['input']>;
+  petPostId: Scalars['String']['input'];
+  petStayLocation: PetStayLocatioin;
+  travelPlan: Scalars['String']['input'];
+};
+
+export type CreateCommentInput = {
+  content: Scalars['String']['input'];
+  parentId?: InputMaybe<Scalars['ID']['input']>;
+  petPostId: Scalars['ID']['input'];
+};
+
+export type CreateCommentResponse = {
+  __typename?: 'CreateCommentResponse';
+  message?: Maybe<Scalars['String']['output']>;
+  success: Scalars['Boolean']['output'];
+};
+
+export type CreateLocationInput = {
+  latitude: Scalars['Float']['input'];
+  longitude: Scalars['Float']['input'];
+};
+
+export type CreatePetPostInput = {
+  breedId: Scalars['ID']['input'];
+  color: Scalars['String']['input'];
+  description: Scalars['String']['input'];
+  isSterilized: Scalars['Boolean']['input'];
+  isVaccinated: Scalars['Boolean']['input'];
+  location: CreateLocationInput;
+  petName: Scalars['String']['input'];
+  postType: PostType;
+  sex: PetSex;
+  size: PetSize;
+  yearOfBirth: Scalars['Int']['input'];
+};
+
+export enum HousingType {
+  Apartment = 'APARTMENT',
+  Farm = 'FARM',
+  House = 'HOUSE'
+}
+
+export type Location = {
+  __typename?: 'Location';
+  id: Scalars['String']['output'];
+  latitude: Scalars['Float']['output'];
+  longitude: Scalars['Float']['output'];
+};
+
+export type LostPost = {
+  __typename?: 'LostPost';
+  additionalInfo?: Maybe<Scalars['String']['output']>;
+  lastSeenDate: Scalars['String']['output'];
+  lastSeenTime: Scalars['String']['output'];
+  reward?: Maybe<Scalars['Float']['output']>;
+};
+
+export type Mutation = {
+  __typename?: 'Mutation';
+  createAdoptionRequest: AdoptionRequest;
+  createComment: CreateCommentResponse;
+  createPost: PetPost;
+  removeComment: Comment;
+  removePost: PetPost;
+  updateAdoptionRequestStatus: AdoptionRequest;
+  updateComment: Comment;
+  updatePost: PetPost;
+};
+
+
+export type MutationCreateAdoptionRequestArgs = {
+  createAdoptionRequestInput: CreateAdoptionRequestInput;
+};
+
+
+export type MutationCreateCommentArgs = {
+  createCommentInput: CreateCommentInput;
+};
+
+
+export type MutationCreatePostArgs = {
+  createPostInput: CreatePetPostInput;
+};
+
+
+export type MutationRemoveCommentArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationRemovePostArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationUpdateAdoptionRequestStatusArgs = {
+  updateAdoptionRequestStatusInput: UpdateAdoptionRequestStatusInput;
+};
+
+
+export type MutationUpdateCommentArgs = {
+  commentId: Scalars['ID']['input'];
+  updateCommentInput: UpdateCommentInput;
+};
+
+
+export type MutationUpdatePostArgs = {
+  id: Scalars['ID']['input'];
+  updatePostInput: UpdatePetPostInput;
+};
+
+export type PaginatedPosts = {
+  __typename?: 'PaginatedPosts';
+  cursor?: Maybe<Scalars['String']['output']>;
+  data: Array<PetPost>;
+  hasNextPage: Scalars['Boolean']['output'];
+};
+
+export type Person = {
+  __typename?: 'Person';
+  firstName: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  lastName: Scalars['String']['output'];
+};
+
+export type PetPost = {
+  __typename?: 'PetPost';
+  adoptionRequests?: Maybe<Array<AdoptionRequest>>;
+  breed?: Maybe<Breed>;
+  color: Scalars['String']['output'];
+  createdAt: Scalars['String']['output'];
+  description?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  images?: Maybe<Array<PetPostImage>>;
+  isSterilized: Scalars['Boolean']['output'];
+  isVaccinated: Scalars['Boolean']['output'];
+  location: Location;
+  lostPost?: Maybe<LostPost>;
+  petName?: Maybe<Scalars['String']['output']>;
+  postType: PostType;
+  sex?: Maybe<PetSex>;
+  size?: Maybe<PetSize>;
+  updatedAt: Scalars['DateTime']['output'];
+  user: User;
+  yearOfBirth?: Maybe<Scalars['Int']['output']>;
+};
+
+export type PetPostDetails = {
+  __typename?: 'PetPostDetails';
+  canRequestAdoption?: Maybe<CanRequestAdoption>;
+  petPost: PetPost;
+};
+
+export type PetPostImage = {
+  __typename?: 'PetPostImage';
+  createdAt: Scalars['DateTime']['output'];
+  id: Scalars['ID']['output'];
+  url: Scalars['String']['output'];
+};
+
+export enum PetSex {
+  Female = 'FEMALE',
+  Male = 'MALE'
+}
+
+export enum PetSize {
+  ExtraLarge = 'EXTRA_LARGE',
+  ExtraSmall = 'EXTRA_SMALL',
+  Large = 'LARGE',
+  Medium = 'MEDIUM',
+  Small = 'SMALL'
+}
+
+export enum PetStayLocatioin {
+  Garden = 'GARDEN',
+  Indoor = 'INDOOR',
+  Patio = 'PATIO'
+}
+
+export enum PostType {
+  Adoption = 'ADOPTION',
+  Lost = 'LOST'
+}
+
+export type Query = {
+  __typename?: 'Query';
+  breeds: BreedsResponse;
+  commentChildren: CommentsResponse;
+  comments: CommentsResponse;
+  me: User;
+  myAdoptionRequests: Array<AdoptionRequest>;
+  myReceivedAdoptionRequests: Array<AdoptionRequest>;
+  petPostDetails: PetPostDetails;
+  posts: PaginatedPosts;
+  user: User;
+};
+
+
+export type QueryBreedsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  specie?: InputMaybe<Specie>;
+};
+
+
+export type QueryCommentChildrenArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  parentId: Scalars['ID']['input'];
+};
+
+
+export type QueryCommentsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryMyAdoptionRequestsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  requestStatus?: InputMaybe<AdoptionRequestStatus>;
+};
+
+
+export type QueryMyReceivedAdoptionRequestsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  requestStatus?: InputMaybe<AdoptionRequestStatus>;
+};
+
+
+export type QueryPetPostDetailsArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type QueryPostsArgs = {
+  cursor?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  postType?: InputMaybe<PostType>;
+};
+
+
+export type QueryUserArgs = {
+  id: Scalars['ID']['input'];
+};
+
+export type Shelter = {
+  __typename?: 'Shelter';
+  description: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+};
+
+export enum Specie {
+  Cat = 'CAT',
+  Dog = 'DOG'
+}
+
+export type UpdateAdoptionRequestStatusInput = {
+  requestId: Scalars['ID']['input'];
+  status: AdoptionRequestStatus;
+};
+
+export type UpdateCommentInput = {
+  content: Scalars['String']['input'];
+};
+
+export type UpdatePetPostInput = {
+  breedId?: InputMaybe<Scalars['ID']['input']>;
+  color?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  isSterilized?: InputMaybe<Scalars['Boolean']['input']>;
+  isVaccinated?: InputMaybe<Scalars['Boolean']['input']>;
+  location?: InputMaybe<CreateLocationInput>;
+  petName?: InputMaybe<Scalars['String']['input']>;
+  postType?: InputMaybe<PostType>;
+  sex?: InputMaybe<PetSex>;
+  size?: InputMaybe<PetSize>;
+  yearOfBirth?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type User = {
+  __typename?: 'User';
+  adoptionRequests?: Maybe<Array<AdoptionRequest>>;
+  email: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  location: Location;
+  person?: Maybe<Person>;
+  phone: Scalars['String']['output'];
+  profileImageUrl?: Maybe<Scalars['String']['output']>;
+  shelter?: Maybe<Shelter>;
+};
+
+export type CreatePostMutationVariables = Exact<{
+  createPostInput: CreatePetPostInput;
+}>;
+
+
+export type CreatePostMutation = { __typename?: 'Mutation', createPost: { __typename?: 'PetPost', id: string, postType: PostType, petName?: string | null, yearOfBirth?: number | null, sex?: PetSex | null, size?: PetSize | null, description?: string | null, color: string, isSterilized: boolean, isVaccinated: boolean, breed?: { __typename?: 'Breed', name: string, specie: Specie, id: string } | null, user: { __typename?: 'User', id: string }, location: { __typename?: 'Location', latitude: number, longitude: number }, images?: Array<{ __typename?: 'PetPostImage', url: string }> | null } };
+
+export type UpdatePostMutationVariables = Exact<{
+  updatePostId: Scalars['ID']['input'];
+  updatePostInput: UpdatePetPostInput;
+}>;
+
+
+export type UpdatePostMutation = { __typename?: 'Mutation', updatePost: { __typename?: 'PetPost', id: string, postType: PostType, petName?: string | null, yearOfBirth?: number | null, sex?: PetSex | null, size?: PetSize | null, description?: string | null, color: string, isSterilized: boolean, isVaccinated: boolean, breed?: { __typename?: 'Breed', name: string, specie: Specie, id: string } | null, user: { __typename?: 'User', id: string }, location: { __typename?: 'Location', latitude: number, longitude: number }, images?: Array<{ __typename?: 'PetPostImage', url: string }> | null } };
+
+export type PetPostDetailsQueryVariables = Exact<{
+  petPostDetailsId: Scalars['String']['input'];
+}>;
+
+
+export type PetPostDetailsQuery = { __typename?: 'Query', petPostDetails: { __typename?: 'PetPostDetails', canRequestAdoption?: { __typename?: 'CanRequestAdoption', canRequest: boolean, reason?: string | null } | null, petPost: { __typename?: 'PetPost', id: string, postType: PostType, petName?: string | null, yearOfBirth?: number | null, sex?: PetSex | null, size?: PetSize | null, description?: string | null, color: string, isSterilized: boolean, isVaccinated: boolean, breed?: { __typename?: 'Breed', name: string, specie: Specie, id: string } | null, user: { __typename?: 'User', id: string }, location: { __typename?: 'Location', latitude: number, longitude: number }, images?: Array<{ __typename?: 'PetPostImage', url: string }> | null } } };
+
+export type PostsQueryVariables = Exact<{
+  postType?: InputMaybe<PostType>;
+  cursor?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type PostsQuery = { __typename?: 'Query', posts: { __typename?: 'PaginatedPosts', hasNextPage: boolean, cursor?: string | null, data: Array<{ __typename?: 'PetPost', id: string, postType: PostType, petName?: string | null, yearOfBirth?: number | null, sex?: PetSex | null, size?: PetSize | null, description?: string | null, color: string, isSterilized: boolean, isVaccinated: boolean, breed?: { __typename?: 'Breed', name: string, specie: Specie, id: string } | null, user: { __typename?: 'User', id: string }, location: { __typename?: 'Location', latitude: number, longitude: number }, images?: Array<{ __typename?: 'PetPostImage', url: string }> | null }> } };
+
+
+export const CreatePostDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreatePost"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"createPostInput"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"CreatePetPostInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createPost"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"createPostInput"},"value":{"kind":"Variable","name":{"kind":"Name","value":"createPostInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"postType"}},{"kind":"Field","name":{"kind":"Name","value":"petName"}},{"kind":"Field","name":{"kind":"Name","value":"yearOfBirth"}},{"kind":"Field","name":{"kind":"Name","value":"breed"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"specie"}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"location"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"latitude"}},{"kind":"Field","name":{"kind":"Name","value":"longitude"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sex"}},{"kind":"Field","name":{"kind":"Name","value":"size"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"color"}},{"kind":"Field","name":{"kind":"Name","value":"isSterilized"}},{"kind":"Field","name":{"kind":"Name","value":"isVaccinated"}},{"kind":"Field","name":{"kind":"Name","value":"images"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]} as unknown as DocumentNode<CreatePostMutation, CreatePostMutationVariables>;
+export const UpdatePostDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"UpdatePost"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"updatePostId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"updatePostInput"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"UpdatePetPostInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"updatePost"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"updatePostId"}}},{"kind":"Argument","name":{"kind":"Name","value":"updatePostInput"},"value":{"kind":"Variable","name":{"kind":"Name","value":"updatePostInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"postType"}},{"kind":"Field","name":{"kind":"Name","value":"petName"}},{"kind":"Field","name":{"kind":"Name","value":"yearOfBirth"}},{"kind":"Field","name":{"kind":"Name","value":"breed"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"specie"}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"location"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"latitude"}},{"kind":"Field","name":{"kind":"Name","value":"longitude"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sex"}},{"kind":"Field","name":{"kind":"Name","value":"size"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"color"}},{"kind":"Field","name":{"kind":"Name","value":"isSterilized"}},{"kind":"Field","name":{"kind":"Name","value":"isVaccinated"}},{"kind":"Field","name":{"kind":"Name","value":"images"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]} as unknown as DocumentNode<UpdatePostMutation, UpdatePostMutationVariables>;
+export const PetPostDetailsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"PetPostDetails"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"petPostDetailsId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"petPostDetails"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"petPostDetailsId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"canRequestAdoption"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"canRequest"}},{"kind":"Field","name":{"kind":"Name","value":"reason"}}]}},{"kind":"Field","name":{"kind":"Name","value":"petPost"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"postType"}},{"kind":"Field","name":{"kind":"Name","value":"petName"}},{"kind":"Field","name":{"kind":"Name","value":"yearOfBirth"}},{"kind":"Field","name":{"kind":"Name","value":"breed"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"specie"}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"location"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"latitude"}},{"kind":"Field","name":{"kind":"Name","value":"longitude"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sex"}},{"kind":"Field","name":{"kind":"Name","value":"size"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"color"}},{"kind":"Field","name":{"kind":"Name","value":"isSterilized"}},{"kind":"Field","name":{"kind":"Name","value":"isVaccinated"}},{"kind":"Field","name":{"kind":"Name","value":"images"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]}}]} as unknown as DocumentNode<PetPostDetailsQuery, PetPostDetailsQueryVariables>;
+export const PostsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Posts"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"postType"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PostType"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"cursor"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"limit"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"posts"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"postType"},"value":{"kind":"Variable","name":{"kind":"Name","value":"postType"}}},{"kind":"Argument","name":{"kind":"Name","value":"cursor"},"value":{"kind":"Variable","name":{"kind":"Name","value":"cursor"}}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"Variable","name":{"kind":"Name","value":"limit"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"hasNextPage"}},{"kind":"Field","name":{"kind":"Name","value":"cursor"}},{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"postType"}},{"kind":"Field","name":{"kind":"Name","value":"petName"}},{"kind":"Field","name":{"kind":"Name","value":"yearOfBirth"}},{"kind":"Field","name":{"kind":"Name","value":"breed"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"specie"}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"location"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"latitude"}},{"kind":"Field","name":{"kind":"Name","value":"longitude"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sex"}},{"kind":"Field","name":{"kind":"Name","value":"size"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"color"}},{"kind":"Field","name":{"kind":"Name","value":"isSterilized"}},{"kind":"Field","name":{"kind":"Name","value":"isVaccinated"}},{"kind":"Field","name":{"kind":"Name","value":"images"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]}}]} as unknown as DocumentNode<PostsQuery, PostsQueryVariables>;

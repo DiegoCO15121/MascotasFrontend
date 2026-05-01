@@ -1,0 +1,34 @@
+query Posts($postType: PostType, $cursor: String, $limit: Int) {
+  posts(postType: $postType, cursor: $cursor, limit: $limit) {
+    hasNextPage
+    cursor
+    data {
+      id
+      postType
+      petName
+      yearOfBirth
+      breed {
+        name
+        specie
+        id
+      }
+      user {
+        id
+      }
+      location {
+        latitude
+        longitude
+      }
+      sex
+      size
+      description
+      color
+      isSterilized
+      isVaccinated
+      images {
+        url
+      }
+    
+    }
+  }
+}
