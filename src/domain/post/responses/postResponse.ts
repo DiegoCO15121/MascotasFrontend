@@ -15,3 +15,7 @@ export type GetPostByIdResponse = {
     reason: string;
   };
 };
+
+export type DeletePostResponse = {
+  id: string
+}

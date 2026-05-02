@@ -1,4 +1,4 @@
-import { POST_TYPE } from "@/domain/post/entities/Post"
+import { POST_TYPE } from "@/domain/post/enums"
 import { PET_SEX, PET_SIZE } from "@/domain/shared/value-objects/pet"
 
 export const createPostDefaultValues = {

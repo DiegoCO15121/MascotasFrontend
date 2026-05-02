@@ -9,9 +9,10 @@ import {
   ResendVerifyEmailUseCase,
   VerifyEmailUseCase,
 } from "@/application/auth";
+import { restClient } from "@/infrastructure/api/restClient";
 
 export const createAuthContainer = () => {
-  const authRepository = new AuthRepositoryImpl();
+  const authRepository = new AuthRepositoryImpl(restClient);
   const secureStorage = new SecureStorageImpl();
 
   const refreshSessionUseCase = new RefreshSessionUseCase(

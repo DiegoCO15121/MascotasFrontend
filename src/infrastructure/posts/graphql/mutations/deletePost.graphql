@@ -1,0 +1,5 @@
+mutation RemovePost($removePostId: String!) {
+  removePost(id: $removePostId) {
+    id
+  }
+}

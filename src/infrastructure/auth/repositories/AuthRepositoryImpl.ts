@@ -1,6 +1,4 @@
-import { isAxiosError } from "axios";
 import { AuthRepository, RegisterData } from "@/domain/auth";
-import { restClient } from "../api/restClient";
 import {
   LoginResponseSchema,
   RefreshTokenResultSchema,
@@ -12,13 +10,16 @@ import {
   ResendVerifyEmailResult,
   VerifyEmailResult,
 } from "@/domain/auth/responses/AuthResponse";
+import { AxiosInstance, isAxiosError } from "axios";
 
 export class AuthRepositoryImpl implements AuthRepository {
+  constructor(private restClient: AxiosInstance) {}
+
   private url: string = "/auth";
 
   async login(email: string, password: string) {
     try {
-      const { data } = await restClient.post(`${this.url}/sign-in`, {
+      const { data } = await this.restClient.post(`${this.url}/sign-in`, {
         email,
         password,
       });
@@ -41,7 +42,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async register(data: RegisterData) {
     try {
-      const { data: registerResponseData } = await restClient.post<string>(
+      const { data: registerResponseData } = await this.restClient.post<string>(
         `${this.url}/sign-up`,
         data,
       );
@@ -64,7 +65,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async refreshToken(token: string) {
     try {
-      const { data } = await restClient.post(
+      const { data } = await this.restClient.post(
         `${this.url}/refresh`,
         {},
         {
@@ -92,9 +93,12 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async logOut(token: string) {
     try {
-      const { data } = await restClient.post<string>(`${this.url}/sign-out`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const { data } = await this.restClient.post<string>(
+        `${this.url}/sign-out`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
 
       return data;
     } catch (error) {
@@ -108,7 +112,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async verifyEmail(email: string, token: string): Promise<VerifyEmailResult> {
     try {
-      const { data } = await restClient.post(`${this.url}/confirm-email`, {
+      const { data } = await this.restClient.post(`${this.url}/confirm-email`, {
         email,
         token,
       });
@@ -131,7 +135,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async resendVerifyEmail(email: string): Promise<ResendVerifyEmailResult> {
     try {
-      const { data } = await restClient.post(
+      const { data } = await this.restClient.post(
         `${this.url}/resend-email-verification`,
         { email },
       );
