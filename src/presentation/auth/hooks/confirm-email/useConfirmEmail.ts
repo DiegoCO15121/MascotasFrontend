@@ -1,16 +1,16 @@
-import { createAuthContainer } from "@/infrastructure/auth/container/authContainer";
 import { useMutation } from "@tanstack/react-query";
+import { useAppContainer } from "@/core/providers/create-app-container/AppContainerProvider";
 import { useAppToast } from "@/shared/ui/toast/useAppToast";
 import { useRouter } from "expo-router";
 
 export const useConfirmEmail = () => {
   const { showToast } = useAppToast();
   const router = useRouter();
-  const {verifyEmailUseCase} = createAuthContainer()
+  const { auth } = useAppContainer();
 
   return useMutation({
-    mutationFn: ({email, token}:{email: string, token: string}) =>
-      verifyEmailUseCase.execute(email, token),
+    mutationFn: ({ email, token }: { email: string; token: string }) =>
+      auth.verifyEmailUseCase.execute(email, token),
     onSuccess: () => {
       showToast({
         title: "Email Verificado Correctamente",
@@ -21,7 +21,7 @@ export const useConfirmEmail = () => {
     },
     onError: (error) => {
       showToast({
-        type: 'error',
+        type: "error",
         title: "Error",
         description: error.message,
       });

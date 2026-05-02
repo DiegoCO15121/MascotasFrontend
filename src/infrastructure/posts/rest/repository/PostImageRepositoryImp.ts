@@ -3,7 +3,7 @@ import { UploadImagesResponse } from "@/domain/post/responses/postResponse";
 import { PostImageResponseSchema } from "../validation/post.schema";
 import { AxiosInstance, isAxiosError } from "axios";
 
-export class postImageRepositoryImp implements PostImageRepository {
+export class PostImageRepositoryImpl implements PostImageRepository {
   constructor(private restClient: AxiosInstance) {}
 
   private url: string = "/pet-post";

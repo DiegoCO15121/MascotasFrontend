@@ -10,10 +10,13 @@ import { SecureStorage } from "../contracts/secureStorage";
 import { createErrorLink } from "./errorLink";
 import { AuthManager } from "../contracts/AuthManager";
 
-export const createApolloClient = (
-  secureStorage: SecureStorage,
-  authManager: AuthManager,
-) => {
+export const createApolloClient = ({
+  secureStorageRepository,
+  authManager,
+}: {
+  secureStorageRepository: SecureStorage;
+  authManager: AuthManager;
+}) => {
   const httpLink = new HttpLink({
     uri:
       Platform.OS === "android"
@@ -21,7 +24,7 @@ export const createApolloClient = (
         : process.env.GRAPHQL_API,
   });
 
-  const authLink = createAuthLink(secureStorage);
+  const authLink = createAuthLink(secureStorageRepository);
   const errorLink = createErrorLink(authManager);
 
   return new ApolloClient({

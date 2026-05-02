@@ -1,15 +1,16 @@
+import { useAppContainer } from "@/core/providers/create-app-container/AppContainerProvider";
 import { createAuthContainer } from "@/infrastructure/auth/container/authContainer";
 import { useAppToast } from "@/shared/ui/toast/useAppToast";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 
 export const useLogOut = () => {
-  const { logOutUseCase } = createAuthContainer();
+  const { auth } = useAppContainer();
   const router = useRouter();
   const { showToast } = useAppToast();
 
   return useMutation({
-    mutationFn: logOutUseCase.excute,
+    mutationFn: auth.logOutUseCase.excute,
     onSuccess: () => {
       showToast({
         title: "¡Hasta Pronto!",

@@ -4,7 +4,6 @@ import { ConfirmEmailFormValuesType } from "../../forms/confirm-email/confirm-em
 import { confirmEmailRules } from "../../forms/confirm-email/confirm-email.rules";
 import { useConfirmEmail } from "./useConfirmEmail";
 import { useAuthStore } from "../../store/auth.store";
-import { useSpinnerStore } from "@/shared/loading/store/spinner.store";
 import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 
 export const useConfirmEmailForm = () => {

@@ -1,4 +1,5 @@
-import { SecureStorageImpl } from "@/infrastructure/storage/SecureStorageImpl";
+import { SecureStorage } from "@/core/contracts";
+import { AxiosInstance } from "axios";
 import { AuthRepositoryImpl } from "../repositories/AuthRepositoryImpl";
 import {
   AuthManagerImpl,
@@ -9,24 +10,32 @@ import {
   ResendVerifyEmailUseCase,
   VerifyEmailUseCase,
 } from "@/application/auth";
-import { restClient } from "@/infrastructure/api/restClient";
 
-export const createAuthContainer = () => {
-  const authRepository = new AuthRepositoryImpl(restClient);
-  const secureStorage = new SecureStorageImpl();
+export const createAuthContainer = ({
+  httpClient,
+  secureStorageRepository,
+}: {
+  httpClient: AxiosInstance;
+  secureStorageRepository: SecureStorage;
+}) => {
+  const authRepository = new AuthRepositoryImpl(httpClient);
 
   const refreshSessionUseCase = new RefreshSessionUseCase(
     authRepository,
-    secureStorage,
+    secureStorageRepository,
   );
 
+  const authManager = new AuthManagerImpl(refreshSessionUseCase);
+
   return {
-    registerUseCase: new RegisterUseCase(authRepository),
-    loginUseCase: new LoginUseCase(authRepository, secureStorage),
+    authRepository,
     refreshSessionUseCase,
-    logOutUseCase: new LogOutUseCase(authRepository, secureStorage),
+    authManager,
+
+    registerUseCase: new RegisterUseCase(authRepository),
+    loginUseCase: new LoginUseCase(authRepository, secureStorageRepository),
+    logOutUseCase: new LogOutUseCase(authRepository, secureStorageRepository),
     verifyEmailUseCase: new VerifyEmailUseCase(authRepository),
     resendVerifyEmailUseCase: new ResendVerifyEmailUseCase(authRepository),
-    authManager: new AuthManagerImpl(refreshSessionUseCase),
   };
 };
