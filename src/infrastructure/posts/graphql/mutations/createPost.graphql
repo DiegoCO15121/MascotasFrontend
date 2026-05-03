@@ -25,5 +25,6 @@ mutation CreatePost($createPostInput: CreatePetPostInput!) {
       images {
         url
       }
+    commentCount
   }
 }

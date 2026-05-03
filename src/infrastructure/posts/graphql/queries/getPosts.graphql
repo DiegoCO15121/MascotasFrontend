@@ -28,7 +28,7 @@ query Posts($postType: PostType, $cursor: String, $limit: Int) {
       images {
         url
       }
-    
+      commentCount
     }
   }
 }

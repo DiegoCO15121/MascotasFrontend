@@ -1,3 +1,4 @@
+import { BREED_SPECIE } from "@/domain/breed/enum";
 import { POST_TYPE } from "@/domain/post/enums";
 import { PET_SEX, PET_SIZE } from "@/domain/shared/value-objects/pet";
 
@@ -26,4 +27,9 @@ export const petSterilized = [
 export const petVaccinated = [
   { label: "Sí", value: 't' },
   { label: "No", value: '' },
+]
+
+export const petSpecie = [
+  {label: 'Perro' , value: BREED_SPECIE.DOG},
+  {label: 'Gato' , value: BREED_SPECIE.CAT}
 ]

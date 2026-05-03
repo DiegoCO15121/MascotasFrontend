@@ -9,6 +9,10 @@ import { createAuthLink } from "./authLink";
 import { SecureStorage } from "../contracts/secureStorage";
 import { createErrorLink } from "./errorLink";
 import { AuthManager } from "../contracts/AuthManager";
+import Constants from "expo-constants";
+
+const { graphqlApiUrlAndroid, graphqlApiUrlIos } =
+  Constants.expoConfig?.extra ?? {};
 
 export const createApolloClient = ({
   secureStorageRepository,
@@ -18,10 +22,7 @@ export const createApolloClient = ({
   authManager: AuthManager;
 }) => {
   const httpLink = new HttpLink({
-    uri:
-      Platform.OS === "android"
-        ? process.env.GRAPHQL_API_ANDROID
-        : process.env.GRAPHQL_API,
+    uri: Platform.OS === "android" ? graphqlApiUrlAndroid : graphqlApiUrlIos,
   });
 
   const authLink = createAuthLink(secureStorageRepository);

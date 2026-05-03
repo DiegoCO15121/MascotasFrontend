@@ -1,9 +1,6 @@
 query PetPostDetails($petPostDetailsId: String!) {
   petPostDetails(id: $petPostDetailsId) {
-    canRequestAdoption {
-      canRequest
-      reason
-    }
+   
     petPost {
       id
       postType
@@ -30,6 +27,11 @@ query PetPostDetails($petPostDetailsId: String!) {
       images {
         url
       }
+      commentCount
+    }
+    canRequestAdoption {
+      canRequest
+      reason
     }
   }
 }

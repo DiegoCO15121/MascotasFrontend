@@ -70,21 +70,24 @@ export class AuthRepositoryImpl implements AuthRepository {
         {},
         {
           headers: {
-            Authorization: `Bearer ${"asdf"}`,
+            Authorization: `Bearer ${token}`,
           },
         },
       );
-
+      
       const response = RefreshTokenResultSchema.safeParse(data);
 
       if (!response.success) {
         throw new Error("Error de respuesta");
       }
 
-      return response.data;
+      return response.data.tokens;
     } catch (error) {
+      
       if (isAxiosError(error)) {
+      
         throw new Error(error.response?.data.message ?? "Error en el servidor");
+       
       }
 
       throw new Error("No se pudo conectar al servidor");

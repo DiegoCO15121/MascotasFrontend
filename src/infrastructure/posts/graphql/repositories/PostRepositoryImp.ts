@@ -3,9 +3,7 @@ import { PostRepository } from "@/domain/post/repositories/PostRepository";
 import {
   CreatePostDocument,
   CreatePostMutation,
-  CreatePostMutationVariables,
-  MutationRemovePostArgs,
-  PetPostDetailsDocument,
+  CreatePostMutationVariables, PetPostDetailsDocument,
   PetPostDetailsQuery,
   PetPostDetailsQueryVariables,
   PostsDocument,
@@ -16,8 +14,8 @@ import {
   RemovePostMutationVariables,
   UpdatePostDocument,
   UpdatePostMutation,
-  UpdatePostMutationVariables,
-} from "../generated/graphql";
+  UpdatePostMutationVariables
+} from "@/infrastructure/graphql/generated/graphql";
 import {
   DeletePostResponse,
   GetPostByIdResponse,
@@ -45,6 +43,7 @@ export class PostRepositoryImpl implements PostRepository {
       const response = await this.client.query<PostsQuery, PostsQueryVariables>(
         {
           query: PostsDocument,
+          fetchPolicy: 'no-cache'
         },
       );
 
@@ -67,6 +66,7 @@ export class PostRepositoryImpl implements PostRepository {
         PetPostDetailsQueryVariables
       >({
         query: PetPostDetailsDocument,
+        fetchPolicy: 'no-cache',
         variables: {
           petPostDetailsId: id,
         },

@@ -1,5 +1,5 @@
 import { PET_SIZE } from "@/domain/shared/value-objects/pet";
-import { PetSize } from "../../generated/graphql";
+import { PetSize } from "@/infrastructure/graphql/generated/graphql";
 
 export const mapSizeType = (type: PET_SIZE): PetSize => {
   switch (type) {

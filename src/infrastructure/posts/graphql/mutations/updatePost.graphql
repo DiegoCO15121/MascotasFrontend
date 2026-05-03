@@ -25,5 +25,6 @@ mutation UpdatePost($updatePostId: ID!, $updatePostInput: UpdatePetPostInput!) {
       images {
         url
       }
+    commentCount
   }
 }

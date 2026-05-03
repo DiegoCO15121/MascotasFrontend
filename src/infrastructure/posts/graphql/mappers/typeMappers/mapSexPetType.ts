@@ -1,5 +1,5 @@
 import { PET_SEX } from "@/domain/shared/value-objects/pet";
-import { PetSex } from "../../generated/graphql";
+import { PetSex } from "@/infrastructure/graphql/generated/graphql";
 
 export const mapPetSexType = (type: PET_SEX): PetSex => {
   switch (type) {

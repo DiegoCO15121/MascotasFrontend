@@ -1,5 +1,5 @@
 import { POST_TYPE } from "@/domain/post/enums";
-import { PostType } from "../../generated/graphql";
+import { PostType } from "@/infrastructure/graphql/generated/graphql";
 
 export const mapPostType = (type: POST_TYPE): PostType => {
   switch (type) {

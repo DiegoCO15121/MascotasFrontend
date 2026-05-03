@@ -31,3 +31,4 @@ export default {
     graphqlApiUrlIos: process.env.GRAPHQL_API_URL_IOS,
   },
 };
+

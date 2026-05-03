@@ -1,14 +1,14 @@
-import { PropsWithChildren, useEffect, useMemo } from "react";
+import { PropsWithChildren, useEffect } from "react";
 import { useAuthSessionStore } from "@/store/authSession.store";
-import { createAuthContainer } from "@/infrastructure/auth/container/authContainer";
 import { useSpinnerStore } from "@/shared/loading/store/spinner.store";
+import { useAppContainer } from "../create-app-container/AppContainerProvider";
 
 export default function RehydrateSessionProvider({
   children,
 }: PropsWithChildren) {
   const { setAuth } = useAuthSessionStore();
   const { setIsLoading } = useSpinnerStore();
-  const auth = useMemo(() => createAuthContainer(), []);
+  const { auth } = useAppContainer();
 
   useEffect(() => {
     const init = async () => {

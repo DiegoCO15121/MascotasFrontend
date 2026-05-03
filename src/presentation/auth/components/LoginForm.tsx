@@ -16,6 +16,7 @@ export default function LoginForm() {
           name="email"
           placeholder="example@example.com"
           label="Email"
+          required="El email es requerido"
         />
 
         <InputForm
@@ -24,6 +25,7 @@ export default function LoginForm() {
           type="password"
           placeholder="Tu contraseña"
           label="Password"
+          required="La contraseña es requerida"
         />
 
         <Link href={"/auth/login"}>

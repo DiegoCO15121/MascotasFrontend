@@ -1,14 +1,17 @@
-import {InputGroupRadios, InputForm, InputSelect} from "@/shared/ui/inputs/";
-import {ArrowButton, } from "@/shared/ui/buttons";
+import { InputGroupRadios, InputForm, InputSelect } from "@/shared/ui/inputs/";
+import { ArrowButton } from "@/shared/ui/buttons";
 import { CreatePostFormValuesType } from "../form/createPost.types";
 import { petSize, petSterilized, petVaccinated } from "../data/createPost.data";
 import { useRouter } from "expo-router";
 import { useController, useFormContext } from "react-hook-form";
 import { Text, View } from "react-native";
-
+import BreedSearchInput from "../../breed/components/BreedSearchInput";
+import { useState } from "react";
+import { useGetBreeds } from "../../breed/hooks/useGetBreeds";
 
 export default function StepTwoScreen() {
-  const { trigger, control } = useFormContext<CreatePostFormValuesType>();
+  const { trigger, control, getValues } =
+    useFormContext<CreatePostFormValuesType>();
   const {
     field: { onChange: onChangeSize, value: valueSize },
   } = useController({ control, name: "size" });
@@ -31,9 +34,21 @@ export default function StepTwoScreen() {
       "isSterilized",
       "isVaccinated",
       "description",
+      'breedId'
     ]);
-    router.replace("/(protected)/(stack)/posts/steps/stepThree");
+    if (!valid) return;
+    router.replace("/posts/steps/stepThree");
   };
+
+  const [search, setSearch] = useState("");
+  const specie = getValues('specie')
+
+
+  const handleSearch = (q: string) => {
+    setSearch(q.toLowerCase());
+  };
+
+  const { data, isLoading } = useGetBreeds({ search, specie });
 
   return (
     <View className="flex-1 gap-y-10 h-screen-safe mt-10">
@@ -47,6 +62,15 @@ export default function StepTwoScreen() {
           label="Tamaño de la mascota"
           value={valueSize}
           onChange={onChangeSize}
+        />
+
+        <BreedSearchInput
+          control={control}
+          name="breedId"
+          data={data?.data ? data.data : []}
+          onSearch={handleSearch}
+          required="Selecciona una raza"
+          isLoading={isLoading}
         />
 
         <InputForm

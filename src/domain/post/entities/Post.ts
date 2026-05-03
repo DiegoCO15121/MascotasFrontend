@@ -24,6 +24,8 @@ export interface Post {
 
   images: string[];
 
+  commentCount: number;
+
   createdAt: Date;
   updatedAt: Date;
 }

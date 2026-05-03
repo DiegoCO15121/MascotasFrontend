@@ -1,0 +1,10 @@
+query Breeds($limit: Int, $search: String, $specie: Specie) {
+  breeds(limit: $limit, search: $search, specie: $specie) {
+    data {
+      id
+      name
+      specie
+    }
+    total
+  }
+}

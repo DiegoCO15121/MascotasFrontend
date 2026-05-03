@@ -1,7 +1,7 @@
 import { InputForm, InputSelect } from "@/shared/ui/inputs";
 import { ArrowButton } from "@/shared/ui/buttons";
 import { CreatePostFormValuesType } from "../form/createPost.types";
-import { petSex, postTypes } from "../data/createPost.data";
+import { petSex, petSpecie, postTypes } from "../data/createPost.data";
 import { useRouter } from "expo-router";
 import { useController, useFormContext } from "react-hook-form";
 import { Text, View } from "react-native";
@@ -14,12 +14,15 @@ export default function StepOneScreen() {
   const {
     field: { onChange: onChangeSex, value: sexValue },
   } = useController({ control, name: "sex" });
+  const {
+    field: { onChange: onChangeSpecie, value: specieValue },
+  } = useController({ control, name: "specie" });
 
   const router = useRouter();
 
   const handleNext = async () => {
     const valid = await trigger(["petName", "yearOfBirth", "sex", "postType"]);
-    if (!valid) return;
+    /* if (!valid) return; */
     router.replace("/posts/steps/stepTwo");
   };
 
@@ -39,6 +42,13 @@ export default function StepOneScreen() {
           onChange={onChangePostType}
           label="Tipo de publicación"
           value={postTypeValue}
+        />
+
+        <InputSelect
+          label="Tipo de Mascota"
+          onChange={onChangeSpecie}
+          value={specieValue}
+          data={petSpecie}
         />
 
         <InputForm

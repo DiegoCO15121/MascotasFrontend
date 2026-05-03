@@ -11,7 +11,7 @@ export function createHttpClient(secureStorageRepo: SecureStorage) {
   const client = axios.create({ baseURL });
 
   client.interceptors.request.use(async (config) => {
-    const token = await secureStorageRepo.getAccessToken();
+    const token = await secureStorageRepo.getRefreshToken();
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;

@@ -13,8 +13,11 @@ export const RegisterResponseSchema = z.object({
 });
 
 export const RefreshTokenResultSchema = z.object({
-  accessToken: z.string(),
-  refreshToken: z.string(),
+  tokens: z.object({
+    accessToken: z.string(),
+    refreshToken: z.string(),
+  }),
+  userType: z.string(),
 });
 
 export const VerifyEmailSchema = z.object({

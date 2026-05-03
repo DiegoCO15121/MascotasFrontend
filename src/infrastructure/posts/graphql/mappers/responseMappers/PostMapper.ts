@@ -1,5 +1,6 @@
 import { Post } from "@/domain/post";
-import { CreatePostMutation, UpdatePostMutation } from "../../generated/graphql";
+import { CreatePostMutation, UpdatePostMutation } from "@/infrastructure/graphql/generated/graphql";
+
 import { removeTypename } from "@/shared/lib/mapGraphqlData";
 
 export const PostMapper = (
