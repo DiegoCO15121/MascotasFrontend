@@ -2,18 +2,33 @@ import { CreatePostFormValuesType } from "../form/createPost.types";
 import { createPostDefaultValues } from "../form/createPost.default";
 import { useCreatePost } from "./useCreatePost";
 import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
-import { useForm } from "react-hook-form";
+import { useController, useForm, useFormContext } from "react-hook-form";
+import { validateImages } from "../form/createPost.rules";
 
 export const useCreatePostForm = () => {
-  const { handleSubmit, reset } = useForm<CreatePostFormValuesType>({
-    defaultValues: createPostDefaultValues,
+   const { handleSubmit, trigger, control } = useFormContext<CreatePostFormValuesType>();
+
+   const {
+    fieldState: { error: imagesError },
+  } = useController({
+    control,
+    name: "imagesUrl",
+    rules: {
+      validate: validateImages
+    },
   });
 
   const { mutate, isPending } = useCreatePost();
 
   useAutoLoader(isPending);
 
-  const submit = handleSubmit((data) => {
+  const submit = handleSubmit(async (data) => {
+    const isValidImages = await trigger("imagesUrl");
+
+    if (!isValidImages) return;
+
+    console.log('si')
+
     const { imagesUrl, ...postData } = data;
 
     const postDataMapped = {
@@ -23,10 +38,10 @@ export const useCreatePostForm = () => {
       isVaccinated: postData.isVaccinated.length !== 0,
     };
 
-    mutate({ data: postDataMapped, images: imagesUrl });
+    /*   mutate({ data: postDataMapped, images: imagesUrl }); */
 
-    reset();
+    /* reset(); */
   });
 
-  return { submit };
+  return { submit, imagesError };
 };

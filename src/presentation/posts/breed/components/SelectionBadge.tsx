@@ -9,8 +9,8 @@ export function SelectionBadge({ name }: SelectionBadgeProps) {
   return (
     <View className="flex-row items-center mt-1">
       <View className="bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full flex-row items-center gap-x-1">
-        <Feather name="check-circle" size={12} color="#3b82f6" />
-        <Text className="text-blue-600 text-xs font-medium">{name}</Text>
+        <Feather name="check-circle" size={16} color="#80c8ed" />
+        <Text className="text-primary-color text-md font-medium">{name}</Text>
       </View>
     </View>
   );

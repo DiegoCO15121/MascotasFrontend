@@ -29,6 +29,7 @@ export default {
     apiUrlIos: process.env.API_URL_IOS,
     graphqlApiUrlAndroid: process.env.GRAPHQL_API_URL_ANDROID,
     graphqlApiUrlIos: process.env.GRAPHQL_API_URL_IOS,
+    googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY,
   },
 };
 

@@ -38,7 +38,7 @@ export function SearchInputRow({
       <Feather
         name="search"
         size={18}
-        color={isFocused ? "#3b82f6" : "#64748b"}
+        color={isFocused ? "#80c8ed" : "#64748b"}
         style={{ marginRight: 8 }}
       />
 

@@ -24,14 +24,13 @@ export default function InputGroupRadios({
 }: InputRadioProps) {
   return (
     <View className="gap-y-2">
-      <Text>{label}</Text>
+      <Text className="text-slate-500 font-bold">{label}</Text>
 
       <RadioGroup value={defaultValue} onChange={onChange}>
         <View className="flex-row gap-x-4">
           {data.map((d) => (
             <Radio value={d.value} key={d.value}>
               <RadioIndicator className="bg-slate-100!">
-                {/*  */}
                 <RadioIcon as={() => <FontAwesome name="circle" color={"#80c8ed"} />} />
               </RadioIndicator>
               <RadioLabel className="text-slate-500">{d.label}</RadioLabel>

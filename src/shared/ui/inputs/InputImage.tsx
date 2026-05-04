@@ -41,11 +41,11 @@ export default function InputImage({
       </View>
 
       <Text className="text-center text-lg text-slate-500 font-bold">
-        {isProfilePicture
-          ? !value
-            ? "Sube tu Foto de Perfil "
-            : "Presiona para cargar otra imagen"
-          : "Sube foto de tu mascota"}
+        {!value
+          ? isProfilePicture
+            ? "Sube tu Foto de Perfil"
+            : "Sube foto de tu mascota"
+          : "Presiona para cambiar imagen"}
       </Text>
     </View>
   );

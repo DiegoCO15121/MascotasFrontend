@@ -36,7 +36,7 @@ export default function StepTwoScreen() {
       "description",
       'breedId'
     ]);
-    if (!valid) return;
+    /* if (!valid) return; */
     router.replace("/posts/steps/stepThree");
   };
 
