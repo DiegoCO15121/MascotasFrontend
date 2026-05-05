@@ -6,15 +6,16 @@ import { useController, useForm, useFormContext } from "react-hook-form";
 import { validateImages } from "../form/createPost.rules";
 
 export const useCreatePostForm = () => {
-   const { handleSubmit, trigger, control } = useFormContext<CreatePostFormValuesType>();
+  const { handleSubmit, trigger, control, reset } =
+    useFormContext<CreatePostFormValuesType>();
 
-   const {
+  const {
     fieldState: { error: imagesError },
   } = useController({
     control,
     name: "imagesUrl",
     rules: {
-      validate: validateImages
+      validate: validateImages,
     },
   });
 
@@ -27,9 +28,9 @@ export const useCreatePostForm = () => {
 
     if (!isValidImages) return;
 
-    console.log('si')
+    console.log("si");
 
-    const { imagesUrl, ...postData } = data;
+    const { imagesUrl, breedName, specie, ...postData } = data;
 
     const postDataMapped = {
       ...postData,
@@ -38,9 +39,9 @@ export const useCreatePostForm = () => {
       isVaccinated: postData.isVaccinated.length !== 0,
     };
 
-    /*   mutate({ data: postDataMapped, images: imagesUrl }); */
+    mutate({ data: postDataMapped, images: imagesUrl });
 
-    /* reset(); */
+    reset();
   });
 
   return { submit, imagesError };

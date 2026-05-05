@@ -13,9 +13,20 @@ export class PostImageRepositoryImpl implements PostImageRepository {
     images: string[],
   ): Promise<UploadImagesResponse> {
     try {
+      const formData = new FormData();
+
+      for (let i = 0; i < images.length; i++) {
+        formData.append("images", images[i]);
+      }
+
       const { data } = await this.restClient.post(
         `${this.url}/${postId}/images`,
-       
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        },
       );
 
       const response = PostImageResponseSchema.safeParse(data);

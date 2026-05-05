@@ -33,13 +33,6 @@ export default function StepThreeScreen() {
   const { getValues, setValue, watch, control } =
     useFormContext<CreatePostFormValuesType>();
 
- /*  const {
-    field: { onChange, value },
-    fieldState: { isTouched },
-  } = useController<CreatePostFormValuesType, "location">({
-    control,
-    name: "location",
-  }); */
   const { handlePickImage } = useImageField(onImageSelected);
 
   const { submit, imagesError } = useCreatePostForm();
@@ -53,18 +46,7 @@ export default function StepThreeScreen() {
     return substraction === 3 ? 1 : substraction;
   }, [currentImages, maxImages]);
 
-  /* useEffect(() => {
-    if (location && !isTouched) {
-      setValue("location", location);
-    }
-  }, [location]);
-
-  const { data, isLoading } = useGetAddress({
-    lat: value.latitude,
-    lng: value.longitude,
-  }); */
-
-  const {data, isLoading} = usePostLocation({control})
+  const { data, isLoading } = usePostLocation({ control });
 
   return (
     <View className="flex-1 gap-y-8 h-screen-safe mt-10">

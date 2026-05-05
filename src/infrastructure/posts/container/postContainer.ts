@@ -1,6 +1,6 @@
-import { PostRepositoryImpl } from "../graphql/repositories/PostRepositoryImp";
+import { PostRepositoryImpl } from "../graphql/repositories/PostRepositoryImpl";
 import { GetPostUseCase } from "@/application/posts/GetPostUseCase";
-import { PostImageRepositoryImpl } from "../rest/repository/PostImageRepositoryImp";
+import { PostImageRepositoryImpl } from "../rest/repository/PostImageRepositoryImpl";
 import { CreatePostUseCase } from "@/application/posts/CreatePostUseCase";
 import { GetPostByIdUseCase } from "@/application/posts/GetPostByIdUseCase";
 import { UpdatePostUseCase } from "@/application/posts/UpdatePostUseCase";

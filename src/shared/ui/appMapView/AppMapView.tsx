@@ -19,7 +19,7 @@ type MapComponentProps = {
 export default function AppMapView({
   latitude,
   longitude,
-  readonly = false ,
+  readonly = false,
   onChangeLocation,
 }: MapComponentProps) {
   const [deltas, setDeltas] = useState({
@@ -38,7 +38,6 @@ export default function AppMapView({
           latitudeDelta: deltas.latitudeDelta,
           longitudeDelta: deltas.longitudeDelta,
         }}
-        /* region={} */
         onRegionChangeComplete={(newRegion) => {
           setDeltas({
             latitudeDelta: newRegion.latitudeDelta,

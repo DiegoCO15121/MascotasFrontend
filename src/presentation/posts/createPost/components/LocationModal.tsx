@@ -24,26 +24,18 @@ export default function LocationModal({ control }: LocationModalProps) {
   const { showModal, setShowModal } = useModalStore();
   const {
     field: { onChange, value },
-    /* fieldState: {setValue} */
   } = useController<CreatePostFormValuesType, "location">({
     control,
     name: "location",
   });
 
-  //const firstLocation = value;
-
-  //console.log("LOCATIONFORM:", value);
   const [currentLocation, setCurrentLocation] = useState(value);
 
-   useEffect(() => {
+  useEffect(() => {
     if (value) {
-  setCurrentLocation(value); 
-      
+      setCurrentLocation(value);
     }
   }, [value]);
-
-  /* console.log("LOCATIONCURRENT:", currentLocation); */
-
 
   const handleConfirmLocation = () => {
     onChange(currentLocation);
@@ -51,10 +43,14 @@ export default function LocationModal({ control }: LocationModalProps) {
   };
 
   return (
-    <Modal isOpen={showModal} onClose={() => {
-      setShowModal(false)
-      setCurrentLocation(value)
-    }} size="lg">
+    <Modal
+      isOpen={showModal}
+      onClose={() => {
+        setShowModal(false);
+        setCurrentLocation(value);
+      }}
+      size="lg"
+    >
       <ModalBackdrop />
 
       <ModalContent>
@@ -71,17 +67,17 @@ export default function LocationModal({ control }: LocationModalProps) {
         <ModalBody className="mt-10">
           <View className="gap-y-10">
             <View className="w-full h-60">
-            <AppMapView
-              onChangeLocation={setCurrentLocation}
-              latitude={currentLocation.latitude}
-              longitude={currentLocation.longitude}
-            />
-          </View>
+              <AppMapView
+                onChangeLocation={setCurrentLocation}
+                latitude={currentLocation.latitude}
+                longitude={currentLocation.longitude}
+              />
+            </View>
 
-          <StandarButton
-            text="Confirmar Ubicación"
-            onPress={handleConfirmLocation}
-          />
+            <StandarButton
+              text="Confirmar Ubicación"
+              onPress={handleConfirmLocation}
+            />
           </View>
         </ModalBody>
       </ModalContent>

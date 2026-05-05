@@ -8,6 +8,7 @@ import { Text, View } from "react-native";
 import BreedSearchInput from "../../breed/components/BreedSearchInput";
 import { useState } from "react";
 import { useGetBreeds } from "../../breed/hooks/useGetBreeds";
+import PopoverVaccines from "../components/PopoverVaccines";
 
 export default function StepTwoScreen() {
   const { trigger, control, getValues } =
@@ -34,15 +35,14 @@ export default function StepTwoScreen() {
       "isSterilized",
       "isVaccinated",
       "description",
-      'breedId'
+      "breedId",
     ]);
     /* if (!valid) return; */
     router.replace("/posts/steps/stepThree");
   };
 
   const [search, setSearch] = useState("");
-  const specie = getValues('specie')
-
+  const specie = getValues("specie");
 
   const handleSearch = (q: string) => {
     setSearch(q.toLowerCase());
@@ -88,12 +88,18 @@ export default function StepTwoScreen() {
           onChange={onChangeSterilized}
         />
 
-        <InputGroupRadios
-          data={petVaccinated}
-          label="¿La mascota esta vacunada?"
-          defaultValue={vaccinatedValue}
-          onChange={onChangeVaccinated}
-        />
+        <View className="relative">
+          <InputGroupRadios
+            data={petVaccinated}
+            label="¿La mascota esta vacunada?"
+            defaultValue={vaccinatedValue}
+            onChange={onChangeVaccinated}
+          />
+
+          <View className="absolute top-0 -translate-x-40 right-0">
+            <PopoverVaccines specie={specie} />
+          </View>
+        </View>
 
         <InputForm
           label="Description"
