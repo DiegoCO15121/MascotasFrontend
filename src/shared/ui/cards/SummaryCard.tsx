@@ -1,36 +1,126 @@
+import { Post } from "@/domain/post";
+import { POST_TYPE } from "@/domain/post/enums";
 import { useRouter } from "expo-router";
 import React from "react";
-import { View, Text, Pressable } from "react-native";
+import { View, Text, Pressable, Image } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 
 type SummaryCardProps = {
-  id: string
-}
+  data: Post;
+};
 
-export default function SummaryCard() {
+export default function SummaryCard({ data }: SummaryCardProps) {
   const router = useRouter();
+  const isAdoption = data.postType === POST_TYPE.ADOPTION;
 
   return (
-    <Pressable onPress={() => router.push('/posts/detail/1')}>
-      <View className="bg-white rounded-xl">
-      <View className="bg-slate-700 w-full h-70 rounded-t-xl rounded-b-lg" />
+    <Pressable
+      onPress={() => router.push(`/posts/detail/${data.id}`)}
+      android_ripple={{ color: "rgba(0,0,0,0.06)" }}
+      style={({ pressed }) => ({ opacity: pressed ? 0.96 : 1 })}
+      className="bg-white rounded-2xl"
+    >
+      <View className="rounded-2xl overflow-hidden border border-neutral-100 shadow-sm">
+        <View className="h-60 bg-slate-800 relative">
+          {data.images ? (
+            <Image
+              source={{ uri: data.images[0] }}
+              className="w-full h-full"
+              resizeMode="cover"
+            />
+          ) : (
+            <View className="flex-1 items-center justify-center">
+              <Ionicons name="paw" size={52} color="rgba(255,255,255,0.15)" />
+            </View>
+          )}
 
-      <View className="flex-row justify-between items-center p-3">
-        <View>
-          <Text>Perro Foca de omar</Text>
+          <View
+            className={`absolute top-2.5 left-2.5 flex-row items-center gap-1 px-2.5 py-1 
+              rounded-full ${isAdoption ? "bg-primary-color" : "bg-red-400"}`}
+          >
+            <Ionicons
+              name={isAdoption ? "heart" : "alert-circle"}
+              size={11}
+              color={isAdoption ? "#007595" : "#7f1d1d"}
+            />
+            <Text
+              className={`text-xs font-semibold ${
+                isAdoption ? "text-cyan-700" : "text-red-900"
+              }`}
+            >
+              {isAdoption ? "Adopción" : "Perdido"}
+            </Text>
+          </View>
 
-          <View className="flex-row items-center gap-x-3">
-            <Text>Raza: FocaPerro</Text>
-            <Text>8 meses</Text>
+          <LinearGradient
+            colors={["transparent", "rgba(0,0,0,0.65)"]}
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              paddingHorizontal: 14,
+              paddingBottom: 12,
+              paddingTop: 32,
+            }}
+          />
+          <Text className="text-white text-base font-semibold">
+            {data.pet.petName}
+          </Text>
+          <Text className="text-white/60 text-xs">{data.pet.breed}</Text>
+        </View>
+      </View>
+
+      <View className="px-3.5 pt-3 pb-3.5">
+        <View className="flex-row gap-2 mb-3">
+          <View className="flex-1 bg-neutral-100 rounded-xl px-3 py-2">
+            <Text className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">
+              Raza
+            </Text>
+            <Text className="text-[13px] font-medium text-slate-700 leading-tight">
+              {data.pet.breed}
+            </Text>
+          </View>
+          <View className="flex-1 bg-neutral-100 rounded-xl px-3 py-2">
+            <Text className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">
+              Nacimiento
+            </Text>
+            <Text className="text-[13px] font-medium text-slate-700">
+              {data.pet.yearOfBirth}
+            </Text>
           </View>
         </View>
 
-        <View>
-          <Text className="px-3 py-1 bg-yellow-600/50 text-yellow-900 rounded-xl">
-            Adoptame
-          </Text>
+        <View className="h-px bg-neutral-100 mb-3" />
+
+        <View className="flex-row items-center">
+          {/* <View className="flex-row items-center gap-2">
+              <View className="w-7 h-7 rounded-full bg-blue-500 items-center justify-center">
+                <Text className="text-white text-[11px] font-semibold">
+                  {data.?.name?.charAt(0) ?? "?"}
+                </Text>
+              </View>
+              <Text className="text-xs text-neutral-400">
+                {data.author?.name ?? "Publicación"}
+              </Text>
+            </View> */}
+
+          <Pressable
+            className={`px-4 py-1.5 rounded-full w-full ${
+              isAdoption ? "bg-primary-color" : "bg-red-100"
+            }`}
+          >
+            <Text
+              className={`text-lg font-semibold text-center ${
+                isAdoption ? "text-cyan-700" : "text-red-700"
+              }`}
+            >
+              {isAdoption ? "Adóptame" : "Contactar"}
+            </Text>
+          </Pressable>
         </View>
       </View>
-    </View>
     </Pressable>
   );
 }

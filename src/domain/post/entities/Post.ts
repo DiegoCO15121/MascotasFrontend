@@ -11,7 +11,7 @@ export interface Post {
   location: Location;
 
   pet: {
-    name: string;
+    petName: string;
     yearOfBirth?: number;
     sex: PET_SEX;
     breed?: string;
@@ -26,6 +26,6 @@ export interface Post {
 
   commentCount: number;
 
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }

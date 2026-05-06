@@ -8,9 +8,9 @@ export default function AppLayoutShell({ children }: PropsWithChildren) {
       <SpinnerView />
 
       <View className="bg-slate-100 flex-1">
-        <ScrollView>
+        {/* <ScrollView> */}
           <View className="w-11/12 self-center my-5">{children}</View>
-        </ScrollView>
+       {/*  </ScrollView> */}
       </View>
     </>
   );

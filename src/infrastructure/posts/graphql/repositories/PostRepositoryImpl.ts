@@ -3,7 +3,8 @@ import { PostRepository } from "@/domain/post/repositories/PostRepository";
 import {
   CreatePostDocument,
   CreatePostMutation,
-  CreatePostMutationVariables, PetPostDetailsDocument,
+  CreatePostMutationVariables,
+  PetPostDetailsDocument,
   PetPostDetailsQuery,
   PetPostDetailsQueryVariables,
   PostsDocument,
@@ -14,7 +15,7 @@ import {
   RemovePostMutationVariables,
   UpdatePostDocument,
   UpdatePostMutation,
-  UpdatePostMutationVariables
+  UpdatePostMutationVariables,
 } from "@/infrastructure/graphql/generated/graphql";
 import {
   DeletePostResponse,
@@ -34,16 +35,29 @@ import {
 } from "../mappers/responseMappers";
 import { ApolloClient } from "@apollo/client";
 import { UpdatePostData } from "@/domain/post/dto/updatePostData";
+import { GetPostsArgs } from "@/domain/post/dto/getPostArgs";
+import { POST_TYPE } from "@/domain/post/enums";
 
 export class PostRepositoryImpl implements PostRepository {
   constructor(private client: ApolloClient) {}
 
-  async getPosts(): Promise<GetPostsResponse> {
+  async getPosts({
+    postType,
+    limit,
+    cursor,
+  }: GetPostsArgs): Promise<GetPostsResponse> {
+    const postTypeMapped = mapPostType(postType as POST_TYPE);
+
     try {
       const response = await this.client.query<PostsQuery, PostsQueryVariables>(
         {
           query: PostsDocument,
-          fetchPolicy: 'no-cache'
+          fetchPolicy: "no-cache",
+          variables: {
+            postType: postTypeMapped,
+            limit,
+            cursor,
+          },
         },
       );
 
@@ -66,7 +80,7 @@ export class PostRepositoryImpl implements PostRepository {
         PetPostDetailsQueryVariables
       >({
         query: PetPostDetailsDocument,
-        fetchPolicy: 'no-cache',
+        fetchPolicy: "no-cache",
         variables: {
           petPostDetailsId: id,
         },
@@ -128,6 +142,8 @@ export class PostRepositoryImpl implements PostRepository {
 
       return responseMapped;
     } catch (error: any) {
+
+      console.log(error)
       throw new Error(error);
     }
   }
@@ -193,7 +209,6 @@ export class PostRepositoryImpl implements PostRepository {
       if (!response.data) throw new Error("Error de respuesta");
 
       return response.data.removePost;
-      
     } catch (error: any) {
       throw new Error(error);
     }

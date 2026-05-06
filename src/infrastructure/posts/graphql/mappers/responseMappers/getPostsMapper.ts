@@ -1,20 +1,24 @@
-import { GetPostsResponse } from "@/domain/post/responses/postResponse";
-import { removeTypename } from "@/shared/lib/mapGraphqlData";
-import { Post } from "@/domain/post";
+import { Post } from "@/domain/post/entities/Post";
+import { mapPost } from "./mapPost";
 import { PostsQuery } from "@/infrastructure/graphql/generated/graphql";
 
-export const getPostMapper = (data: PostsQuery): GetPostsResponse => {
-  const { posts } = data;
-  const { data: postData } = posts;
+interface BackendResponse {
+  hasNextPage: boolean;
+  cursor: string;
+  data: any[];
+}
 
-  const postDataMapped: Post[] = postData.map((p) => removeTypename(p));
+interface PaginatedPosts {
+  hasNextPage: boolean;
+  cursor?: string | null;
+  data: Post[];
+}
 
-  const newData: GetPostsResponse = {
+export const getPostMapper = (response: PostsQuery): PaginatedPosts => {
+  const { posts } = response;
+  return {
     hasNextPage: posts.hasNextPage,
     cursor: posts.cursor,
-
-    data: postDataMapped,
+    data: posts.data.map((r) => mapPost(r)),
   };
-
-  return newData;
 };

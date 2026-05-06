@@ -1,4 +1,5 @@
 import { CreatePostData } from "../dto/createPostData";
+import { GetPostsArgs } from "../dto/getPostArgs";
 import { UpdatePostData } from "../dto/updatePostData";
 import { Post } from "../entities/Post";
 import {
@@ -12,7 +13,7 @@ export interface PostRepository {
 
   updatePost(postId: string, data: UpdatePostData): Promise<Post>;
 
-  getPosts(): Promise<GetPostsResponse>;
+  getPosts(postsArgs: GetPostsArgs): Promise<GetPostsResponse>;
 
   getPostById(id: string): Promise<GetPostByIdResponse>;
 
