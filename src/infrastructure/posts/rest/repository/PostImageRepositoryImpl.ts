@@ -2,11 +2,12 @@ import { PostImageRepository } from "@/domain/post/repositories/PostImageReposit
 import { UploadImagesResponse } from "@/domain/post/responses/postResponse";
 import { PostImageResponseSchema } from "../validation/post.schema";
 import { AxiosInstance, isAxiosError } from "axios";
+import { JSONSchema } from "zod/v4/core";
 
 export class PostImageRepositoryImpl implements PostImageRepository {
   constructor(private restClient: AxiosInstance) {}
 
-  private url: string = "/pet-post";
+  private url: string = "/pet-posts";
 
   async uploadImages(
     postId: string,
@@ -15,9 +16,14 @@ export class PostImageRepositoryImpl implements PostImageRepository {
     try {
       const formData = new FormData();
 
-      for (let i = 0; i < images.length; i++) {
-        formData.append("images", images[i]);
-      }
+      // Agregar cada imagen al FormData
+      images.forEach((image, index) => {
+        formData.append("images", {
+          uri: image,
+          type: "image/jpeg",
+          name: `image_${index}.jpg`,
+        } as any);
+      });
 
       const { data } = await this.restClient.post(
         `${this.url}/${postId}/images`,

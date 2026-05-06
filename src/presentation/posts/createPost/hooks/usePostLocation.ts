@@ -10,7 +10,6 @@ export const usePostLocation = ({
   control: Control<CreatePostFormValuesType>;
 }) => {
   const { location } = useCurrentLocation();
-  console.log("POSTLOCATION: ", location);
 
   const {
     field: { onChange, value },

@@ -49,7 +49,10 @@ export function BreedDropdown({
               return (
                 <TouchableOpacity
                   key={item.id}
-                  onPress={() => onSelect(item)}
+                  onPress={() => {
+                    console.log('Presionado')
+                    onSelect(item)
+                  }}
                   activeOpacity={0.7}
                   className={[
                     "flex-row items-center px-4 py-3 gap-x-3",

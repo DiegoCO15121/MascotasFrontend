@@ -17,6 +17,7 @@ export default function InputImage({
   variant = "circle",
   isProfilePicture = true,
 }: InputImageProps) {
+
   return (
     <View className="gap-y-3">
       <View

@@ -1,8 +1,7 @@
 import { CreatePostFormValuesType } from "../form/createPost.types";
-import { createPostDefaultValues } from "../form/createPost.default";
 import { useCreatePost } from "./useCreatePost";
 import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
-import { useController, useForm, useFormContext } from "react-hook-form";
+import { useController, useFormContext } from "react-hook-form";
 import { validateImages } from "../form/createPost.rules";
 
 export const useCreatePostForm = () => {
@@ -41,7 +40,7 @@ export const useCreatePostForm = () => {
 
     mutate({ data: postDataMapped, images: imagesUrl });
 
-    reset();
+   /*  reset(); */
   });
 
   return { submit, imagesError };

@@ -15,6 +15,7 @@ export class RefreshSessionUseCase {
     }
 
     const tokens = await this.authRepository.refreshToken(refreshToken);
+    console.log(tokens)
 
     await this.secureStorage.setTokens(tokens.accessToken, tokens.refreshToken);
   }

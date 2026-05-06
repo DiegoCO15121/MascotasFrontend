@@ -22,7 +22,7 @@ export default function StepOneScreen() {
 
   const handleNext = async () => {
     const valid = await trigger(["petName", "yearOfBirth", "sex", "postType"]);
-    /* if (!valid) return; */
+    if (!valid) return;
     router.replace("/posts/steps/stepTwo");
   };
 

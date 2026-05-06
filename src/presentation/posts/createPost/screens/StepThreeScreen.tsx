@@ -6,12 +6,11 @@ import {
 } from "@/shared/ui/buttons";
 import { CreatePostFormValuesType } from "../form/createPost.types";
 import { useRouter } from "expo-router";
-import { useController, useFormContext } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import { ScrollView, Text, View } from "react-native";
-import { useEffect, useMemo } from "react";
-import { useCurrentLocation, useImageField } from "@/shared/hooks";
+import { useMemo } from "react";
+import { useImageField } from "@/shared/hooks";
 import { useCreatePostForm } from "../hooks/useCreatePostForm";
-import { useGetAddress } from "@/shared/hooks/useGetAddress";
 import { useModalStore } from "@/shared/ui/modal/store/modalStore";
 import LocationModal from "../components/LocationModal";
 import { usePostLocation } from "../hooks/usePostLocation";
@@ -20,6 +19,7 @@ const maxImages = 3;
 
 export default function StepThreeScreen() {
   const { setShowModal } = useModalStore();
+
   const onImageSelected = (uri: string) => {
     if (currentImages.length < maxImages) {
       setValue("imagesUrl", [...currentImages, uri], { shouldValidate: true });
@@ -40,11 +40,10 @@ export default function StepThreeScreen() {
   const postType = getValues("postType");
   const currentImages = watch("imagesUrl") || [];
 
-  const leftImages = useMemo(() => {
-    const substraction = maxImages - currentImages.length;
-
-    return substraction === 3 ? 1 : substraction;
-  }, [currentImages, maxImages]);
+  const totalSlots = useMemo(() => {
+  if (currentImages.length >= maxImages) return maxImages;
+  return currentImages.length + 1;
+}, [currentImages.length]);
 
   const { data, isLoading } = usePostLocation({ control });
 
@@ -59,7 +58,7 @@ export default function StepThreeScreen() {
           <View
             className={`flex-row h-full p-3 ${currentImages.length === 0 ? "" : "gap-x-10"}`}
           >
-            {Array.from({ length: leftImages }).map((_, index) => (
+            {Array.from({ length: totalSlots }).map((_, index) => (
               <InputImage
                 value={currentImages[index]}
                 onPress={handlePickImage}
