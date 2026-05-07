@@ -118,6 +118,7 @@ export default function DetailPostScreen() {
 
             <View className="w-full h-70">
               <AppMapView
+                readonly
                 latitude={data.petPost.location.latitude}
                 longitude={data.petPost.location.longitude}
               />
