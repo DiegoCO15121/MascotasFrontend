@@ -4,30 +4,41 @@ import { View, Text, FlatList } from "react-native";
 import { useGetPosts } from "../hooks/useGetPosts";
 import { MiniCard } from "@/shared/ui/cards";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
+import { POST_TYPE } from "@/domain/post/enums";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type FeedItem = PostWithUser & { isSkeleton: false };
 
-const SKELETON_DATA: SkeletonItem[] = Array.from(
-  { length: 4 },
-  (_, i) => ({ id: `skeleton-${i}`, isSkeleton: true as const })
-);
+const SKELETON_DATA: SkeletonItem[] = Array.from({ length: 4 }, (_, i) => ({
+  id: `skeleton-${i}`,
+  isSkeleton: true as const,
+}));
 
 const SKELETON_HORIZONTAL: SkeletonItem[] = Array.from(
   { length: 3 },
-  (_, i) => ({ id: `skeleton-h-${i}`, isSkeleton: true as const })
+  (_, i) => ({ id: `skeleton-h-${i}`, isSkeleton: true as const }),
 );
 
 export default function Feed() {
   const { data, isLoading } = useGetPosts({});
+  const { data: recentlyLost, isLoading: isLoadingRecentlyLost } = useGetPosts({
+    limit: 3,
+    postType: POST_TYPE.LOST,
+  });
 
   const posts: (SkeletonItem | FeedItem)[] = isLoading
     ? SKELETON_DATA
-    : (data?.data ?? []).map((item) => ({ ...item, isSkeleton: false as const }));
+    : (data?.data ?? []).map((item) => ({
+        ...item,
+        isSkeleton: false as const,
+      }));
 
-  const horizontalPosts: (SkeletonItem | FeedItem)[] = isLoading
+  const horizontalPosts: (SkeletonItem | FeedItem)[] = isLoadingRecentlyLost
     ? SKELETON_HORIZONTAL
-    : (data?.data ?? []).map((item) => ({ ...item, isSkeleton: false as const }));
+    : (recentlyLost?.data ?? []).map((item) => ({
+        ...item,
+        isSkeleton: false as const,
+      }));
 
   return (
     <FlatList
@@ -50,11 +61,11 @@ export default function Feed() {
               keyExtractor={(item) => item.id + "_horizontal"}
               renderItem={({ item }) =>
                 item.isSkeleton ? (
-                  <View className="size-80">
+                  <View className="size-70">
                     <LoaderCard />
                   </View>
                 ) : (
-                  <MiniCard />
+                  <MiniCard data={item} />
                 )
               }
               contentContainerStyle={{ gap: 20 }}

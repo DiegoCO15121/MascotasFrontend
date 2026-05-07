@@ -1,22 +1,103 @@
-import { View, Text } from "react-native";
+import { View, Text, Image, Pressable } from "react-native";
 import React from "react";
+import { PostWithUser } from "@/domain/post/responses/postResponse";
+import { LinearGradient } from "expo-linear-gradient";
+import { Feather } from "@expo/vector-icons";
+import { formatDaysAgo } from "@/shared/lib/formatDaysAgo";
+import { formatDate } from "@/shared/lib/formatDate";
+import { useGetAddress } from "@/shared/hooks/useGetAddress";
+import { formatBreedSpecie } from "@/shared/lib/formatBreedSpecie";
+import { useRouter } from "expo-router";
 
-export default function MiniCard() {
+type MiniCardProps = {
+  data: PostWithUser;
+};
+
+export default function MiniCard({ data }: MiniCardProps) {
+  const { data: addressData } = useGetAddress({
+    lat: data.location.latitude,
+    lng: data.location.longitude,
+  });
+
+  const router = useRouter()
+
   return (
-    <View className="bg-white rounded-xl relative">
-      <View className="h-60 w-80 bg-slate-500 rounded-b-lg rounded-t-xl" />
+    <Pressable
+      onPress={() => router.push(`/posts/detail/${data.id}`)}
+      android_ripple={{ color: "rgba(0,0,0,0.06)" }}
+      style={({ pressed }) => ({ opacity: pressed ? 0.96 : 1 })}
+      className="bg-white rounded-2xl shadow-md"
+    >
+      <View className="w-70 rounded-2xl bg-white ">
+        <View className="w-full h-40 relative">
+          <Image
+            source={{ uri: data.images[0] }}
+            className="w-full h-full"
+            resizeMode="cover"
+          />
 
-      {/* Falta implementar un spinner de carga para la imagen */}
+          <LinearGradient
+            colors={["transparent", "rgba(254, 36, 36, 0.36)"]}
+            className="absolute bottom-0 left-0 right-0 h-15"
+          />
 
-      <View className="absolute bg-red-500 rounded-l-lg py-1 px-4 right-0 top-7">
-        <Text className="text-white font-black text-center">Perdido</Text>
+          <View className="absolute top-2.5 left-2.5 bg-red-500 rounded-md px-2 py-0.5">
+            <Text className="text-white text-md font-bold tracking-wider">
+              PERDIDO
+            </Text>
+          </View>
+
+          <View className="absolute bottom-2 right-2.5 flex-row items-center gap-1">
+            <Feather name="clock" size={12} color="rgba(255,255,255,0.9)" />
+            <Text className="text-white/90 text-md font-medium">
+              {formatDaysAgo(data.lostPost?.lastSeenDate ?? "")}
+            </Text>
+          </View>
+        </View>
+
+        <View className="px-2.5 pt-2.5 pb-3">
+          <Text
+            className="text-slate-900 text-md font-bold mb-1.5"
+            numberOfLines={1}
+          >
+            {data.pet.petName}
+          </Text>
+
+          <View className="flex-row items-center gap-1.5 mb-1">
+            <Feather name="map-pin" size={12} color="#94a3b8" />
+            <Text
+              className="text-slate-500 text-md flex-1 shrink"
+              numberOfLines={2}
+            >
+              {addressData?.address ?? "Cargando..."}
+            </Text>
+          </View>
+
+          <View className="flex-row items-center gap-1.5">
+            <Feather name="calendar" size={12} color="#94a3b8" />
+            <Text className="text-slate-500 text-md">
+              {formatDate(data.lostPost?.lastSeenDate ?? "")}
+            </Text>
+          </View>
+
+          <View className="flex-row flex-wrap gap-1.5 mt-2 w-full justify-end">
+            {data.pet.breed ? (
+              <View className="bg-blue-50 rounded-full px-2 py-0.5">
+                <Text className="text-blue-800 text-xs font-semibold">
+                  {data.pet.breed.name}
+                </Text>
+              </View>
+            ) : null}
+            {data.pet.breed ? (
+              <View className="bg-slate-100 rounded-full px-2 py-0.5">
+                <Text className="text-slate-600 text-xs font-semibold">
+                  {formatBreedSpecie(data.pet.breed.specie)}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+        </View>
       </View>
-
-
-      <View className="flex gap-y-2 p-2">
-        <Text className="text-slate-700 font-semibold">Perro Foca</Text>
-        <Text className="text-slate-500">Ultima vez visto en: Reyes Etla </Text>
-      </View>
-    </View>
+    </Pressable>
   );
 }

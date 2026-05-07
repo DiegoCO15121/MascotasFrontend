@@ -1,3 +1,4 @@
-export const formatDate = (date: Date) => {
-  return date.toISOString().split("T")[0];
-};
+export const formatDate = (dateStr: string) => {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+  };

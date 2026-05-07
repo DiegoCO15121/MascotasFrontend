@@ -70,7 +70,7 @@ export default function SummaryCard({ data }: SummaryCardProps) {
             <Text className="text-white text-lg font-semibold">
               {data.pet.petName}
             </Text>
-            <Text className="text-white/60 text-md">{data.pet.breed}</Text>
+            <Text className="text-white/60 text-md">{data.pet.breed.specie}</Text>
           </View>
         </View>
       </View>
@@ -82,7 +82,7 @@ export default function SummaryCard({ data }: SummaryCardProps) {
               Raza
             </Text>
             <Text className="text-[13px] font-medium text-slate-700 leading-tight">
-              {data.pet.breed}
+              {data.pet.breed.name}
             </Text>
           </View>
           <View className="flex-1 bg-neutral-100 rounded-xl px-3 py-2">

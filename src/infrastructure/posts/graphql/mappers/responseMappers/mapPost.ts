@@ -37,7 +37,11 @@ export const mapPost = (postData: any): PostWithUser => {
       petName: postData.petName,
       yearOfBirth: postData.yearOfBirth,
       sex: postData.sex,
-      breed: postData.breed?.name,
+      breed: {
+        name: postData.breed.name,
+        specie: postData.breed.specie,
+        id: postData.breed.id
+      },
       size: postData.size,
       color: postData.color,
       description: postData.description,

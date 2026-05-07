@@ -4,8 +4,8 @@ import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 import { useController, useFormContext } from "react-hook-form";
 import { validateImages } from "../form/createPost.rules";
 import { POST_TYPE } from "@/domain/post/enums";
-import { formatDate } from "@/shared/lib/formatDate";
-import { formatTime } from "@/shared/lib/formatTime";
+import { formatDate } from "@/presentation/posts/createPost/lib/formatDate";
+import { formatTime } from "@/presentation/posts/createPost/lib/formatTime";
 
 export const useCreatePostForm = () => {
   const { handleSubmit, trigger, control, reset } =

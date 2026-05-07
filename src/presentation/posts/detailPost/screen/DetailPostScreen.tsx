@@ -132,7 +132,7 @@ export default function DetailPostScreen() {
               {data.petPost.pet.petName}
             </Text>
             <Text className="font-bold text-lg text-primary-color">
-              Raza: {data.petPost.pet.breed}
+              Raza: {data.petPost.pet.breed.name}
             </Text>
           </View>
 
