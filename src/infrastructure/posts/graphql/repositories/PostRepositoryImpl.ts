@@ -144,7 +144,7 @@ export class PostRepositoryImpl implements PostRepository {
 
       return responseMapped;
     } catch (error: any) {
-      console.log(error);
+      console.log(JSON.stringify(error, null, 2));
       throw new Error(error);
     }
   }

@@ -1,4 +1,4 @@
-import { InputImage } from "@/shared/ui/inputs";
+import { InputForm, InputImage } from "@/shared/ui/inputs";
 import {
   StandarButton,
   ArrowButton,
@@ -14,6 +14,7 @@ import { useCreatePostForm } from "../hooks/useCreatePostForm";
 import { useModalStore } from "@/shared/ui/modal/store/modalStore";
 import LocationModal from "../components/LocationModal";
 import { usePostLocation } from "../hooks/usePostLocation";
+import { POST_TYPE } from "@/domain/post/enums";
 
 const maxImages = 3;
 
@@ -41,14 +42,14 @@ export default function StepThreeScreen() {
   const currentImages = watch("imagesUrl") || [];
 
   const totalSlots = useMemo(() => {
-  if (currentImages.length >= maxImages) return maxImages;
-  return currentImages.length + 1;
-}, [currentImages.length]);
+    if (currentImages.length >= maxImages) return maxImages;
+    return currentImages.length + 1;
+  }, [currentImages.length]);
 
   const { data, isLoading } = usePostLocation({ control });
 
   return (
-    <View className="flex-1 gap-y-8 h-screen-safe mt-10">
+    <View className="flex-1 gap-y-8 h-auto my-10">
       <Text className="text-center text-xl font-bold text-slate-700 uppercase shrink">
         Datos Específicos de la publicación
       </Text>
@@ -77,11 +78,31 @@ export default function StepThreeScreen() {
         currentLocation={data?.address}
         isLoading={isLoading || !data}
         label={
-          postType === "lost"
+          postType === POST_TYPE.LOST
             ? "Última Ubicación de la Mascota"
             : "Ubicación de adopción"
         }
       />
+
+      {postType === POST_TYPE.LOST && (
+        <>
+          <InputForm
+            control={control}
+            label="Recompensa (MXN)"
+            name="reward"
+            placeholder="5.50"
+            keyboardType="decimal-pad"
+          />
+
+          <InputForm
+            control={control}
+            label="Detalles Adicionales"
+            name="additionalInfo"
+            placeholder="Puedes proporcionar más información para facilitar la búsqueda"
+            textArea
+          />
+        </>
+      )}
 
       <StandarButton text="Crear Publicación" onPress={submit} />
 

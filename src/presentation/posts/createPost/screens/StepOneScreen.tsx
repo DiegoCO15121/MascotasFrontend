@@ -5,6 +5,15 @@ import { petSex, petSpecie, postTypes } from "../data/createPost.data";
 import { useRouter } from "expo-router";
 import { useController, useFormContext } from "react-hook-form";
 import { Text, View } from "react-native";
+import { POST_TYPE } from "@/domain/post/enums";
+import {
+  DateTimePicker,
+  DateTimePickerIcon,
+  DateTimePickerInput,
+  DateTimePickerTrigger,
+} from "@/shared/ui/gluestack/date-time-picker";
+import FontAwesome from "@expo/vector-icons/FontAwesome";
+import InputDateTime from "@/shared/ui/inputs/InputDateTime";
 
 export default function StepOneScreen() {
   const { trigger, control } = useFormContext<CreatePostFormValuesType>();
@@ -21,13 +30,20 @@ export default function StepOneScreen() {
   const router = useRouter();
 
   const handleNext = async () => {
-    const valid = await trigger(["petName", "yearOfBirth", "sex", "postType"]);
+    const valid = await trigger([
+      "petName",
+      "yearOfBirth",
+      "sex",
+      "postType",
+      "lastSeenDate",
+      "lastSeenTime",
+    ]);
     if (!valid) return;
     router.replace("/posts/steps/stepTwo");
   };
 
   return (
-    <View className="flex-1 gap-y-10 h-screen-safe mt-10">
+    <View className="flex-1 gap-y-10 h-auto my-10">
       <Text className="text-center text-3xl font-bold text-primary-color uppercase">
         Crear Publicación
       </Text>
@@ -36,7 +52,7 @@ export default function StepOneScreen() {
         Datos Generales de la Mascota
       </Text>
 
-      <View className="gap-y-3">
+      <View className="gap-y-5">
         <InputSelect
           data={postTypes}
           onChange={onChangePostType}
@@ -74,6 +90,32 @@ export default function StepOneScreen() {
           onChange={onChangeSex}
           value={sexValue}
         />
+
+        {postTypeValue === POST_TYPE.LOST && (
+          <>
+            <InputDateTime
+              name="lastSeenDate"
+              label="Fecha de último visto"
+              placeholder="Selecciona una fecha"
+              control={control}
+              iconName="calendar"
+              format="YYYY-MM-DD"
+              mode="date"
+              required="La fecha es requerida"
+            />
+
+            <InputDateTime
+              name="lastSeenTime"
+              label="Hora de último visto"
+              placeholder="Selecciona una hora"
+              control={control}
+              iconName="clock-o"
+              format="HH:mm"
+              mode="time"
+              required="La hora es requerida"
+            />
+          </>
+        )}
       </View>
 
       <View className="items-center">

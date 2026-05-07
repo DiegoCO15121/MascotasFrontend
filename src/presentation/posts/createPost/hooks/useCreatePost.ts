@@ -1,8 +1,8 @@
 import { useAppContainer } from "@/core/providers/create-app-container/AppContainerProvider";
 import { useMutation } from "@tanstack/react-query";
-import { PostDataType } from "../types/post.types";
 import { useAppToast } from "@/shared/ui/toast/useAppToast";
 import { useRouter } from "expo-router";
+import { CreatePostData } from "@/domain/post/dto/createPostData";
 
 export const useCreatePost = () => {
   const { posts } = useAppContainer();
@@ -14,7 +14,7 @@ export const useCreatePost = () => {
       data,
       images,
     }: {
-      data: PostDataType;
+      data: CreatePostData;
       images: string[];
     }) => posts.createPostUseCase.execute(data, images),
 

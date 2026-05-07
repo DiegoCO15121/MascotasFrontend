@@ -3,6 +3,9 @@ import { useCreatePost } from "./useCreatePost";
 import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 import { useController, useFormContext } from "react-hook-form";
 import { validateImages } from "../form/createPost.rules";
+import { POST_TYPE } from "@/domain/post/enums";
+import { formatDate } from "@/shared/lib/formatDate";
+import { formatTime } from "@/shared/lib/formatTime";
 
 export const useCreatePostForm = () => {
   const { handleSubmit, trigger, control, reset } =
@@ -27,20 +30,29 @@ export const useCreatePostForm = () => {
 
     if (!isValidImages) return;
 
-    console.log("si");
-
-    const { imagesUrl, breedName, specie, ...postData } = data;
+    const {
+      imagesUrl,
+      breedName,
+      specie,
+      lastSeenDate,
+      lastSeenTime,
+      reward,
+      additionalInfo,
+      ...postData
+    } = data;
 
     const postDataMapped = {
       ...postData,
       yearOfBirth: Number(postData.yearOfBirth),
       isSterilized: postData.isSterilized.length !== 0,
       isVaccinated: postData.isVaccinated.length !== 0,
+      lostPost:
+        postData.postType === POST_TYPE.ADOPTION
+          ? null
+          : { lastSeenDate: formatDate(lastSeenDate), lastSeenTime: formatTime(lastSeenTime), reward: Number(reward), additionalInfo },
     };
 
     mutate({ data: postDataMapped, images: imagesUrl });
-
-   /*  reset(); */
   });
 
   return { submit, imagesError };

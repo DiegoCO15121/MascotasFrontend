@@ -21,6 +21,6 @@ export type PostDataType = {
 
   lastSeenTime: string;
   additionalInfo: string;
-  rewar: number;
+  reward: number;
   lastSeenDate: string;
 };

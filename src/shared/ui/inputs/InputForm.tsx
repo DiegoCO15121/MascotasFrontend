@@ -100,7 +100,7 @@ export default function InputForm<T extends FieldValues>({
           </>
         ) : (
           <>
-            <Textarea>
+            <Textarea className="border-slate-500">
               <TextareaInput
                 placeholder={placeholder}
                 onChangeText={onChange}

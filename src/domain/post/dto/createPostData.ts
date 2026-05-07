@@ -19,6 +19,6 @@ export type CreatePostData = {
     lastSeenDate: string;
     lastSeenTime: string;
     additionalInfo?: string;
-    reward?: number;
-  };
+    reward?: number | null;
+  } | null;
 };

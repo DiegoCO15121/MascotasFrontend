@@ -22,4 +22,9 @@ export type CreatePostFormValuesType = {
     latitude: number;
     longitude: number;
   };
+
+  lastSeenTime: Date;
+  lastSeenDate: Date;
+  reward?: number | null;
+  additionalInfo?: string | string;
 };

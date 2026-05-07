@@ -51,12 +51,12 @@ export default function StepTwoScreen() {
   const { data, isLoading } = useGetBreeds({ search, specie });
 
   return (
-    <View className="flex-1 gap-y-10 h-screen-safe mt-10">
+    <View className="flex-1 gap-y-10  my-10">
       <Text className="text-center text-xl font-bold text-slate-700 uppercase shrink">
         Datos Específicos de la Mascota
       </Text>
 
-      <View className="gap-y-3">
+      <View className="gap-y-5">
         <InputSelect
           data={petSize}
           label="Tamaño de la mascota"
