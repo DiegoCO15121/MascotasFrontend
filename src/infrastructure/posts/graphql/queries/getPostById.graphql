@@ -13,6 +13,15 @@ query PetPostDetails($petPostDetailsId: String!) {
       }
       user {
         id
+        profileImageUrl
+        person {
+          firstName
+          lastName
+        }
+        shelter {
+          name
+          description
+        }
       }
       location {
         latitude
@@ -28,6 +37,12 @@ query PetPostDetails($petPostDetailsId: String!) {
         url
       }
       commentCount
+      lostPost {
+        lastSeenDate
+        lastSeenTime
+        additionalInfo
+        reward
+      }
     }
     canRequestAdoption {
       canRequest

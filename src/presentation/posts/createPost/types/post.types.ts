@@ -18,4 +18,9 @@ export type PostDataType = {
     latitude: number;
     longitude: number;
   };
+
+  lastSeenTime: string;
+  additionalInfo: string;
+  rewar: number;
+  lastSeenDate: string;
 };

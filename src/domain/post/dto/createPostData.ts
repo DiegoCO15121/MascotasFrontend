@@ -14,4 +14,11 @@ export type CreatePostData = {
   color: string;
   isSterilized: boolean;
   isVaccinated: boolean;
+
+  lostPost?: {
+    lastSeenDate: string;
+    lastSeenTime: string;
+    additionalInfo?: string;
+    reward?: number;
+  };
 };

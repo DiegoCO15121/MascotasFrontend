@@ -111,6 +111,7 @@ export class PostRepositoryImpl implements PostRepository {
       color,
       isSterilized,
       isVaccinated,
+      lostPost,
     } = data;
 
     try {
@@ -132,6 +133,7 @@ export class PostRepositoryImpl implements PostRepository {
             color,
             isSterilized,
             isVaccinated,
+            lostPost,
           },
         },
       });
@@ -142,8 +144,7 @@ export class PostRepositoryImpl implements PostRepository {
 
       return responseMapped;
     } catch (error: any) {
-
-      console.log(error)
+      console.log(error);
       throw new Error(error);
     }
   }

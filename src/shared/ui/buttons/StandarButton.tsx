@@ -8,6 +8,7 @@ type StandarButtonProps = {
   counter?: number;
   isLoading?: boolean;
   onPress?: () => void;
+  disabled?: boolean
 };
 
 export default function StandarButton({
@@ -16,18 +17,19 @@ export default function StandarButton({
   loadingText,
   isLoading,
   counter,
+  disabled = false
 }: StandarButtonProps) {
   return (
     <Pressable
       onPress={onPress}
       style={{ position: "relative" }}
-      disabled={isLoading}
+      disabled={isLoading || disabled}
     >
       {({ pressed }) => (
         <>
           <Text
             className={`bg-primary-color text-white  font-bold uppercase text-center px-6 py-4 rounded-4xl ${
-              pressed || isLoading ? "opacity-50" : ""
+              pressed || isLoading || disabled? "opacity-50" : ""
             }`}
             style={pressed ? { transform: [{ scale: 0.95 }] } : {}}
           >

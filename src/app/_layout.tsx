@@ -7,6 +7,7 @@ import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { AppContainerProvider } from "@/core/providers/create-app-container/AppContainerProvider";
 import { ApolloProviderWrapper } from "@/core/providers/apollo-provider-wrapper/ApolloProviderWrapper";
+import SpinnerView from "@/shared/loading/ui/SpinnerView";
 
 export default function RootLayout() {
   return (
@@ -20,6 +21,8 @@ export default function RootLayout() {
                   <Stack.Screen name="auth" />
                   <Stack.Screen name="(protected)" />
                 </Stack>
+
+                <SpinnerView />
               </RehydrateSessionProvider>
             </ReactQueryProvider>
           </GluestackUIProvider>

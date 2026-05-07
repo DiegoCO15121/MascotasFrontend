@@ -4,8 +4,8 @@ export enum PET_SEX {
 }
 
 export enum PET_SIZE {
-  SMALL = "small",
-  MEDIUM = "medium",
-  LARGE = "large",
-  EXTRA_LARGE = 'extra_large'
+  SMALL = "SMALL",
+  MEDIUM = "MEDIUM",
+  LARGE = "LARGE",
+  EXTRA_LARGE = 'EXTRA_LARGE'
 }

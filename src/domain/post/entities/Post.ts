@@ -4,7 +4,6 @@ import { PET_SEX, PET_SIZE } from "@/domain/shared/value-objects/pet";
 
 export interface Post {
   id: string;
-  userId: string;
 
   postType: POST_TYPE;
 
@@ -26,6 +25,10 @@ export interface Post {
 
   commentCount: number;
 
-  createdAt?: Date;
-  updatedAt?: Date;
+  lostPost?: {
+    lastSeenDate: string;
+    lastSeenTime: string;
+    additionalInfo?: string;
+    reward?: number;
+  } | null;
 }

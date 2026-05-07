@@ -7,6 +7,7 @@ export const useGetAddress = ({ lat, lng }: { lat: number; lng: number }) => {
   return useQuery({
     queryKey: ["address", lat, lng],
     queryFn: async () => address.getAddressUseCase.execute({ lat, lng }),
-    retry: false
+    retry: false,
+    enabled: !!lat && !!lng
   });
 };

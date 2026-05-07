@@ -5,9 +5,10 @@ import React from "react";
 import { View, Text, Pressable, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { PostWithUser } from "@/domain/post/responses/postResponse";
 
 type SummaryCardProps = {
-  data: Post;
+  data: PostWithUser;
 };
 
 export default function SummaryCard({ data }: SummaryCardProps) {

@@ -1,97 +1,180 @@
-import { View, Text, Image } from "react-native";
-import React, { useRef } from "react";
+import { View, Text } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
 import PetDetailCard from "../components/PetDetailCard";
 import { StandarButton } from "@/shared/ui/buttons";
 import AppMapView from "@/shared/ui/appMapView/AppMapView";
 import { BottomSheetRef } from "@/shared/ui/gluestack/bottomsheet";
 import CustomBottomSheet from "../components/CustomBottomSheet";
+import { useGetPostById } from "../hooks/useGetPostById";
+import { RouteProp, useRoute } from "@react-navigation/native";
+import { useSpinnerStore } from "@/shared/loading/store/spinner.store";
+import CarouselComponent from "@/shared/ui/paralax/CarouselComponent";
+import { translatePostType } from "@/shared/lib/translatePostType";
+import { POST_TYPE } from "@/domain/post/enums";
+import { useGetAddress } from "@/shared/hooks/useGetAddress";
+import SecondarySpinner from "@/shared/loading/ui/SecondarySpinner";
+import { Redirect } from "expo-router";
+import { translatePetGender } from "@/shared/lib/translatePetGender";
+import { translatePetSize } from "@/shared/lib/translatePetSize";
+
+type RootStackParamList = {
+  postDetail: { id: string };
+};
+
+type PostDetailRouteProp = RouteProp<RootStackParamList, "postDetail">;
 
 export default function DetailPostScreen() {
+  const route = useRoute<PostDetailRouteProp>();
+  const { id } = route.params;
+
+  const { data, isLoading, isError } = useGetPostById(id);
+
+  const [location, setLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  }>({ longitude: 0, latitude: 0 });
+
   const bottomSheetRef = useRef<BottomSheetRef | null>(null);
-  return (
-    <View className="gap-y-10 mb-10 flex-1">
-      <View className="items-center">
-        <Image
-          source={require("@/assets/perrofoca.jpg")}
-          className="w-full h-90 rounded-2xl"
-          resizeMode="cover"
-        />
-      </View>
+  const { setIsLoading } = useSpinnerStore();
 
-      <View className="bg-white rounded-xl p-10 gap-y-5">
-        <View className="flex-row">
-          <Text
-            className="bg-red-200 rounded-full py-1 px-3  
-          text-red-800 font-bold  text-center uppercase text-xl"
-          >
-            Pérdida
-          </Text>
-        </View>
-        <Text className="text-lg text-slate-700 text-justify">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Impedit
-          debitis delectus et suscipit nobis tempora ea ratione magni, tenetur
-          officia corporis quidem libero dolorem distinctio in quos quas, sunt
-          doloremque! Lorem ipsum dolor sit amet consectetur adipisicing elit.
-        </Text>
-      </View>
+  useEffect(() => {
+    if (!data) return;
+    const {
+      petPost: { location },
+    } = data;
 
-      <View className="bg-white rounded-lg p-10 gap-y-10 flex-1">
-        <View className="gap-y-3">
-          <Text className="text-3xl font-black text-slate-700">Perro Foca</Text>
-          <Text className="font-bold text-lg text-primary-color">
-            Raza: Foca y perro :0
-          </Text>
+    setLocation(location);
+  }, [data]);
+
+  const { data: addressData, isLoading: isLoadingAddress } = useGetAddress({
+    lat: location.latitude,
+    lng: location.longitude,
+  });
+
+  useEffect(() => {
+    setIsLoading(isLoading);
+  }, [isLoading]);
+
+  if (isError) return <Redirect href={"/(protected)/(tabs)/home"} />;
+
+  if (data)
+    return (
+      <View className="gap-y-10 mb-10 flex-1">
+        <View className="items-center">
+          <CarouselComponent images={data.petPost.images ?? []} />
         </View>
 
-        <View className="gap-y-3 flex-1">
-          <View className="gap-x-3 flex-row">
-            <PetDetailCard title="Gender" data="Male" />
-            <PetDetailCard title="Nacimiento" data="2019" />
+        <View className="bg-white rounded-xl p-10 gap-y-5">
+          <View className="flex-row">
+            <Text
+              className={`rounded-full py-1 px-3 font-bold  text-center uppercase text-xl 
+          ${
+            data.petPost.postType === POST_TYPE.ADOPTION
+              ? "bg-primary-color text-cyan-700"
+              : "bg-red-200 text-red-800"
+          }`}
+            >
+              {translatePostType(data.petPost.postType)}
+            </Text>
           </View>
-          <View className="gap-x-3 flex-row">
-            <PetDetailCard title="Tamaño" data="Mediano" />
-            <PetDetailCard title="Color" data="Cáfe" />
+          <Text className="text-lg text-slate-700 text-justify">
+            {data.petPost.pet.description}
+          </Text>
+        </View>
+
+        <View className="flex-1 gap-y-7">
+          <View className="gap-y-5">
+            <Text className="text-2xl text-slate-700 font-bold">
+              {data.petPost.user.person
+                ? data.petPost.user.person.firstName
+                : data.petPost.user.shelter?.name}
+            </Text>
+
+            {data.petPost.user.shelter && (
+              <Text className="text-slate-500 text-justify text-lg">
+                {data.petPost.user.shelter.description}
+              </Text>
+            )}
+          </View>
+
+          <View className="gap-y-5">
+            <View>
+              <Text className="text-slate-500 font-bold text-xl">
+                Ubicación
+              </Text>
+
+              {isLoadingAddress ? (
+                <View className="flex-1">
+                  <SecondarySpinner size={0.25} />
+                </View>
+              ) : (
+                <Text className="text-primary-color font-semibold text-lg">
+                  {addressData?.address
+                    ? addressData.address
+                    : "No fue posible recuperar la dirección"}
+                </Text>
+              )}
+            </View>
+
+            <View className="w-full h-70">
+              <AppMapView
+                latitude={data.petPost.location.latitude}
+                longitude={data.petPost.location.longitude}
+              />
+            </View>
           </View>
         </View>
 
-        <View>
-          <StandarButton text="Enviar solicitud"  onPress={() => bottomSheetRef.current?.open()} />
-        </View>
-      </View>
-
-      <View className="flex-1 gap-y-7">
-        <View className="gap-y-5">
-          <Text className="text-2xl text-slate-700 font-bold">
-            Nombre del dueño
-          </Text>
-
-          <Text className="text-slate-500 text-justify text-lg">
-            Descripcion del refugio en caso de que el que posteo sea refugio.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sit
-            mollitia repudiandae nostrum qui omnis eum doloribus expedita,
-            molestiae velit esse asperiores nemo ipsa aspernatur enim voluptatem
-            ullam voluptate recusandae praesentium.
-          </Text>
-        </View>
-
-        <View className="gap-y-5">
-          <View>
-            <Text className="text-slate-500 font-bold text-xl">Ubicación</Text>
-            <Text className="text-primary-color font-semibold text-lg">
-              New York, Lower Manhattan, ESU
+        <View className="bg-white rounded-lg p-10 gap-y-10 flex-1">
+          <View className="gap-y-3">
+            <Text className="text-3xl font-black text-slate-700">
+              {data.petPost.pet.petName}
+            </Text>
+            <Text className="font-bold text-lg text-primary-color">
+              Raza: {data.petPost.pet.breed}
             </Text>
           </View>
 
-          <View className="w-full h-70">
-            <AppMapView
-              latitude={17.074145120215753}
-              longitude={-96.72309607023104}
-            />
+          <View className="gap-y-3 flex-1">
+            <View className="gap-x-3 flex-row">
+              <PetDetailCard
+                title="Sexo"
+                data={translatePetGender(data.petPost.pet.sex)}
+              />
+              <PetDetailCard
+                title="Nacimiento"
+                data={data.petPost.pet.yearOfBirth?.toString() ?? ""}
+              />
+            </View>
+            <View className="gap-x-3 flex-row">
+              <PetDetailCard
+                title="Tamaño"
+                data={translatePetSize(data.petPost.pet.size!)}
+              />
+              <PetDetailCard
+                title="Color"
+                data={data.petPost.pet.color ?? ""}
+              />
+            </View>
+          </View>
+
+          <View>
+            {data.petPost.postType === POST_TYPE.ADOPTION ? (
+              <StandarButton
+                text="Enviar solicitud"
+                onPress={() => bottomSheetRef.current?.open()}
+                disabled={!data.canRequestAdoption.canRequest}
+              />
+            ) : (
+              <StandarButton
+                text="Dejar Comentario"
+                onPress={() => bottomSheetRef.current?.open()}
+              />
+            )}
           </View>
         </View>
-      </View>
 
-      <CustomBottomSheet bottomSheetRef={bottomSheetRef} />
-    </View>
-  );
+        <CustomBottomSheet bottomSheetRef={bottomSheetRef} />
+      </View>
+    );
 }
