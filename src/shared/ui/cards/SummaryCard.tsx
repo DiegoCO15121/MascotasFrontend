@@ -20,7 +20,7 @@ export default function SummaryCard({ data }: SummaryCardProps) {
       onPress={() => router.push(`/posts/detail/${data.id}`)}
       android_ripple={{ color: "rgba(0,0,0,0.06)" }}
       style={({ pressed }) => ({ opacity: pressed ? 0.96 : 1 })}
-      className="bg-white rounded-2xl"
+      className="bg-white rounded-2xl shadow-md"
     >
       <View className="rounded-2xl overflow-hidden border border-neutral-100 shadow-sm">
         <View className="h-60 bg-slate-800 relative">
@@ -66,10 +66,12 @@ export default function SummaryCard({ data }: SummaryCardProps) {
               paddingTop: 32,
             }}
           />
-          <Text className="text-white text-base font-semibold">
-            {data.pet.petName}
-          </Text>
-          <Text className="text-white/60 text-xs">{data.pet.breed}</Text>
+          <View className="absolute bottom-0 left-0 right-0 px-3.5 pb-3 pt-8">
+            <Text className="text-white text-lg font-semibold">
+              {data.pet.petName}
+            </Text>
+            <Text className="text-white/60 text-md">{data.pet.breed}</Text>
+          </View>
         </View>
       </View>
 

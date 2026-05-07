@@ -1,4 +1,3 @@
-
 import { Breed } from "@/domain/breed/entities/Breed";
 import Feather from "@expo/vector-icons/Feather";
 import React from "react";
@@ -24,7 +23,6 @@ export function BreedDropdown({
   onSelect,
 }: BreedDropdownProps) {
   return (
-    
     <View
       className="border border-slate-200 rounded-lg bg-white shadow-md overflow-hidden"
       style={{ maxHeight: 220 }}
@@ -49,10 +47,7 @@ export function BreedDropdown({
               return (
                 <TouchableOpacity
                   key={item.id}
-                  onPress={() => {
-                    console.log('Presionado')
-                    onSelect(item)
-                  }}
+                  onPress={() => onSelect(item)}
                   activeOpacity={0.7}
                   className={[
                     "flex-row items-center px-4 py-3 gap-x-3",
@@ -62,7 +57,6 @@ export function BreedDropdown({
                     isSelected ? "bg-blue-50" : "",
                   ].join(" ")}
                 >
-
                   <Text
                     className={[
                       "flex-1 text-sm",

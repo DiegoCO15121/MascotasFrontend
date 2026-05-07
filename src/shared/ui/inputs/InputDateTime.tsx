@@ -26,6 +26,7 @@ export type InputDateTimeProps<T extends FieldValues> = {
   mode?: DateTimePickerMode;
   format?: string;
   iconName: React.ComponentProps<typeof FontAwesome>["name"];
+  maximumDate?: Date;
   //validate?: (value: string) => string | true;
 };
 
@@ -38,6 +39,7 @@ export default function InputDateTime<T extends FieldValues>({
   mode,
   format,
   iconName,
+  maximumDate,
 }: InputDateTimeProps<T>) {
   const {
     field: { value, onChange },
@@ -54,6 +56,7 @@ export default function InputDateTime<T extends FieldValues>({
         </FormControlLabel>
 
         <DateTimePicker
+          maximumDate={maximumDate}
           mode={mode}
           placeholder={placeholder}
           format={format}

@@ -1,7 +1,6 @@
 import { Feather } from "@expo/vector-icons";
-import { Pressable, View } from "react-native";
-import { Animated, TouchableOpacity } from "react-native";
-import { TextInput } from "react-native-gesture-handler";
+import { Pressable, View, TextInput } from "react-native";
+import { Animated } from "react-native";
 
 type SearchInputRowProps = {
   inputText: string;

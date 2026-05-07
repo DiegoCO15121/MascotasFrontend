@@ -14,6 +14,7 @@ import {
 } from "@/shared/ui/gluestack/date-time-picker";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import InputDateTime from "@/shared/ui/inputs/InputDateTime";
+import { validateYear } from "../form/createPost.rules";
 
 export default function StepOneScreen() {
   const { trigger, control } = useFormContext<CreatePostFormValuesType>();
@@ -82,6 +83,7 @@ export default function StepOneScreen() {
           placeholder="Ej. 2020"
           required="La fecha de nacimiento es obligatoria"
           keyboardType="number-pad"
+          validate={(v) => validateYear(v)}
         />
 
         <InputSelect
@@ -102,6 +104,7 @@ export default function StepOneScreen() {
               format="YYYY-MM-DD"
               mode="date"
               required="La fecha es requerida"
+              maximumDate={new Date()}
             />
 
             <InputDateTime

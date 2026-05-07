@@ -5,7 +5,7 @@ import SpinnerView from "@/shared/loading/ui/SpinnerView";
 
 export default function GlobalAppLayout({ children }: PropsWithChildren) {
   return (
-    <ScrollView /* className="flex-1"  */>
+    <ScrollView keyboardShouldPersistTaps="handled">
       <View className="flex-1 bg-slate-100">
         <SafeAreaView>
           <View className="w-11/12 self-center ">{children}</View>
