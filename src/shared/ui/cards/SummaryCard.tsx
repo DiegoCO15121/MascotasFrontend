@@ -6,6 +6,7 @@ import { View, Text, Pressable, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
+import { formatBreedSpecie } from "@/shared/lib/formatBreedSpecie";
 
 type SummaryCardProps = {
   data: PostWithUser;
@@ -70,7 +71,7 @@ export default function SummaryCard({ data }: SummaryCardProps) {
             <Text className="text-white text-lg font-semibold">
               {data.pet.petName}
             </Text>
-            <Text className="text-white/60 text-md">{data.pet.breed.specie}</Text>
+            <Text className="text-white/60 text-md">{formatBreedSpecie(data.pet.breed.specie)}</Text>
           </View>
         </View>
       </View>

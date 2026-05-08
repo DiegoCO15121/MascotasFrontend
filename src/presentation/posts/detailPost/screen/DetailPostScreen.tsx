@@ -16,6 +16,11 @@ import SecondarySpinner from "@/shared/loading/ui/SecondarySpinner";
 import { Redirect } from "expo-router";
 import { translatePetGender } from "@/shared/lib/translatePetGender";
 import { translatePetSize } from "@/shared/lib/translatePetSize";
+import { formatBreedSpecie } from "@/shared/lib/formatBreedSpecie";
+import { Feather } from "@expo/vector-icons";
+import { formatDate } from "@/shared/lib/formatDate";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { formatDaysAgo } from "@/shared/lib/formatDaysAgo";
 
 type RootStackParamList = {
   postDetail: { id: string };
@@ -57,11 +62,18 @@ export default function DetailPostScreen() {
 
   if (isError) return <Redirect href={"/(protected)/(tabs)/home"} />;
 
+  const isLostPost = data?.petPost.postType === POST_TYPE.LOST;
+
   if (data)
     return (
       <View className="gap-y-10 mb-10 flex-1">
         <View className="items-center">
-          <CarouselComponent images={data.petPost.images ?? []} />
+          <CarouselComponent
+            images={data.petPost.images ?? []}
+            bottomData={formatDaysAgo(
+              data.petPost.lostPost?.lastSeenDate ?? "",
+            )}
+          />
         </View>
 
         <View className="bg-white rounded-xl p-10 gap-y-5">
@@ -69,22 +81,82 @@ export default function DetailPostScreen() {
             <Text
               className={`rounded-full py-1 px-3 font-bold  text-center uppercase text-xl 
           ${
-            data.petPost.postType === POST_TYPE.ADOPTION
+            !isLostPost
               ? "bg-primary-color text-cyan-700"
-              : "bg-red-200 text-red-800"
+              : "bg-red-200 text-red-700"
           }`}
             >
               {translatePostType(data.petPost.postType)}
             </Text>
           </View>
-          <Text className="text-lg text-slate-700 text-justify">
-            {data.petPost.pet.description}
-          </Text>
+          <View>
+            <Text className="text-primary-color text-lg font-black">
+              Descripción de la mascota:
+            </Text>
+            <Text className="text-lg text-slate-700 text-justify">
+              {data.petPost.pet.description}
+            </Text>
+          </View>
+
+          {data.petPost.lostPost?.additionalInfo && (
+            <View>
+              <Text className="text-primary-color text-lg font-black">
+                Detalles adicionales:
+              </Text>
+              <Text className="text-lg text-slate-700 text-justify">
+                {data.petPost.lostPost.additionalInfo}
+              </Text>
+            </View>
+          )}
+
+          {isLostPost && (
+            <>
+              <View className="border border-slate-200 w-full" />
+
+              <View>
+                <View className="flex-row items-center gap-1.5">
+                  <Feather name="calendar" size={15} color="#94a3b8" />
+
+                  <Text className="text-slate-500 text-lg">Ultimo visto: </Text>
+                  <Text className="text-slate-500 text-lg">
+                    {formatDate(data.petPost.lostPost?.lastSeenDate ?? "")}
+                  </Text>
+                </View>
+
+                <View className="flex-row items-center gap-1.5">
+                  <Feather name="clock" size={15} color="#94a3b8" />
+
+                  <Text className="text-slate-500 text-lg">
+                    Ultima hora de visto:{" "}
+                  </Text>
+                  <Text className="text-slate-500 text-lg">
+                    {data.petPost.lostPost?.lastSeenTime} hrs
+                  </Text>
+                </View>
+
+                {data.petPost.lostPost?.reward && (
+                  <View className="flex-row items-center gap-1.5">
+                    <MaterialIcons
+                      name="attach-money"
+                      size={20}
+                      color="#ebc454"
+                    />
+
+                    <Text className="text-slate-500 text-lg">Recompensa: </Text>
+                    <Text className="text-slate-500 text-lg">
+                      ${data.petPost.lostPost?.reward} MXN
+                    </Text>
+                  </View>
+                )}
+              </View>
+            </>
+          )}
         </View>
 
         <View className="flex-1 gap-y-7">
           <View className="gap-y-5">
             <Text className="text-2xl text-slate-700 font-bold">
+              Propietario:{" "}
               {data.petPost.user.person
                 ? data.petPost.user.person.firstName
                 : data.petPost.user.shelter?.name}
@@ -100,7 +172,9 @@ export default function DetailPostScreen() {
           <View className="gap-y-5">
             <View>
               <Text className="text-slate-500 font-bold text-xl">
-                Ubicación
+                {!isLostPost
+                  ? "Ubicación de adpción:"
+                  : "Última ubicación conocida:"}
               </Text>
 
               {isLoadingAddress ? (
@@ -118,6 +192,7 @@ export default function DetailPostScreen() {
 
             <View className="w-full h-70">
               <AppMapView
+                isLostMap={isLostPost}
                 readonly
                 latitude={data.petPost.location.latitude}
                 longitude={data.petPost.location.longitude}
@@ -133,6 +208,9 @@ export default function DetailPostScreen() {
             </Text>
             <Text className="font-bold text-lg text-primary-color">
               Raza: {data.petPost.pet.breed.name}
+            </Text>
+            <Text className="font-bold text-lg text-primary-color">
+              Especie: {formatBreedSpecie(data.petPost.pet.breed.specie)}
             </Text>
           </View>
 

@@ -5,6 +5,7 @@ import { useGetPosts } from "../hooks/useGetPosts";
 import { MiniCard } from "@/shared/ui/cards";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
 import { POST_TYPE } from "@/domain/post/enums";
+import { useGetLostPost } from "../hooks/usGetLostPost";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type FeedItem = PostWithUser & { isSkeleton: false };
@@ -21,10 +22,11 @@ const SKELETON_HORIZONTAL: SkeletonItem[] = Array.from(
 
 export default function Feed() {
   const { data, isLoading } = useGetPosts({});
-  const { data: recentlyLost, isLoading: isLoadingRecentlyLost } = useGetPosts({
-    limit: 3,
-    postType: POST_TYPE.LOST,
-  });
+  const { data: recentlyLost, isLoading: isLoadingRecentlyLost } =
+    useGetPosts({
+      limit: 3,
+      postType: POST_TYPE.LOST,
+    });
 
   const posts: (SkeletonItem | FeedItem)[] = isLoading
     ? SKELETON_DATA

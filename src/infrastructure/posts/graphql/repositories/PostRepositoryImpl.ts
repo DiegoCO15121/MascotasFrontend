@@ -10,6 +10,7 @@ import {
   PostsDocument,
   PostsQuery,
   PostsQueryVariables,
+  PostType,
   RemovePostDocument,
   RemovePostMutation,
   RemovePostMutationVariables,
@@ -46,7 +47,7 @@ export class PostRepositoryImpl implements PostRepository {
     limit,
     cursor,
   }: GetPostsArgs): Promise<GetPostsResponse> {
-    const postTypeMapped = mapPostType(postType as POST_TYPE);
+    const postTypeMapped: PostType | null = mapPostType(postType as POST_TYPE);
 
     try {
       const response = await this.client.query<PostsQuery, PostsQueryVariables>(

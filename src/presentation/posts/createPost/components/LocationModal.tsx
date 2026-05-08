@@ -15,12 +15,14 @@ import { CreatePostFormValuesType } from "../form/createPost.types";
 import { type Control, useController } from "react-hook-form";
 import { StandarButton } from "@/shared/ui/buttons";
 import { useState, useEffect } from "react";
+import { POST_TYPE } from "@/domain/post/enums";
 
 type LocationModalProps = {
   control: Control<CreatePostFormValuesType>;
+  postType: POST_TYPE
 };
 
-export default function LocationModal({ control }: LocationModalProps) {
+export default function LocationModal({ control, postType }: LocationModalProps) {
   const { showModal, setShowModal } = useModalStore();
   const {
     field: { onChange, value },
@@ -68,6 +70,7 @@ export default function LocationModal({ control }: LocationModalProps) {
           <View className="gap-y-10">
             <View className="w-full h-60">
               <AppMapView
+                isLostMap={postType === POST_TYPE.LOST}
                 onChangeLocation={setCurrentLocation}
                 latitude={currentLocation.latitude}
                 longitude={currentLocation.longitude}

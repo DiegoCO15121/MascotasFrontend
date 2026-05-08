@@ -7,7 +7,7 @@ export const useGetPosts = ({
   cursor,
   limit = 5,
 }: {
-  postType?: POST_TYPE | null;
+  postType?: POST_TYPE;
   cursor?: string;
   limit?: number;
 }) => {

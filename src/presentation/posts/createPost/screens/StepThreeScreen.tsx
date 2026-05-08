@@ -115,7 +115,7 @@ export default function StepThreeScreen() {
         />
       </View>
 
-      <LocationModal control={control} />
+      <LocationModal control={control} postType={postType} />
     </View>
   );
 }
