@@ -47,7 +47,9 @@ export class PostRepositoryImpl implements PostRepository {
     limit,
     cursor,
   }: GetPostsArgs): Promise<GetPostsResponse> {
-    const postTypeMapped: PostType | null = mapPostType(postType as POST_TYPE);
+    const postTypeMapped: PostType | undefined = mapPostType(
+      postType as POST_TYPE,
+    );
 
     try {
       const response = await this.client.query<PostsQuery, PostsQueryVariables>(
@@ -123,7 +125,7 @@ export class PostRepositoryImpl implements PostRepository {
         mutation: CreatePostDocument,
         variables: {
           createPostInput: {
-            postType: mapPostType(postType),
+            postType: mapPostType(postType)!,
             sex: mapPetSexType(sex),
             size: mapSizeType(size),
             location,

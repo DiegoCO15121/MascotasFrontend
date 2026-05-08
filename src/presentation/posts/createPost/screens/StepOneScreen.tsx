@@ -6,13 +6,6 @@ import { useRouter } from "expo-router";
 import { useController, useFormContext } from "react-hook-form";
 import { Text, View } from "react-native";
 import { POST_TYPE } from "@/domain/post/enums";
-import {
-  DateTimePicker,
-  DateTimePickerIcon,
-  DateTimePickerInput,
-  DateTimePickerTrigger,
-} from "@/shared/ui/gluestack/date-time-picker";
-import FontAwesome from "@expo/vector-icons/FontAwesome";
 import InputDateTime from "@/shared/ui/inputs/InputDateTime";
 import { validateYear } from "../form/createPost.rules";
 

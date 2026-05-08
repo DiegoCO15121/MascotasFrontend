@@ -6,6 +6,9 @@ import { MiniCard } from "@/shared/ui/cards";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
 import { POST_TYPE } from "@/domain/post/enums";
 import { useGetLostPost } from "../hooks/usGetLostPost";
+import Filters from "../components/Filters";
+import { useState } from "react";
+import { BREED_SPECIE } from "@/domain/breed/enum";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type FeedItem = PostWithUser & { isSkeleton: false };
@@ -21,12 +24,15 @@ const SKELETON_HORIZONTAL: SkeletonItem[] = Array.from(
 );
 
 export default function Feed() {
-  const { data, isLoading } = useGetPosts({});
-  const { data: recentlyLost, isLoading: isLoadingRecentlyLost } =
-    useGetPosts({
-      limit: 3,
-      postType: POST_TYPE.LOST,
-    });
+  const [filter, setFilter] = useState<POST_TYPE | "">("");
+  const { data, isLoading } = useGetPosts({
+    limit: 3,
+    postType: filter === "" ? undefined : filter,
+  });
+  const { data: recentlyLost, isLoading: isLoadingRecentlyLost } = useGetPosts({
+    limit: 3,
+    postType: POST_TYPE.LOST,
+  });
 
   const posts: (SkeletonItem | FeedItem)[] = isLoading
     ? SKELETON_DATA
@@ -49,7 +55,6 @@ export default function Feed() {
       contentContainerStyle={{ paddingBottom: 40, gap: 20 }}
       ListHeaderComponent={
         <View className="gap-y-6">
-          <InputSearch />
           <View className="gap-y-4">
             <Text className="bg-red-200 rounded-full py-1 px-3 text-red-800 font-bold max-w-3/12 text-center">
               Urgencia
@@ -75,6 +80,9 @@ export default function Feed() {
             />
           </View>
           <View className="border border-slate-200 w-full" />
+
+          {/* Aqui van los filtros */}
+          <Filters value={filter} onChange={setFilter} />
         </View>
       }
       renderItem={({ item }) =>

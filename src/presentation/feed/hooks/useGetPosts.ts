@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { POST_TYPE } from "@/domain/post/enums";
 
 export const useGetPosts = ({
-  postType = POST_TYPE.ADOPTION,
+  postType = undefined,
   cursor,
   limit = 5,
 }: {
