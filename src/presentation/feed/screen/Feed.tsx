@@ -1,14 +1,12 @@
-import { InputSearch } from "@/shared/ui/inputs";
 import { SummaryCard, LoaderCard } from "@/shared/ui/cards";
 import { View, Text, FlatList } from "react-native";
 import { useGetPosts } from "../hooks/useGetPosts";
 import { MiniCard } from "@/shared/ui/cards";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
 import { POST_TYPE } from "@/domain/post/enums";
-import { useGetLostPost } from "../hooks/usGetLostPost";
 import Filters from "../components/Filters";
 import { useState } from "react";
-import { BREED_SPECIE } from "@/domain/breed/enum";
+import { useGetLostPost } from "../hooks/usGetLostPost";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type FeedItem = PostWithUser & { isSkeleton: false };
@@ -25,18 +23,22 @@ const SKELETON_HORIZONTAL: SkeletonItem[] = Array.from(
 
 export default function Feed() {
   const [filter, setFilter] = useState<POST_TYPE | "">("");
-  const { data, isLoading } = useGetPosts({
-    limit: 3,
-    postType: filter === "" ? undefined : filter,
-  });
-  const { data: recentlyLost, isLoading: isLoadingRecentlyLost } = useGetPosts({
-    limit: 3,
-    postType: POST_TYPE.LOST,
-  });
+  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useGetPosts({
+      limit: 3,
+      postType: filter === "" ? undefined : filter,
+    });
+  const allPosts = data?.pages.flatMap((page) => page.data) ?? [];
+
+  const { data: recentlyLost, isLoading: isLoadingRecentlyLost } =
+    useGetLostPost({
+      limit: 3,
+      postType: POST_TYPE.LOST,
+    });
 
   const posts: (SkeletonItem | FeedItem)[] = isLoading
     ? SKELETON_DATA
-    : (data?.data ?? []).map((item) => ({
+    : allPosts.map((item) => ({
         ...item,
         isSkeleton: false as const,
       }));
@@ -81,7 +83,8 @@ export default function Feed() {
           </View>
           <View className="border border-slate-200 w-full" />
 
-          {/* Aqui van los filtros */}
+          <Text className="text-slate-500 font-bold text-xl">Filtros</Text>
+
           <Filters value={filter} onChange={setFilter} />
         </View>
       }
@@ -93,6 +96,19 @@ export default function Feed() {
         ) : (
           <SummaryCard data={item} />
         )
+      }
+      onEndReached={() => {
+        if (hasNextPage && !isFetchingNextPage) {
+          fetchNextPage();
+        }
+      }}
+      onEndReachedThreshold={0.5}
+      ListFooterComponent={
+        isFetchingNextPage ? (
+          <View className="py-4">
+            <LoaderCard />
+          </View>
+        ) : null
       }
     />
   );

@@ -15,8 +15,16 @@ export default function Filters({ value, onChange }: FiltersProps) {
 
   return (
     <RadioGroup value={value} onChange={onChange}>
-      <View className="gap-y-4 items-center justify-center">
+      <View className="gap-y-4 ">
         <View className="flex-row gap-x-6">
+          <Radio value={''}>
+            <FilterSlot
+              iconName="grid-outline"
+              condition={value === ''}
+             /*  postType={POST_TYPE.ADOPTION} */
+            />
+          </Radio>
+
           <Radio value={POST_TYPE.ADOPTION}>
             <FilterSlot
               iconName="heart"
@@ -34,7 +42,7 @@ export default function Filters({ value, onChange }: FiltersProps) {
           </Radio>
         </View>
 
-        {value !== "" && (
+        {/* {value !== "" && (
           <Pressable
             className="flex-row items-center justify-center bg-red-300 p-1 rounded-lg shadow-md shadow-red-200"
             onPress={() => onChange("")}
@@ -42,7 +50,7 @@ export default function Filters({ value, onChange }: FiltersProps) {
             <Entypo name="cross" size={18} color="#9f0712" />
             <Text className="text-red-800 text-md">Eliminar filtros</Text>
           </Pressable>
-        )}
+        )} */}
       </View>
     </RadioGroup>
   );

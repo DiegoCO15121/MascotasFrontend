@@ -56,7 +56,10 @@ export default function SummaryCard({ data }: SummaryCardProps) {
           </View>
 
           <LinearGradient
-            colors={["transparent", "rgba(0,0,0,0.65)"]}
+            colors={[
+              "transparent",
+              `${isAdoption ? "rgba(128, 200, 237, 0.36)" : "rgba(254, 36, 36, 0.36)"}`,
+            ]}
             style={{
               position: "absolute",
               bottom: 0,
@@ -71,7 +74,9 @@ export default function SummaryCard({ data }: SummaryCardProps) {
             <Text className="text-white text-lg font-semibold">
               {data.pet.petName}
             </Text>
-            <Text className="text-white/60 text-md">{formatBreedSpecie(data.pet.breed.specie)}</Text>
+            <Text className="text-white/60 text-md">
+              {formatBreedSpecie(data.pet.breed.specie)}
+            </Text>
           </View>
         </View>
       </View>
@@ -120,7 +125,7 @@ export default function SummaryCard({ data }: SummaryCardProps) {
                 isAdoption ? "text-cyan-700" : "text-red-700"
               }`}
             >
-              {isAdoption ? "Adóptame" : "Contactar"}
+              {isAdoption ? "Adóptame" : "Ver detalles"}
             </Text>
           </Pressable>
         </View>

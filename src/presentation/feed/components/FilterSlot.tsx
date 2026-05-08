@@ -7,8 +7,8 @@ import { translatePostType } from "@/shared/lib/translatePostType";
 
 type FilterSlotProps = {
   condition: boolean;
-  postType: POST_TYPE;
-  iconName: React.ComponentProps<typeof Ionicons>["name"];
+  postType?: POST_TYPE;
+  iconName?: React.ComponentProps<typeof Ionicons>["name"];
 };
 
 export default function FilterSlot({
@@ -18,25 +18,27 @@ export default function FilterSlot({
 }: FilterSlotProps) {
   return (
     <View
-      className={`px-3 py-2 rounded-lg shadow-lg flex-row gap-x-2 border-2 border-primary-color/30 ${
+      className={`p-3 rounded-lg shadow-lg flex-row gap-x-2 border-2 border-primary-color/30 ${
         condition ? "bg-primary-color" : "bg-neutral-100"
       }`}
     >
       <Ionicons
         name={iconName}
-        size={24}
+        size={30}
         color={condition && condition !== undefined ? "#fff" : "#80c8ed"}
       />
 
-      <RadioLabel
-        className={`text-xl font-semibold ${
-          condition && condition !== undefined
-            ? "text-white"
-            : "text-primary-color"
-        }`}
-      >
-        {translatePostType(postType)}
-      </RadioLabel>
+      {/* {postType && (
+        <RadioLabel
+          className={`text-xl font-semibold ${
+            condition && condition !== undefined
+              ? "text-white"
+              : "text-primary-color"
+          }`}
+        >
+          {translatePostType(postType)}
+        </RadioLabel>
+      )} */}
     </View>
   );
 }
