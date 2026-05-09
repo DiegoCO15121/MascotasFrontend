@@ -19,13 +19,10 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async login(email: string, password: string) {
     try {
-      console.log('antes peticion')
       const { data } = await this.restClient.post(`${this.url}/sign-in`, {
         email,
         password,
       });
-
-      console.log(data)
 
       const response = LoginResponseSchema.safeParse(data);
 
@@ -77,7 +74,7 @@ export class AuthRepositoryImpl implements AuthRepository {
           },
         },
       );
-      
+
       const response = RefreshTokenResultSchema.safeParse(data);
 
       if (!response.success) {
@@ -86,11 +83,8 @@ export class AuthRepositoryImpl implements AuthRepository {
 
       return response.data.tokens;
     } catch (error) {
-      
       if (isAxiosError(error)) {
-      
         throw new Error(error.response?.data.message ?? "Error en el servidor");
-       
       }
 
       throw new Error("No se pudo conectar al servidor");
@@ -98,16 +92,25 @@ export class AuthRepositoryImpl implements AuthRepository {
   }
 
   async logOut(token: string) {
+    console.log("Desde IMPL", token);
+
     try {
       const { data } = await this.restClient.post<string>(
         `${this.url}/sign-out`,
+        {}, // body vacío
         {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
       );
 
+      console.log(data);
+
       return data;
     } catch (error) {
+      console.log(error);
+
       if (isAxiosError(error)) {
         throw new Error(error.response?.data.message ?? "Error en el servidor");
       }

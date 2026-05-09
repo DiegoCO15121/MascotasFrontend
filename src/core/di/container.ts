@@ -17,7 +17,6 @@ export const createAppContainer = () => {
     secureStorageRepository,
   });
 
-  // Set the auth manager in the HTTP client so it can refresh tokens on 401
   setAuthManager(auth.authManager);
 
   const apiKey = googleMapsApiKey

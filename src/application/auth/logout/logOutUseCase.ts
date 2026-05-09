@@ -10,6 +10,8 @@ export class LogOutUseCase {
   async excute() {
 
     const token = await this.secureStoreRepository.getAccessToken()
+
+    console.log('Desde USECASE',token)
     
     if (!token) {
       throw new Error("Invalid Token");

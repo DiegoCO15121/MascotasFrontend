@@ -1,7 +1,6 @@
-import { View, Text, ScrollView } from "react-native";
+import { View, ScrollView } from "react-native";
 import React, { PropsWithChildren } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import SpinnerView from "@/shared/loading/ui/SpinnerView";
 
 export default function GlobalAppLayout({ children }: PropsWithChildren) {
   return (
