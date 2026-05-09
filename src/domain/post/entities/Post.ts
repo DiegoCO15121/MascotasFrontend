@@ -1,6 +1,7 @@
 import { Location } from "@/domain/shared/value-objects/location";
 import { POST_TYPE } from "../enums";
 import { PET_SEX, PET_SIZE } from "@/domain/shared/value-objects/pet";
+import { BREED_SPECIE } from "@/domain/breed/enum";
 
 export interface Post {
   id: string;
@@ -13,7 +14,13 @@ export interface Post {
     petName: string;
     yearOfBirth?: number;
     sex: PET_SEX;
-    breed?: string;
+
+    breed: {
+      name: string;
+      specie: BREED_SPECIE;
+      id: string;
+    };
+
     size?: PET_SIZE;
     color?: string;
     description?: string;

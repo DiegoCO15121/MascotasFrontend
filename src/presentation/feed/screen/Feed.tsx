@@ -1,33 +1,54 @@
-import { InputSearch } from "@/shared/ui/inputs";
 import { SummaryCard, LoaderCard } from "@/shared/ui/cards";
 import { View, Text, FlatList } from "react-native";
 import { useGetPosts } from "../hooks/useGetPosts";
 import { MiniCard } from "@/shared/ui/cards";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
+import { POST_TYPE } from "@/domain/post/enums";
+import Filters from "../components/Filters";
+import { useState } from "react";
+import { useGetLostPost } from "../hooks/usGetLostPost";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type FeedItem = PostWithUser & { isSkeleton: false };
 
-const SKELETON_DATA: SkeletonItem[] = Array.from(
-  { length: 4 },
-  (_, i) => ({ id: `skeleton-${i}`, isSkeleton: true as const })
-);
+const SKELETON_DATA: SkeletonItem[] = Array.from({ length: 4 }, (_, i) => ({
+  id: `skeleton-${i}`,
+  isSkeleton: true as const,
+}));
 
 const SKELETON_HORIZONTAL: SkeletonItem[] = Array.from(
   { length: 3 },
-  (_, i) => ({ id: `skeleton-h-${i}`, isSkeleton: true as const })
+  (_, i) => ({ id: `skeleton-h-${i}`, isSkeleton: true as const }),
 );
 
 export default function Feed() {
-  const { data, isLoading } = useGetPosts({});
+  const [filter, setFilter] = useState<POST_TYPE | "">("");
+  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useGetPosts({
+      limit: 3,
+      postType: filter === "" ? undefined : filter,
+    });
+  const allPosts = data?.pages.flatMap((page) => page.data) ?? [];
+
+  const { data: recentlyLost, isLoading: isLoadingRecentlyLost } =
+    useGetLostPost({
+      limit: 3,
+      postType: POST_TYPE.LOST,
+    });
 
   const posts: (SkeletonItem | FeedItem)[] = isLoading
     ? SKELETON_DATA
-    : (data?.data ?? []).map((item) => ({ ...item, isSkeleton: false as const }));
+    : allPosts.map((item) => ({
+        ...item,
+        isSkeleton: false as const,
+      }));
 
-  const horizontalPosts: (SkeletonItem | FeedItem)[] = isLoading
+  const horizontalPosts: (SkeletonItem | FeedItem)[] = isLoadingRecentlyLost
     ? SKELETON_HORIZONTAL
-    : (data?.data ?? []).map((item) => ({ ...item, isSkeleton: false as const }));
+    : (recentlyLost?.data ?? []).map((item) => ({
+        ...item,
+        isSkeleton: false as const,
+      }));
 
   return (
     <FlatList
@@ -36,7 +57,6 @@ export default function Feed() {
       contentContainerStyle={{ paddingBottom: 40, gap: 20 }}
       ListHeaderComponent={
         <View className="gap-y-6">
-          <InputSearch />
           <View className="gap-y-4">
             <Text className="bg-red-200 rounded-full py-1 px-3 text-red-800 font-bold max-w-3/12 text-center">
               Urgencia
@@ -50,11 +70,11 @@ export default function Feed() {
               keyExtractor={(item) => item.id + "_horizontal"}
               renderItem={({ item }) =>
                 item.isSkeleton ? (
-                  <View className="size-80">
+                  <View className="size-70">
                     <LoaderCard />
                   </View>
                 ) : (
-                  <MiniCard />
+                  <MiniCard data={item} />
                 )
               }
               contentContainerStyle={{ gap: 20 }}
@@ -62,6 +82,10 @@ export default function Feed() {
             />
           </View>
           <View className="border border-slate-200 w-full" />
+
+          <Text className="text-slate-500 font-bold text-xl">Filtros</Text>
+
+          <Filters value={filter} onChange={setFilter} />
         </View>
       }
       renderItem={({ item }) =>
@@ -72,6 +96,19 @@ export default function Feed() {
         ) : (
           <SummaryCard data={item} />
         )
+      }
+      onEndReached={() => {
+        if (hasNextPage && !isFetchingNextPage) {
+          fetchNextPage();
+        }
+      }}
+      onEndReachedThreshold={0.5}
+      ListFooterComponent={
+        isFetchingNextPage ? (
+          <View className="py-4">
+            <LoaderCard />
+          </View>
+        ) : null
       }
     />
   );

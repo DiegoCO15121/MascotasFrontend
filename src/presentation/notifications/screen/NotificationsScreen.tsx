@@ -1,5 +1,6 @@
 import NotificationCard from '../components/NotificationCard'
 import { View, Text } from 'react-native'
+import Prueba from '../components/Prueba'
 
 export default function NotificationsScreen() {
   return (
@@ -11,6 +12,8 @@ export default function NotificationsScreen() {
             <NotificationCard />
             <NotificationCard />
       </View>
+
+      <Prueba/>
     </View>
   )
 }

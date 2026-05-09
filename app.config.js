@@ -30,6 +30,10 @@ export default {
     graphqlApiUrlAndroid: process.env.GRAPHQL_API_URL_ANDROID,
     graphqlApiUrlIos: process.env.GRAPHQL_API_URL_IOS,
     googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY,
+
+     eas: {
+        projectId: "87f04b6d-5f67-48a5-a7b5-a715fe8ac64a"
+      }
   },
 };
 

@@ -12,6 +12,7 @@ import { SecureStorage, AuthManager } from "@/core/contracts";
 const { apiUrlAndroid, apiUrlIos } = Constants.expoConfig?.extra ?? {};
 
 const baseURL = Platform.OS === "android" ? apiUrlAndroid : apiUrlIos;
+console.log(baseURL)
 
 let authManagerInstance: AuthManager | null = null;
 

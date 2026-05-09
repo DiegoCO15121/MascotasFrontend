@@ -16,7 +16,6 @@ export class PostImageRepositoryImpl implements PostImageRepository {
     try {
       const formData = new FormData();
 
-      // Agregar cada imagen al FormData
       images.forEach((image, index) => {
         formData.append("images", {
           uri: image,

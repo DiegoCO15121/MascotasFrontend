@@ -1,7 +1,7 @@
 import { POST_TYPE } from "@/domain/post/enums";
 import { PostType } from "@/infrastructure/graphql/generated/graphql";
 
-export const mapPostType = (type: POST_TYPE): PostType => {
+export const mapPostType = (type: POST_TYPE): PostType | undefined => {
   switch (type) {
     case POST_TYPE.LOST:
       return PostType.Lost;
@@ -10,6 +10,6 @@ export const mapPostType = (type: POST_TYPE): PostType => {
       return PostType.Adoption;
 
     default:
-      throw new Error("Invalid post type");
+      return undefined
   }
 };

@@ -12,6 +12,7 @@
       "supportsTablet": true
     },
     "android": {
+      "googleServicesFile": "./google-services.json",
       "usesCleartextTraffic": true,
       "adaptiveIcon": {
         "backgroundColor": "#fff",
@@ -34,7 +35,7 @@
     },
     "plugins": [
       "expo-router",
-      
+      "expo-notifications",
       [
         "expo-splash-screen",
         {

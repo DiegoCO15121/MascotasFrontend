@@ -1,6 +1,7 @@
 import Carousel from "react-native-reanimated-carousel";
-import { Dimensions, Image, View, StyleSheet } from "react-native";
+import { Dimensions, Image, View, StyleSheet, Text } from "react-native";
 import { useState } from "react";
+import { Feather } from "@expo/vector-icons";
 
 const { width } = Dimensions.get("window");
 
@@ -9,9 +10,13 @@ const CAROUSEL_WIDTH = width - HORIZONTAL_MARGIN * 2;
 
 type CarouselComponentProps = {
   images: string[];
+  bottomData?: string;
 };
 
-export default function CarouselComponent({ images }: CarouselComponentProps) {
+export default function CarouselComponent({
+  images,
+  bottomData,
+}: CarouselComponentProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
@@ -29,6 +34,15 @@ export default function CarouselComponent({ images }: CarouselComponentProps) {
               style={styles.image}
               resizeMode="cover"
             />
+
+            {bottomData && (
+              <View className="absolute bottom-5 right-5 flex-row items-center gap-1">
+                <Feather name="clock" size={12} color="rgba(255,255,255,0.9)" />
+                <Text className="text-white/90 text-md font-medium">
+                  {bottomData}
+                </Text>
+              </View>
+            )}
           </View>
         )}
       />

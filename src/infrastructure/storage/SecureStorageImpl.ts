@@ -19,7 +19,7 @@ export class SecureStorageImpl implements SecureStorage {
 
   async clearTokens(): Promise<void> {
     await Promise.all([
-      SecureStore.deleteItemAsync("acces_token"),
+      SecureStore.deleteItemAsync("access_token"),
       SecureStore.deleteItemAsync("refresh_token"),
     ]);
   }

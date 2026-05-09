@@ -7,6 +7,7 @@ type MapComponentProps = {
   latitude: number;
   longitude: number;
   readonly?: boolean;
+  isLostMap?: boolean;
   onChangeLocation?: ({
     latitude,
     longitude,
@@ -20,6 +21,7 @@ export default function AppMapView({
   latitude,
   longitude,
   readonly = false,
+  isLostMap = false,
   onChangeLocation,
 }: MapComponentProps) {
   const [deltas, setDeltas] = useState({
@@ -57,7 +59,7 @@ export default function AppMapView({
       >
         {readonly && (
           <Marker coordinate={{ latitude, longitude }}>
-            <FontAwesome name="paw" size={35} color="#80c8ed" />
+            <FontAwesome name="paw" size={35} color={isLostMap? '#c10007' : "#80c8ed"} />
           </Marker>
         )}
       </MapView>
@@ -68,7 +70,7 @@ export default function AppMapView({
           pointerEvents="none"
           className="absolute top-1/2 left-1/2 -mt-13 -ml-4"
         >
-          <FontAwesome name="map-marker" size={50} color="#80c8ed" />
+          <FontAwesome name="map-marker" size={50} color={isLostMap? '#c10007' : "#80c8ed"} />
         </View>
       )}
     </View>
