@@ -83,7 +83,7 @@ export default function MiniCard({ data }: MiniCardProps) {
           <View className="flex-row flex-wrap gap-1.5 mt-2 w-full justify-end">
             {data.pet.breed ? (
               <View className="bg-blue-50 rounded-full px-2 py-0.5">
-                <Text className="text-blue-800 text-xs font-semibold">
+                <Text className="text-primary-color text-xs font-semibold">
                   {data.pet.breed.name}
                 </Text>
               </View>

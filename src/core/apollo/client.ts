@@ -8,7 +8,7 @@ import { Platform } from "react-native";
 import { createAuthLink } from "./authLink";
 import { SecureStorage } from "../contracts/secureStorage";
 import { createErrorLink } from "./errorLink";
-import { AuthManager } from "../contracts/AuthManager";
+import { AuthManager } from "../contracts/authManager";
 import Constants from "expo-constants";
 
 const { graphqlApiUrlAndroid, graphqlApiUrlIos } =

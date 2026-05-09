@@ -1,10 +1,10 @@
 import { View, Text } from 'react-native'
 import React from 'react'
 
-export default function Request () {
+export default function RequestScreen() {
   return (
     <View>
-      <Text>[id]</Text>
+      <Text>RequestScreen</Text>
     </View>
   )
 }

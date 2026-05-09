@@ -1,2 +1,2 @@
-export * from './AuthManager';
+export * from './authManager';
 export * from './secureStorage';

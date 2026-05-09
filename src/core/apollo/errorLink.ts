@@ -2,7 +2,7 @@
 import { ErrorLink } from "@apollo/client/link/error";
 import { Observable } from "@apollo/client/core";
 import { CombinedGraphQLErrors } from "@apollo/client/errors";
-import { AuthManager } from "../contracts/AuthManager";
+import { AuthManager } from "../contracts/authManager";
 
 export const createErrorLink = (authManager: AuthManager) =>
   new ErrorLink(({ error, operation, forward }) => {
