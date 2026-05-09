@@ -19,10 +19,13 @@ export class AuthRepositoryImpl implements AuthRepository {
 
   async login(email: string, password: string) {
     try {
+      console.log('antes peticion')
       const { data } = await this.restClient.post(`${this.url}/sign-in`, {
         email,
         password,
       });
+
+      console.log(data)
 
       const response = LoginResponseSchema.safeParse(data);
 
