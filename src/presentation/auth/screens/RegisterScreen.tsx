@@ -35,8 +35,8 @@ export default function RegisterScreen() {
 
   return (
     <FormProvider {...methods}>
-      <View className="flex-1 gap-y-10">
-        <View className="gap-y-3 mt-10">
+      <View className="flex-1 gap-y-10 my-10">
+        <View className="gap-y-3 ">
           <Text className="text-3xl text-center font-bold text-slate-700">
             Crea tu Cuenta
           </Text>
@@ -64,17 +64,6 @@ export default function RegisterScreen() {
         </Animated.View>
 
         <View className="items-center">
-          {/* <TouchableOpacity
-            onPress={step === 0 ? handleNext : () => goToStep(0)}
-            className="w-14 h-14 bg-primary-color rounded-full items-center justify-center"
-          >
-            <FontAwesome
-              name={step === 0 ? "arrow-right" : "arrow-left"}
-              size={24}
-              color="white"
-            />
-          </TouchableOpacity> */}
-
           <ArrowButton
             onPress={step === 0 ? handleNext : () => goToStep(0)}
             right={step === 0}

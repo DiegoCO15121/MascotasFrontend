@@ -1,10 +1,10 @@
 import { View, Text } from 'react-native'
 import React from 'react'
 
-export default function RequestScreen() {
+export default function StepTwoRequestScreen() {
   return (
     <View>
-      <Text>RequestScreen</Text>
+      <Text>StepTwoRequestScreen</Text>
     </View>
   )
 }

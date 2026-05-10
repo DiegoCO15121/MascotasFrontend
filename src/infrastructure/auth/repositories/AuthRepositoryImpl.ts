@@ -92,12 +92,11 @@ export class AuthRepositoryImpl implements AuthRepository {
   }
 
   async logOut(token: string) {
-    console.log("Desde IMPL", token);
 
     try {
       const { data } = await this.restClient.post<string>(
         `${this.url}/sign-out`,
-        {}, // body vacío
+        {},
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -105,12 +104,8 @@ export class AuthRepositoryImpl implements AuthRepository {
         },
       );
 
-      console.log(data);
-
       return data;
     } catch (error) {
-      console.log(error);
-
       if (isAxiosError(error)) {
         throw new Error(error.response?.data.message ?? "Error en el servidor");
       }

@@ -16,8 +16,9 @@ export default function RootLayout() {
       )}
     >
       <Stack.Screen name="notifications" options={{headerTitle: 'Notificaciones'}} />
-      <Stack.Screen name="posts/steps" options={{headerTitle: 'Regresar al Inicio'}}/>
+      <Stack.Screen name="posts/steps" options={{headerTitle: 'Volver al Inicio'}}/>
       <Stack.Screen name="posts/detail/[id]" options={{headerTitle: 'Volver al inicio'}} />
+      <Stack.Screen name="adoption" options={{headerTitle: 'Volver al inicio'}} />
     </Stack>
   );
 }

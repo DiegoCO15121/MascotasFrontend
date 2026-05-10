@@ -1,5 +1,6 @@
 import { View, Text, Pressable } from "react-native";
 import React from "react";
+import { useRouter } from "expo-router";
 
 type AdoptionCardProps = {
   isRequest: boolean;
@@ -12,8 +13,10 @@ const sytles = {
 };
 
 export default function AdoptionCard({ isRequest }: AdoptionCardProps) {
+  const router = useRouter()
   return (
     <Pressable
+    onPress={() =>  router.push('/adoption/request/1/stepOneRequest')}
       className="flex-row p-7 rounded-lg outline-4 outline-dashed bg-white 
     outline-primary-color items-center gap-x-8 relative"
     >

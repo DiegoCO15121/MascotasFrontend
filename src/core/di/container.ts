@@ -1,10 +1,15 @@
-import { createAuthContainer, createHttpClient, setAuthManager } from "@/infrastructure/auth";
+import {
+  createAuthContainer,
+  createHttpClient,
+  setAuthManager,
+} from "@/infrastructure/auth";
 import { SecureStorageImpl } from "@/infrastructure/storage/SecureStorageImpl";
 import { createPostsContainer } from "@/infrastructure/posts/container/postContainer";
 import { createApolloClient } from "../apollo";
 import { createBreedContainer } from "@/infrastructure/breed/container/breedContainer";
 import { createLocationContainer } from "@/domain/location/container/createLocationContainer";
 import Constants from "expo-constants";
+import { createAdoptionContainer } from "@/infrastructure/adoption/container/adoptionContainer";
 
 const { googleMapsApiKey } = Constants.expoConfig?.extra ?? {};
 
@@ -19,7 +24,7 @@ export const createAppContainer = () => {
 
   setAuthManager(auth.authManager);
 
-  const apiKey = googleMapsApiKey
+  const apiKey = googleMapsApiKey;
 
   const apolloClient = createApolloClient({
     secureStorageRepository,
@@ -36,14 +41,19 @@ export const createAppContainer = () => {
   });
 
   const address = createLocationContainer({
-    apiKey
-  })
+    apiKey,
+  });
+
+  const adoption = createAdoptionContainer({
+    apolloClient,
+  });
 
   return {
     auth,
     posts,
     apolloClient,
     breeds,
-    address
+    address,
+    adoption,
   };
 };

@@ -14,6 +14,8 @@ import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "mutation CreateAdoptionRequest($createAdoptionRequestInput: CreateAdoptionRequestInput!) {\n  createAdoptionRequest(createAdoptionRequestInput: $createAdoptionRequestInput) {\n    id\n    status\n  }\n}": typeof types.CreateAdoptionRequestDocument,
+    "mutation UpdateAdoptionRequestStatus($updateAdoptionRequestStatusInput: UpdateAdoptionRequestStatusInput!) {\n  updateAdoptionRequestStatus(\n    updateAdoptionRequestStatusInput: $updateAdoptionRequestStatusInput\n  ) {\n    id\n  }\n}": typeof types.UpdateAdoptionRequestStatusDocument,
     "query Breeds($limit: Int, $search: String, $specie: Specie) {\n  breeds(limit: $limit, search: $search, specie: $specie) {\n    data {\n      id\n      name\n      specie\n    }\n    total\n  }\n}": typeof types.BreedsDocument,
     "mutation CreatePost($createPostInput: CreatePetPostInput!) {\n  createPost(createPostInput: $createPostInput) {\n    id\n    postType\n    petName\n    yearOfBirth\n    breed {\n      name\n      specie\n      id\n    }\n    user {\n      id\n    }\n    location {\n      latitude\n      longitude\n    }\n    sex\n    size\n    description\n    color\n    isSterilized\n    isVaccinated\n    images {\n      url\n    }\n    commentCount\n  }\n}": typeof types.CreatePostDocument,
     "mutation RemovePost($removePostId: String!) {\n  removePost(id: $removePostId) {\n    id\n  }\n}": typeof types.RemovePostDocument,
@@ -22,6 +24,8 @@ type Documents = {
     "query Posts($postType: PostType, $cursor: String, $limit: Int) {\n  posts(postType: $postType, cursor: $cursor, limit: $limit) {\n    hasNextPage\n    cursor\n    data {\n      id\n      postType\n      petName\n      yearOfBirth\n      breed {\n        name\n        specie\n        id\n      }\n      user {\n        id\n        profileImageUrl\n        person {\n          firstName\n          lastName\n        }\n        shelter {\n          name\n          description\n        }\n      }\n      location {\n        latitude\n        longitude\n      }\n      sex\n      size\n      description\n      color\n      isSterilized\n      isVaccinated\n      images {\n        url\n      }\n      commentCount\n      lostPost {\n        lastSeenDate\n        lastSeenTime\n        additionalInfo\n        reward\n      }\n    }\n  }\n}": typeof types.PostsDocument,
 };
 const documents: Documents = {
+    "mutation CreateAdoptionRequest($createAdoptionRequestInput: CreateAdoptionRequestInput!) {\n  createAdoptionRequest(createAdoptionRequestInput: $createAdoptionRequestInput) {\n    id\n    status\n  }\n}": types.CreateAdoptionRequestDocument,
+    "mutation UpdateAdoptionRequestStatus($updateAdoptionRequestStatusInput: UpdateAdoptionRequestStatusInput!) {\n  updateAdoptionRequestStatus(\n    updateAdoptionRequestStatusInput: $updateAdoptionRequestStatusInput\n  ) {\n    id\n  }\n}": types.UpdateAdoptionRequestStatusDocument,
     "query Breeds($limit: Int, $search: String, $specie: Specie) {\n  breeds(limit: $limit, search: $search, specie: $specie) {\n    data {\n      id\n      name\n      specie\n    }\n    total\n  }\n}": types.BreedsDocument,
     "mutation CreatePost($createPostInput: CreatePetPostInput!) {\n  createPost(createPostInput: $createPostInput) {\n    id\n    postType\n    petName\n    yearOfBirth\n    breed {\n      name\n      specie\n      id\n    }\n    user {\n      id\n    }\n    location {\n      latitude\n      longitude\n    }\n    sex\n    size\n    description\n    color\n    isSterilized\n    isVaccinated\n    images {\n      url\n    }\n    commentCount\n  }\n}": types.CreatePostDocument,
     "mutation RemovePost($removePostId: String!) {\n  removePost(id: $removePostId) {\n    id\n  }\n}": types.RemovePostDocument,
@@ -44,6 +48,14 @@ const documents: Documents = {
  */
 export function graphql(source: string): unknown;
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation CreateAdoptionRequest($createAdoptionRequestInput: CreateAdoptionRequestInput!) {\n  createAdoptionRequest(createAdoptionRequestInput: $createAdoptionRequestInput) {\n    id\n    status\n  }\n}"): (typeof documents)["mutation CreateAdoptionRequest($createAdoptionRequestInput: CreateAdoptionRequestInput!) {\n  createAdoptionRequest(createAdoptionRequestInput: $createAdoptionRequestInput) {\n    id\n    status\n  }\n}"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation UpdateAdoptionRequestStatus($updateAdoptionRequestStatusInput: UpdateAdoptionRequestStatusInput!) {\n  updateAdoptionRequestStatus(\n    updateAdoptionRequestStatusInput: $updateAdoptionRequestStatusInput\n  ) {\n    id\n  }\n}"): (typeof documents)["mutation UpdateAdoptionRequestStatus($updateAdoptionRequestStatusInput: UpdateAdoptionRequestStatusInput!) {\n  updateAdoptionRequestStatus(\n    updateAdoptionRequestStatusInput: $updateAdoptionRequestStatusInput\n  ) {\n    id\n  }\n}"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

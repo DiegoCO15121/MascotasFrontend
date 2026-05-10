@@ -1,5 +1,5 @@
-import { VerifyEmailResult } from "@/domain/auth/entities";
 import { AuthRepository } from "@/domain/auth/repositories/AuthRepository";
+import { VerifyEmailResult } from "@/domain/auth/responses/AuthResponse";
 
 export class VerifyEmailUseCase {
   constructor(private authRepository: AuthRepository) {}

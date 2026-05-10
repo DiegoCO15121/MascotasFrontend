@@ -4,6 +4,6 @@ import { Redirect } from 'expo-router'
 
 export default function index() {
   return (
-    <Redirect href='/(protected)/(tabs)/home' />
+    <Redirect href='/home' />
   )
 }

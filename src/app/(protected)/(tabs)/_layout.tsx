@@ -49,7 +49,7 @@ export default function _layout() {
       />
 
       <Tabs.Screen
-        name="adoption"
+        name="adoption/index"
         options={{
           title: "Adopciones",
           tabBarIcon: ({ color }) => (
