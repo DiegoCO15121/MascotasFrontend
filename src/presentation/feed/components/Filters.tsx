@@ -1,8 +1,7 @@
-import { Pressable, Text, View } from "react-native";
+import { View } from "react-native";
 import React from "react";
 import { Radio, RadioGroup } from "@/shared/ui/gluestack/radio";
 import FilterSlot from "./FilterSlot";
-import { Entypo } from "@expo/vector-icons";
 import { POST_TYPE } from "@/domain/post/enums";
 
 type FiltersProps = {

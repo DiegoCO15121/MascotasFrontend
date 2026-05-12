@@ -1,39 +1,41 @@
-import axios from "axios";
+import axios, { InternalAxiosRequestConfig } from "axios";
 import { Platform } from "react-native";
 import Constants from "expo-constants";
 import { SecureStorage, AuthManager } from "@/core/contracts";
 
 const { apiUrlAndroid, apiUrlIos } = Constants.expoConfig?.extra ?? {};
-
 const baseURL = Platform.OS === "android" ? apiUrlAndroid : apiUrlIos;
 
-let authManagerInstance: AuthManager | null = null;
-let isRefreshing = false;
-let failedQueue: Array<{
-  resolve: (token: string) => void;
-  reject: (error: any) => void;
-}> = [];
+const SKIP_REFRESH_URLS = ["/auth/refresh", "/auth/login"];
 
-const processQueue = (error?: any, token?: string) => {
-  failedQueue.forEach((prom) => {
-    if (error) {
-      prom.reject(error);
-    } else {
-      prom.resolve(token!);
-    }
-  });
-  failedQueue = [];
+let authManagerInstance: AuthManager | null = null;
+
+type ExtendedConfig = InternalAxiosRequestConfig & {
+  _retry?: boolean;
+  _tokenAlreadySet?: boolean;
 };
 
 export function createHttpClient(secureStorageRepo: SecureStorage) {
+  let isRefreshing = false;
+  let failedQueue: Array<{
+    resolve: (token: string) => void;
+    reject: (error: any) => void;
+  }> = [];
+
+  const processQueue = (error?: any, token?: string) => {
+    failedQueue.forEach((prom) => {
+      error ? prom.reject(error) : prom.resolve(token!);
+    });
+    failedQueue = [];
+  };
+
   const client = axios.create({ baseURL });
 
-  client.interceptors.request.use(async (config) => {
-    const token = await secureStorageRepo.getAccessToken();
+  client.interceptors.request.use(async (config: ExtendedConfig) => {
+    if (config._tokenAlreadySet) return config;
 
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+    const token = await secureStorageRepo.getAccessToken();
+    if (token) config.headers.Authorization = `Bearer ${token}`;
 
     return config;
   });
@@ -41,14 +43,20 @@ export function createHttpClient(secureStorageRepo: SecureStorage) {
   client.interceptors.response.use(
     (response) => response,
     async (error) => {
-      const originalRequest = error.config;
+      const originalRequest = error.config as ExtendedConfig;
+      const requestUrl = originalRequest.url ?? "";
 
-      if (error.response?.status === 401 && !originalRequest._retry) {
+      const isAuthRoute = SKIP_REFRESH_URLS.some((route) =>
+        requestUrl.includes(route)
+      );
+
+      if (error.response?.status === 401 && !originalRequest._retry && !isAuthRoute) {
         if (isRefreshing) {
           return new Promise((resolve, reject) => {
             failedQueue.push({
-              resolve: (token: string) => {
+              resolve: (token) => {
                 originalRequest.headers.Authorization = `Bearer ${token}`;
+                originalRequest._tokenAlreadySet = true;
                 resolve(client(originalRequest));
               },
               reject,
@@ -61,13 +69,18 @@ export function createHttpClient(secureStorageRepo: SecureStorage) {
 
         try {
           if (!authManagerInstance) {
-            throw new Error("No auth manager available to refresh token");
+            throw new Error("AuthManager not set");
           }
 
           await authManagerInstance.refreshToken();
+
           const newToken = await secureStorageRepo.getAccessToken();
+          if (!newToken) throw new Error("No token after refresh");
+
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
-          processQueue(undefined, newToken ?? "");
+          originalRequest._tokenAlreadySet = true;
+
+          processQueue(undefined, newToken);
           return client(originalRequest);
         } catch (refreshError) {
           processQueue(refreshError);

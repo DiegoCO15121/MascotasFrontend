@@ -52,7 +52,7 @@ export default function InputForm<T extends FieldValues>({
     <FormControl isInvalid={!!error}>
       <View className="gap-y-1">
         <FormControlLabel>
-          <FormControlLabelText className="text-slate-500 font-bold">
+          <FormControlLabelText className="text-slate-500 font-bold text-lg text-justify">
             {label}
           </FormControlLabelText>
         </FormControlLabel>
