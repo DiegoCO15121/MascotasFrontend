@@ -22,7 +22,7 @@ export default function _layout() {
       )}
     >
       <Tabs.Screen
-        name="home"
+        name="home/index"
         options={{
           title: "Inicio",
           tabBarIcon: ({ color }) => (
@@ -32,7 +32,7 @@ export default function _layout() {
       />
 
       <Tabs.Screen
-        name="posts"
+        name="posts/index"
         options={{
           title: "Posts",
           tabBarIcon: ({ color }) => (
@@ -58,18 +58,8 @@ export default function _layout() {
         }}
       />
 
-      {/* <Tabs.Screen
-        name="chat"
-        options={{
-          title: "ChatGPT",
-          tabBarIcon: ({ color }) => (
-            <Entypo size={28} name="chat" color={color} />
-          ),
-        }}
-      /> */}
-
       <Tabs.Screen
-        name="myProfile"
+        name="myProfile/index"
         options={{
           title: "Mi perfil",
           tabBarIcon: ({ color }) => (
