@@ -1,7 +1,8 @@
 import { CreateAdoptionRequestData } from "../dto/createAdoptionRequestData";
 import { AdoptionRequestsArgs } from "../dto/queriesAdoptionArgs";
+
 import { UpdateAdoptionRequestData } from "../dto/updateAdoptionRequestData";
-import { AdoptionResponseType } from "../responses/adoptionResponses";
+import { AdoptionResquestsResponseType } from "../responses/adoptionRequestsResponses";
 
 export interface AdoptionRepository {
   createAdoptionRequest({
@@ -12,13 +13,13 @@ export interface AdoptionRepository {
     petPostId: string;
   }): Promise<void>;
 
-  /*   getMyAdoptionRequest(
+  getMyAdoptionRequest(
     args: AdoptionRequestsArgs,
-  ): Promise<AdoptionResponseType>;
+  ): Promise<AdoptionResquestsResponseType>;
 
   getMyReceivedAdoptionRequest(
     args: AdoptionRequestsArgs,
-  ): Promise<AdoptionResponseType>; */
+  ): Promise<AdoptionResquestsResponseType>;
 
   updateAdoptionRequest(data: UpdateAdoptionRequestData): Promise<void>;
 }

@@ -23,7 +23,7 @@ export type AdoptionRequest = {
   acceptsFollowUpVisits: Scalars['Boolean']['output'];
   allergyDetails?: Maybe<Scalars['String']['output']>;
   allowsPets?: Maybe<Scalars['Boolean']['output']>;
-  createdAt: Scalars['DateTime']['output'];
+  createdAt: Scalars['String']['output'];
   hasAllergies: Scalars['Boolean']['output'];
   hasChildren: Scalars['Boolean']['output'];
   hasOtherPets: Scalars['Boolean']['output'];
@@ -43,6 +43,11 @@ export enum AdoptionRequestStatus {
   Cancelled = 'CANCELLED',
   Pending = 'PENDING',
   Rejected = 'REJECTED'
+}
+
+export enum AdoptionRequestType {
+  Received = 'RECEIVED',
+  Sent = 'SENT'
 }
 
 export type Breed = {
@@ -224,6 +229,13 @@ export type MutationUpdateProfileArgs = {
   updateProfileInput: UpdateProfileInput;
 };
 
+export type PaginatedAdoptionRequests = {
+  __typename?: 'PaginatedAdoptionRequests';
+  cursor?: Maybe<Scalars['String']['output']>;
+  data: Array<AdoptionRequest>;
+  hasNextPage: Scalars['Boolean']['output'];
+};
+
 export type PaginatedPosts = {
   __typename?: 'PaginatedPosts';
   cursor?: Maybe<Scalars['String']['output']>;
@@ -305,15 +317,28 @@ export enum PostType {
 
 export type Query = {
   __typename?: 'Query';
+  adoptionRequest: AdoptionRequest;
+  adoptionRequests: PaginatedAdoptionRequests;
   breeds: BreedsResponse;
   commentChildren: CommentsResponse;
   comments: CommentsResponse;
   me: User;
-  myAdoptionRequests: Array<AdoptionRequest>;
-  myReceivedAdoptionRequests: Array<AdoptionRequest>;
   petPostDetails: PetPostDetails;
   posts: PaginatedPosts;
   user: User;
+};
+
+
+export type QueryAdoptionRequestArgs = {
+  adoptionRequestId: Scalars['ID']['input'];
+};
+
+
+export type QueryAdoptionRequestsArgs = {
+  adoptionRequestType?: InputMaybe<AdoptionRequestType>;
+  cursor?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  requestStatus?: InputMaybe<AdoptionRequestStatus>;
 };
 
 
@@ -334,20 +359,6 @@ export type QueryCommentChildrenArgs = {
 export type QueryCommentsArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
-};
-
-
-export type QueryMyAdoptionRequestsArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  page?: InputMaybe<Scalars['Int']['input']>;
-  requestStatus?: InputMaybe<AdoptionRequestStatus>;
-};
-
-
-export type QueryMyReceivedAdoptionRequestsArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  page?: InputMaybe<Scalars['Int']['input']>;
-  requestStatus?: InputMaybe<AdoptionRequestStatus>;
 };
 
 
@@ -443,6 +454,16 @@ export type UpdateAdoptionRequestStatusMutationVariables = Exact<{
 
 export type UpdateAdoptionRequestStatusMutation = { __typename?: 'Mutation', updateAdoptionRequestStatus: { __typename?: 'AdoptionRequest', id: string } };
 
+export type AdoptionRequestsQueryVariables = Exact<{
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  cursor?: InputMaybe<Scalars['String']['input']>;
+  adoptionRequestType?: InputMaybe<AdoptionRequestType>;
+  requestStatus?: InputMaybe<AdoptionRequestStatus>;
+}>;
+
+
+export type AdoptionRequestsQuery = { __typename?: 'Query', adoptionRequests: { __typename?: 'PaginatedAdoptionRequests', hasNextPage: boolean, cursor?: string | null, data: Array<{ __typename?: 'AdoptionRequest', id: string, status: AdoptionRequestStatus, createdAt: string, petPost: { __typename?: 'PetPost', user: { __typename?: 'User', profileImageUrl?: string | null, id: string, person?: { __typename?: 'Person', firstName: string, lastName: string } | null, shelter?: { __typename?: 'Shelter', name: string, description: string } | null } }, requesterUser: { __typename?: 'User', id: string, profileImageUrl?: string | null, person?: { __typename?: 'Person', firstName: string, lastName: string } | null, shelter?: { __typename?: 'Shelter', name: string, description: string } | null } }> } };
+
 export type BreedsQueryVariables = Exact<{
   limit?: InputMaybe<Scalars['Int']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
@@ -493,6 +514,7 @@ export type PostsQuery = { __typename?: 'Query', posts: { __typename?: 'Paginate
 
 export const CreateAdoptionRequestDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateAdoptionRequest"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"createAdoptionRequestInput"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"CreateAdoptionRequestInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createAdoptionRequest"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"createAdoptionRequestInput"},"value":{"kind":"Variable","name":{"kind":"Name","value":"createAdoptionRequestInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]} as unknown as DocumentNode<CreateAdoptionRequestMutation, CreateAdoptionRequestMutationVariables>;
 export const UpdateAdoptionRequestStatusDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"UpdateAdoptionRequestStatus"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"updateAdoptionRequestStatusInput"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"UpdateAdoptionRequestStatusInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"updateAdoptionRequestStatus"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"updateAdoptionRequestStatusInput"},"value":{"kind":"Variable","name":{"kind":"Name","value":"updateAdoptionRequestStatusInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]} as unknown as DocumentNode<UpdateAdoptionRequestStatusMutation, UpdateAdoptionRequestStatusMutationVariables>;
+export const AdoptionRequestsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"AdoptionRequests"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"limit"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"cursor"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"adoptionRequestType"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"AdoptionRequestType"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"requestStatus"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"AdoptionRequestStatus"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adoptionRequests"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"Variable","name":{"kind":"Name","value":"limit"}}},{"kind":"Argument","name":{"kind":"Name","value":"cursor"},"value":{"kind":"Variable","name":{"kind":"Name","value":"cursor"}}},{"kind":"Argument","name":{"kind":"Name","value":"adoptionRequestType"},"value":{"kind":"Variable","name":{"kind":"Name","value":"adoptionRequestType"}}},{"kind":"Argument","name":{"kind":"Name","value":"requestStatus"},"value":{"kind":"Variable","name":{"kind":"Name","value":"requestStatus"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"petPost"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"person"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"firstName"}},{"kind":"Field","name":{"kind":"Name","value":"lastName"}}]}},{"kind":"Field","name":{"kind":"Name","value":"shelter"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"description"}}]}},{"kind":"Field","name":{"kind":"Name","value":"profileImageUrl"}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"requesterUser"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"person"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"firstName"}},{"kind":"Field","name":{"kind":"Name","value":"lastName"}}]}},{"kind":"Field","name":{"kind":"Name","value":"shelter"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"description"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"profileImageUrl"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"hasNextPage"}},{"kind":"Field","name":{"kind":"Name","value":"cursor"}}]}}]}}]} as unknown as DocumentNode<AdoptionRequestsQuery, AdoptionRequestsQueryVariables>;
 export const BreedsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Breeds"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"limit"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"search"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"specie"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Specie"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"breeds"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"Variable","name":{"kind":"Name","value":"limit"}}},{"kind":"Argument","name":{"kind":"Name","value":"search"},"value":{"kind":"Variable","name":{"kind":"Name","value":"search"}}},{"kind":"Argument","name":{"kind":"Name","value":"specie"},"value":{"kind":"Variable","name":{"kind":"Name","value":"specie"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"specie"}}]}},{"kind":"Field","name":{"kind":"Name","value":"total"}}]}}]}}]} as unknown as DocumentNode<BreedsQuery, BreedsQueryVariables>;
 export const CreatePostDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreatePost"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"createPostInput"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"CreatePetPostInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createPost"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"createPostInput"},"value":{"kind":"Variable","name":{"kind":"Name","value":"createPostInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"postType"}},{"kind":"Field","name":{"kind":"Name","value":"petName"}},{"kind":"Field","name":{"kind":"Name","value":"yearOfBirth"}},{"kind":"Field","name":{"kind":"Name","value":"breed"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"specie"}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"location"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"latitude"}},{"kind":"Field","name":{"kind":"Name","value":"longitude"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sex"}},{"kind":"Field","name":{"kind":"Name","value":"size"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"color"}},{"kind":"Field","name":{"kind":"Name","value":"isSterilized"}},{"kind":"Field","name":{"kind":"Name","value":"isVaccinated"}},{"kind":"Field","name":{"kind":"Name","value":"images"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}},{"kind":"Field","name":{"kind":"Name","value":"commentCount"}}]}}]}}]} as unknown as DocumentNode<CreatePostMutation, CreatePostMutationVariables>;
 export const RemovePostDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"RemovePost"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"removePostId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"removePost"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"removePostId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]} as unknown as DocumentNode<RemovePostMutation, RemovePostMutationVariables>;

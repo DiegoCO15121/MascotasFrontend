@@ -1,4 +1,3 @@
-import { Post } from "@/domain/post";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
 
 export const mapPost = (postData: any): PostWithUser => {

@@ -1,0 +1,48 @@
+query AdoptionRequests(
+  $limit: Int
+  $cursor: String
+  $adoptionRequestType: AdoptionRequestType
+  $requestStatus: AdoptionRequestStatus
+) {
+  adoptionRequests(
+    limit: $limit
+    cursor: $cursor
+    adoptionRequestType: $adoptionRequestType
+    requestStatus: $requestStatus
+  ) {
+    data {
+      id
+      status
+      createdAt
+
+      petPost {
+        user {
+          person {
+            firstName
+            lastName
+          }
+          shelter {
+            name
+            description
+          }
+          profileImageUrl
+          id
+        }
+      }
+      requesterUser {
+        person {
+          firstName
+          lastName
+        }
+        shelter {
+          name
+          description
+        }
+        id
+        profileImageUrl
+      }
+    }
+    hasNextPage
+    cursor
+  }
+}

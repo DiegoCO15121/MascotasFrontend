@@ -1,6 +1,11 @@
 import { CreateAdoptionRequestData } from "@/domain/adoption/dto/createAdoptionRequestData";
 import { AdoptionRepository } from "@/domain/adoption/repositories/AdoptionRepository";
 import {
+  AdoptionRequestsDocument,
+  AdoptionRequestsQuery,
+  AdoptionRequestsQueryVariables,
+  AdoptionRequestStatus,
+  AdoptionRequestType,
   CreateAdoptionRequestDocument,
   CreateAdoptionRequestMutation,
   CreateAdoptionRequestMutationVariables,
@@ -9,10 +14,13 @@ import {
   UpdateAdoptionRequestStatusMutationVariables,
 } from "@/infrastructure/graphql/generated/graphql";
 import { ApolloClient } from "@apollo/client";
-import { mapHousingType } from "../mapper/mapHousingType";
-import { mapPetStayLocationType } from "../mapper/mapPetStayLocationType";
+import { mapHousingType } from "../mapper/typeMappers/mapHousingType";
+import { mapPetStayLocationType } from "../mapper/typeMappers/mapPetStayLocationType";
 import { UpdateAdoptionRequestData } from "@/domain/adoption/dto/updateAdoptionRequestData";
-import { mapRequestStatusType } from "../mapper/mapStatusAdoptionType";
+import { mapRequestStatusType } from "../mapper/typeMappers/mapStatusAdoptionType";
+import { AdoptionRequestsArgs } from "@/domain/adoption/dto/queriesAdoptionArgs";
+import { AdoptionResquestsResponseType } from "@/domain/adoption/responses/adoptionRequestsResponses";
+import { getMyAdoptionRequestMapper } from "../mapper/responseMappers/getMyAdoptionRequestMapper";
 
 export class AdoptionRepositoryImpl implements AdoptionRepository {
   constructor(private client: ApolloClient) {}
@@ -24,8 +32,6 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
     data: CreateAdoptionRequestData;
     petPostId: string;
   }): Promise<void> {
-
-  
     const { housingType, petStayLocation, ...adoptionData } = data;
 
     const response = await this.client.mutate<
@@ -43,10 +49,7 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
       },
     });
 
-    console.log(response)
-
     if (!response.data) throw new Error("Error de respuesta");
-
   }
 
   async updateAdoptionRequest(data: UpdateAdoptionRequestData): Promise<void> {
@@ -60,11 +63,65 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
       variables: {
         updateAdoptionRequestStatusInput: {
           requestId,
-          status: mapRequestStatusType(status),
+          status: mapRequestStatusType(status)!,
         },
       },
     });
 
     if (!response) throw new Error("Error de Respuesta");
+  }
+
+  async getMyAdoptionRequest(
+    args: AdoptionRequestsArgs,
+  ): Promise<AdoptionResquestsResponseType> {
+    const { limit, cursor, requestStatus } = args;
+
+    const requestStatusMapped = mapRequestStatusType(requestStatus);
+
+    const response = await this.client.query<
+      AdoptionRequestsQuery,
+      AdoptionRequestsQueryVariables
+    >({
+      query: AdoptionRequestsDocument,
+      variables: {
+        limit,
+        cursor,
+        requestStatus: requestStatusMapped,
+        adoptionRequestType: AdoptionRequestType.Sent,
+      },
+    });
+
+    if (!response.data) throw new Error("Erro de respuesta");
+
+    const responseMapped = getMyAdoptionRequestMapper(response.data);
+
+    return responseMapped;
+  }
+
+  async getMyReceivedAdoptionRequest(
+    args: AdoptionRequestsArgs,
+  ): Promise<AdoptionResquestsResponseType> {
+    const { limit, cursor, requestStatus } = args;
+
+    const requestStatusMapped = mapRequestStatusType(requestStatus);
+
+    const response = await this.client.query<
+      AdoptionRequestsQuery,
+      AdoptionRequestsQueryVariables
+    >({
+      query: AdoptionRequestsDocument,
+      variables: {
+        limit,
+        cursor,
+        requestStatus: requestStatusMapped,
+        adoptionRequestType: AdoptionRequestType.Received,
+      },
+    });
+
+    if (!response.data) throw new Error("Erro de respuesta");
+
+    const responseMapped = getMyAdoptionRequestMapper(response.data);
+
+    return responseMapped;
   }
 }

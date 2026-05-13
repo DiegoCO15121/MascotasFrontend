@@ -2,8 +2,8 @@ import { REQUEST_STATUS } from "@/domain/adoption/enums";
 import { AdoptionRequestStatus } from "@/infrastructure/graphql/generated/graphql";
 
 export const mapRequestStatusType = (
-  type: REQUEST_STATUS,
-): AdoptionRequestStatus => {
+  type: REQUEST_STATUS | undefined,
+): AdoptionRequestStatus | undefined => {
   switch (type) {
     case REQUEST_STATUS.APPROVED:
       return AdoptionRequestStatus.Approved;
@@ -18,6 +18,6 @@ export const mapRequestStatusType = (
       return AdoptionRequestStatus.Rejected;
 
     default:
-      throw new Error("invalid type");
+      return undefined
   }
 };

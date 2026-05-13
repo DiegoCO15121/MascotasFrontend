@@ -16,3 +16,8 @@ export enum PET_STAY_LOCATION {
   PATIO = "PATIO",
   GARDEN = "GARDEN",
 }
+
+export enum ADOPTION_REQUEST_TYPE {
+  SENT = "SENT",
+  RECIVED = "RECIVED",
+}
