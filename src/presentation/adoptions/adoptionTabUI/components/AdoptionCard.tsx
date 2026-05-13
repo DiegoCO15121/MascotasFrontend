@@ -16,7 +16,7 @@ export default function AdoptionCard({ isRequest }: AdoptionCardProps) {
   const router = useRouter()
   return (
     <Pressable
-    onPress={() =>  router.push('/adoption/request/1/stepOneRequest')}
+   /*  onPress={} */
       className="flex-row p-7 rounded-lg outline-4 outline-dashed bg-white 
     outline-primary-color items-center gap-x-8 relative"
     >

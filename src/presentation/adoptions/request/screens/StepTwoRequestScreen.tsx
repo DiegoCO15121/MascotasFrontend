@@ -6,7 +6,7 @@ import { hasAllergiesItems } from "../data/hasAllergiesItems";
 import { InputForm } from "@/shared/ui/inputs";
 import { hasOtherPetsItems } from "../data/hasOtherPetsItems";
 import { ArrowButton } from "@/shared/ui/buttons";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useRequestProgress } from "../store/request.store";
 import { useEffect } from "react";
 
@@ -14,6 +14,7 @@ export default function StepTwoRequestScreen() {
   const router = useRouter();
   const { control, trigger } = useFormContext<RequestFormType>();
   const { setProgress } = useRequestProgress();
+  const { postId } = useLocalSearchParams();
 
   const hasAllergiesValue = useWatch<RequestFormType>({
     control,
@@ -25,18 +26,18 @@ export default function StepTwoRequestScreen() {
   });
 
   useEffect(() => {
-      setProgress(33.33);
-    }, []);
+    setProgress(33.33);
+  }, []);
 
   const handleNext = async () => {
     const valid = await trigger([
-      'hasAllergies',
-      'allergyDetails',
-      'hasOtherPets',
-      'otherPetsDetails'
+      "hasAllergies",
+      "allergyDetails",
+      "hasOtherPets",
+      "otherPetsDetails",
     ]);
     if (!valid) return;
-    router.replace("/adoption/request/123/stepThreeRequest");
+    router.replace(`/adoption/request/${postId}/stepThreeRequest`);
   };
 
   return (
@@ -49,7 +50,7 @@ export default function StepTwoRequestScreen() {
         required="Seleccione una de las dos opciones"
       />
 
-      {hasAllergiesValue === "yes" && (
+      {hasAllergiesValue === "true" && (
         <InputForm
           label="Detalles de Alergias"
           name="allergyDetails"
@@ -67,7 +68,7 @@ export default function StepTwoRequestScreen() {
         required="Seleccione una de las dos opciones"
       />
 
-      {hasOtherPetsValue === "yes" && (
+      {hasOtherPetsValue === "true" && (
         <InputForm
           label="Detalles de tus Mascotas"
           name="otherPetsDetails"
@@ -79,7 +80,9 @@ export default function StepTwoRequestScreen() {
 
       <View className="flex-row justify-center gap-x-20">
         <ArrowButton
-          onPress={() => router.push('/adoption/request/123/stepOneRequest')}
+          onPress={() =>
+            router.replace(`/adoption/request/${postId}/stepOneRequest`)
+          }
           right={false}
           size="size-16"
         />

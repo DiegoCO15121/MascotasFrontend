@@ -7,12 +7,12 @@ export const RequestFormDefaultValues: RequestFormType = {
   hasChildren: "",
 
   hasAllergies: "",
-  allergyDetails: "",
+  allergyDetails: undefined,
   hasOtherPets: "",
-  otherPetsDetails: "",
+  otherPetsDetails: undefined,
 
   petStayLocation: "",
   hoursAlone: 0,
   travelPlan: "",
-  acceptsFollowUpVisits: "",
+  acceptsFollowUpVisits: false,
 };

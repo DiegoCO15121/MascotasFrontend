@@ -7,13 +7,12 @@ import { BottomSheetRef } from "@/shared/ui/gluestack/bottomsheet";
 import CustomBottomSheet from "../components/CustomBottomSheet";
 import { useGetPostById } from "../hooks/useGetPostById";
 import { RouteProp, useRoute } from "@react-navigation/native";
-import { useSpinnerStore } from "@/shared/loading/store/spinner.store";
 import CarouselComponent from "@/shared/ui/paralax/CarouselComponent";
 import { translatePostType } from "@/shared/lib/translatePostType";
 import { POST_TYPE } from "@/domain/post/enums";
 import { useGetAddress } from "@/shared/hooks/useGetAddress";
 import SecondarySpinner from "@/shared/loading/ui/SecondarySpinner";
-import { Redirect } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { translatePetGender } from "@/shared/lib/translatePetGender";
 import { translatePetSize } from "@/shared/lib/translatePetSize";
 import { formatBreedSpecie } from "@/shared/lib/formatBreedSpecie";
@@ -21,6 +20,7 @@ import { Feather } from "@expo/vector-icons";
 import { formatDate } from "@/shared/lib/formatDate";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { formatDaysAgo } from "@/shared/lib/formatDaysAgo";
+import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 
 type RootStackParamList = {
   postDetail: { id: string };
@@ -31,6 +31,7 @@ type PostDetailRouteProp = RouteProp<RootStackParamList, "postDetail">;
 export default function DetailPostScreen() {
   const route = useRoute<PostDetailRouteProp>();
   const { id } = route.params;
+  const router = useRouter();
 
   const { data, isLoading, isError } = useGetPostById(id);
 
@@ -40,7 +41,7 @@ export default function DetailPostScreen() {
   }>({ longitude: 0, latitude: 0 });
 
   const bottomSheetRef = useRef<BottomSheetRef | null>(null);
-  const { setIsLoading } = useSpinnerStore();
+  useAutoLoader(isLoading);
 
   useEffect(() => {
     if (!data) return;
@@ -55,10 +56,6 @@ export default function DetailPostScreen() {
     lat: location.latitude,
     lng: location.longitude,
   });
-
-  useEffect(() => {
-    setIsLoading(isLoading);
-  }, [isLoading]);
 
   if (isError) return <Redirect href={"/(protected)/(tabs)/home"} />;
 
@@ -241,7 +238,9 @@ export default function DetailPostScreen() {
             {data.petPost.postType === POST_TYPE.ADOPTION ? (
               <StandarButton
                 text="Enviar solicitud"
-                onPress={() => bottomSheetRef.current?.open()}
+                onPress={() =>
+                  router.push(`/adoption/request/${id}/stepOneRequest`)
+                }
                 disabled={!data.canRequestAdoption.canRequest}
               />
             ) : (

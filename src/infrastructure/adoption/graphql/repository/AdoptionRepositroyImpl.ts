@@ -24,6 +24,8 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
     data: CreateAdoptionRequestData;
     petPostId: string;
   }): Promise<void> {
+
+  
     const { housingType, petStayLocation, ...adoptionData } = data;
 
     const response = await this.client.mutate<
@@ -41,7 +43,10 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
       },
     });
 
+    console.log(response)
+
     if (!response.data) throw new Error("Error de respuesta");
+
   }
 
   async updateAdoptionRequest(data: UpdateAdoptionRequestData): Promise<void> {

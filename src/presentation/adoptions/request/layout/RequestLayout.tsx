@@ -2,12 +2,15 @@ import { View, Text, ScrollView } from "react-native";
 import React, { PropsWithChildren } from "react";
 import { Progress, ProgressFilledTrack } from "@/shared/ui/gluestack/progress";
 import { useRequestProgress } from "../store/request.store";
-import { useCreateAdoptionRequestForm } from "../hooks/useCreateAdoptionRequestForm";
-import { FormProvider } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
+import { RequestFormType } from "../form/request.types";
+import { RequestFormDefaultValues } from "../form/request.default";
 
 export default function RequestLayout({ children }: PropsWithChildren) {
   const { progress } = useRequestProgress();
-  const { methods } = useCreateAdoptionRequestForm();
+  const methods = useForm<RequestFormType>({
+    defaultValues: RequestFormDefaultValues,
+  });
 
   return (
     <View className="my-10 gap-y-10 flex-1">

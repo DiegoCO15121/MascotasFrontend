@@ -1,8 +1,8 @@
-import { View, Text } from "react-native";
+import { View } from "react-native";
 import React, { useEffect } from "react";
 import { useRequestProgress } from "../store/request.store";
 import RadioCircleInput from "../components/RadioCircleInput";
-import { useFormContext } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import { RequestFormType } from "../form/request.types";
 import RadioIconCard from "../components/RadioIconCard";
 import { isOwnedItems } from "../data/isOwnedItems";
@@ -10,11 +10,15 @@ import { allowsPetsItems } from "../data/allowsPetsItems";
 import { hasChildrenItems } from "../data/hasChildrenItems";
 import { ArrowButton } from "@/shared/ui/buttons";
 import { useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router/build/hooks";
 
 export default function StepOneRequestScreen() {
   const router = useRouter();
   const { setProgress } = useRequestProgress();
   const { control, trigger } = useFormContext<RequestFormType>();
+  const { postId } = useLocalSearchParams();
+
+  const isOwnedValue = useWatch({ control, name: "isOwned" });
 
   useEffect(() => {
     setProgress(0);
@@ -28,9 +32,9 @@ export default function StepOneRequestScreen() {
       "hasChildren",
     ]);
 
-    if(!isValid) return
+    if (!isValid) return;
 
-    router.push("/adoption/request/123/stepTwoRequest");
+    router.push(`/adoption/request/${postId}/stepTwoRequest`);
   };
 
   return (
@@ -50,13 +54,15 @@ export default function StepOneRequestScreen() {
         required="Seleccione una de las dos opciones"
       />
 
-      <RadioIconCard
-        control={control}
-        label="¿En la propiedad se permiten mascotas?"
-        name="allowsPets"
-        items={allowsPetsItems}
-        required="Seleccione una de las dos opciones"
-      />
+      {isOwnedValue !== "true" && (
+        <RadioIconCard
+          control={control}
+          label="¿En la propiedad se permiten mascotas?"
+          name="allowsPets"
+          items={allowsPetsItems}
+          required="Seleccione una de las dos opciones"
+        />
+      )}
 
       <RadioIconCard
         control={control}

@@ -1,14 +1,13 @@
 import { Pressable } from "react-native";
-import React, { useEffect } from "react";
+import React from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { useLogOut } from "../../hooks";
-import { useSpinnerStore } from "@/shared/loading/store/spinner.store";
+import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 
 export default function LogoutButton() {
   const { mutate, isPending } = useLogOut();
-  const { setIsLoading } = useSpinnerStore();
-
-  useEffect(() => setIsLoading(isPending), [isPending]);
+  useAutoLoader(isPending);
+  
   return (
     <Pressable onPress={() => mutate()}>
       <Ionicons name="log-out" size={40} color="#80c8ed" />

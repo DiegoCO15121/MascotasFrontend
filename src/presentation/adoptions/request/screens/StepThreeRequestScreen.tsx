@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import React, { useEffect } from "react";
 import { ArrowButton, StandarButton } from "@/shared/ui/buttons";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useRequestProgress } from "../store/request.store";
 import RadioIconCard from "../components/RadioIconCard";
 import { useFormContext } from "react-hook-form";
@@ -23,6 +23,7 @@ export default function StepThreeRequestScreen() {
   const { control } = useFormContext<RequestFormType>();
   const { valueAcceptsVisitis, onChangeAcceptsVisitis, submit } =
     useCreateAdoptionRequestForm();
+  const { postId } = useLocalSearchParams();
 
   useEffect(() => {
     setProgress(66.66);
@@ -64,10 +65,9 @@ export default function StepThreeRequestScreen() {
 
         <View className="rounded-xl bg-primary-color/20 p-4 ">
           <Checkbox
-            value={valueAcceptsVisitis}
+          value="accepts-visits"
+            isChecked={valueAcceptsVisitis}
             onChange={onChangeAcceptsVisitis}
-            isDisabled={false}
-            isInvalid={false}
             className="items-start gap-x-4"
           >
             <CheckboxIndicator className="mt-1">
@@ -96,7 +96,9 @@ export default function StepThreeRequestScreen() {
 
       <View className="flex-row justify-center">
         <ArrowButton
-          onPress={() => router.push("/adoption/request/123/stepTwoRequest")}
+          onPress={() =>
+            router.replace(`/adoption/request/${postId}/stepTwoRequest`)
+          }
           right={false}
           size="size-16"
         />
