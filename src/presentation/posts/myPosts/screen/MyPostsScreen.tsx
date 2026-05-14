@@ -11,12 +11,12 @@ export default function MyPostsScreen() {
 
       {/* Cambiar por flatlist */}
       <View className="gap-y-15">
-        <SummaryCard />
+        {/* <SummaryCard /> */}
         <View className=" w-full h-80">
           <LoaderCard />
         </View>
-        <SummaryCard />
-        <SummaryCard />
+        {/* <SummaryCard />
+        <SummaryCard /> */}
       </View>
     </View>
   );

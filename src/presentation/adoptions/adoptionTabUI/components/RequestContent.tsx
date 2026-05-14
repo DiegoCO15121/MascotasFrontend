@@ -35,7 +35,7 @@ export default function RequestContent({
     <FlatList
       data={request}
       keyExtractor={(item) => item.id}
-      contentContainerStyle={{  gap: 50, paddingVertical: 16, paddingHorizontal:10 }}
+      contentContainerStyle={{  gap: 40, paddingVertical: 16, paddingHorizontal:10 }}
       renderItem={({ item }) =>
         item.isSkeleton ? (
           <View className="h-105 w-full">

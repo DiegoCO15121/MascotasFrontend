@@ -11,15 +11,25 @@ import { View } from "react-native";
 import React from "react";
 import { useGetMyAdoptionRequests } from "../../request/hooks/useGetMyAdoptionRequests";
 import RequestContent from "../components/RequestContent";
+import { useGetMyReceivedAdoptionRequest } from "../../request/hooks/useGetMyReceivedAdoptionRequest";
+import EmptyState from "../../request/components/EmptyState";
 
 export default function AdoptionsScreen() {
   const { data: myRequest, isLoading: isLoadingMyRequest } =
     useGetMyAdoptionRequests({});
 
+  const { data: myReceivedRequest, isLoading: isLoadingMyReceviedRequest } =
+    useGetMyReceivedAdoptionRequest({});
+
+  console.log(myReceivedRequest);
+
   const allMyRequest = myRequest?.pages.flatMap((page) => page.data) ?? [];
 
+  const allMyReceivedRequest =
+    myReceivedRequest?.pages.flatMap((page) => page.data) ?? [];
+
   return (
-    <View >
+    <View>
       <Tabs defaultValue="requests">
         <TabsList>
           <TabsTrigger value="requests">
@@ -34,15 +44,27 @@ export default function AdoptionsScreen() {
 
         <TabsContentWrapper className={"mt-8"}>
           <TabsContent value="requests">
-            <RequestContent
-              data={allMyRequest}
-              isLoading={isLoadingMyRequest}
-              isMyRequest
-            />
+            {allMyRequest.length !== 0 ? (
+              <RequestContent
+                data={allMyRequest}
+                isLoading={isLoadingMyRequest}
+                isMyRequest
+              />
+            ) : (
+              <>{/* <EmptyState isMyRequest /> */}</>
+            )}
           </TabsContent>
 
           <TabsContent value="applications">
-            {/* <ApplicationContent /> */}
+            {allMyReceivedRequest.length !== 0 ? (
+              <RequestContent
+                data={allMyReceivedRequest}
+                isLoading={isLoadingMyReceviedRequest}
+                isMyRequest={false}
+              />
+            ) : (
+              <>{/* <EmptyState isMyRequest={false} /> */}</>
+            )}
           </TabsContent>
         </TabsContentWrapper>
       </Tabs>

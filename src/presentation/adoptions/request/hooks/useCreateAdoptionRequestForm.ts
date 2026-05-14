@@ -25,7 +25,6 @@ export const useCreateAdoptionRequestForm = () => {
   useAutoLoader(isPending)
 
   const submit = handleSubmit(async (data) => {
-    console.log(data);
     const {
       housingType,
       isOwned,

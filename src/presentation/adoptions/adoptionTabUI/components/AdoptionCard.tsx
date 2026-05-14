@@ -2,16 +2,36 @@ import { View, Text, Pressable } from "react-native";
 import React from "react";
 import { useRouter } from "expo-router";
 import { AdoptionRequestDataResponseType } from "@/domain/adoption/responses/adoptionRequestsResponses";
+import { REQUEST_STATUS } from "@/domain/adoption/enums";
 
 type AdoptionCardProps = {
   isMyRequest: boolean;
   data: AdoptionRequestDataResponseType;
 };
 
-const sytles = {
-  accepted: "bg-green-200 text-green-800 ",
-  rejected: "bg-red-200 text-red-800",
-  pending: "bg-orange-200 text-orange-800",
+const styles = {
+  [REQUEST_STATUS.APPROVED]: {
+    statusStyle: "bg-green-200 text-green-800",
+    outlineCard: 'outline-green-400'
+  },
+
+  [REQUEST_STATUS.REJECTED]: {
+    statusStyle: "bg-red-200 text-red-800",
+    outlineCard: 'outline-red-400'
+
+  },
+
+  [REQUEST_STATUS.PENDING]: {
+    statusStyle: "bg-orange-200 text-orange-800",
+    outlineCard: 'outline-orange-300'
+    
+  },
+
+  [REQUEST_STATUS.CANCELLED]: {
+    statusStyle: "bg-gray-200 text-gray-800",
+    outlineCard: 'outline-gray-400'
+
+  },
 };
 
 export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
@@ -21,13 +41,15 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
     ? `${data.petPost.user.person.firstName} ${data.petPost.user.person.lastName}`
     : `${data.petPost.user.shelter?.name}`;
 
+  const currentStyle = styles[REQUEST_STATUS.CANCELLED];
+
   return (
     <Pressable
     /*  onPress={} */
     >
       <View
-        className="flex-row rounded-lg outline-4 outline-dashed bg-white 
-  outline-primary-color items-center gap-x-8 relative py-4 px-4 min-h-20"
+        className={`flex-row rounded-lg outline-4 outline-dashed bg-white 
+              ${currentStyle.outlineCard} items-center gap-x-8 relative py-4 px-4 min-h-20`}
       >
         <View className="bg-gray-200 size-20 rounded-full" />
 
@@ -41,10 +63,10 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
         </View>
 
         <Text
-          className={`${isMyRequest ? sytles.accepted : sytles.rejected} absolute right-3 
-  bottom-3 font-semibold capitalize rounded-lg py-1 px-2`}
+          className={`${currentStyle.statusStyle} absolute right-3 
+            bottom-3 font-semibold capitalize rounded-lg py-1 px-2`}
         >
-          {isMyRequest ? "Aceptada" : "Rechazada"}
+          {data.status}
         </Text>
       </View>
     </Pressable>
