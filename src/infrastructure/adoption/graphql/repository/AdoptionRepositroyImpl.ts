@@ -93,6 +93,8 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
 
     if (!response.data) throw new Error("Erro de respuesta");
 
+    console.log(response)
+
     const responseMapped = getMyAdoptionRequestMapper(response.data);
 
     return responseMapped;
@@ -117,8 +119,10 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
         adoptionRequestType: AdoptionRequestType.Received,
       },
     });
+  
 
     if (!response.data) throw new Error("Erro de respuesta");
+
 
     const responseMapped = getMyAdoptionRequestMapper(response.data);
 

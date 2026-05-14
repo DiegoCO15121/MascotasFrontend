@@ -7,14 +7,19 @@ import {
   TabsContent,
   TabsIndicator,
 } from "@/shared/ui/tabs";
-import RequestContent from "../components/RequestContent";
-import ApplicationContent from "../components/ApplicationContent";
 import { View } from "react-native";
 import React from "react";
+import { useGetMyAdoptionRequests } from "../../request/hooks/useGetMyAdoptionRequests";
+import RequestContent from "../components/RequestContent";
 
 export default function AdoptionsScreen() {
+  const { data: myRequest, isLoading: isLoadingMyRequest } =
+    useGetMyAdoptionRequests({});
+
+  const allMyRequest = myRequest?.pages.flatMap((page) => page.data) ?? [];
+
   return (
-    <View className="">
+    <View >
       <Tabs defaultValue="requests">
         <TabsList>
           <TabsTrigger value="requests">
@@ -29,11 +34,15 @@ export default function AdoptionsScreen() {
 
         <TabsContentWrapper className={"mt-8"}>
           <TabsContent value="requests">
-            <RequestContent />
+            <RequestContent
+              data={allMyRequest}
+              isLoading={isLoadingMyRequest}
+              isMyRequest
+            />
           </TabsContent>
 
           <TabsContent value="applications">
-            <ApplicationContent />
+            {/* <ApplicationContent /> */}
           </TabsContent>
         </TabsContentWrapper>
       </Tabs>

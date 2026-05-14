@@ -28,6 +28,12 @@ query AdoptionRequests(
           profileImageUrl
           id
         }
+        petName
+        yearOfBirth
+        breed {
+          name
+          specie
+        }
       }
       requesterUser {
         person {

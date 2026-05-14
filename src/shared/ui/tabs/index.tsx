@@ -60,7 +60,7 @@ const tabsTriggerIconStyle = tva({
 });
 
 const tabsContentStyle = tva({
-  base: 'p-2 h-auto ',
+  base: ' grow ',
 });
 
 const tabsContentWrapperStyle = tva({
