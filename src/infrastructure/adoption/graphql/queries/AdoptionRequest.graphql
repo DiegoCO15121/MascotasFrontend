@@ -1,0 +1,66 @@
+query AdoptionRequest($adoptionRequestId: ID!) {
+  adoptionRequest(adoptionRequestId: $adoptionRequestId) {
+    id
+    status
+    housingType
+    isOwned
+    allowsPets
+    hasChildren
+    hasAllergies
+    allergyDetails
+    hasOtherPets
+    otherPetsDetails
+    petStayLocation
+    hoursAlone
+    acceptsFollowUpVisits
+    createdAt
+    requesterUser {
+      id
+      email
+      phone
+      profileImageUrl
+      person {
+        firstName
+        lastName
+      }
+      shelter {
+        name
+        description
+      }
+    }
+    petPost {
+      images {
+        url
+      }
+      user {
+        email
+        phone
+        profileImageUrl
+        person {
+          firstName
+          lastName
+        }
+        shelter {
+          name
+          description
+        }
+      }
+      location {
+        latitude
+        longitude
+      }
+      petName
+      yearOfBirth
+      sex
+      breed {
+        name
+        specie
+      }
+      size
+      description
+      color
+      isSterilized
+      isVaccinated
+    }
+  }
+}

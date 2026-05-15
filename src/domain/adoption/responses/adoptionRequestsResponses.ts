@@ -1,4 +1,3 @@
-import { BREED_SPECIE } from "@/domain/breed/enum";
 import { REQUEST_STATUS } from "../enums";
 
 export type AdoptionRequestDataResponseType = {
@@ -48,3 +47,5 @@ export type AdoptionResquestsResponseType = {
 
   data: AdoptionRequestDataResponseType[];
 };
+
+

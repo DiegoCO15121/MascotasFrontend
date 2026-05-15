@@ -5,8 +5,8 @@ export default function RootLayout() {
   return (
     <Stack
       screenOptions={{
-        /* headerBackTitle: "",
-        headerTitle: "Regresar al inicio", */
+        headerBackTitle: "",
+        headerTitle: "Volver",
         headerTitleStyle: { color: "#80c8ed" },
         headerShadowVisible: false,
         headerStyle: { backgroundColor: "#f1f5f9" },
@@ -15,10 +15,25 @@ export default function RootLayout() {
         <GlobalAppLayout>{children}</GlobalAppLayout>
       )}
     >
-      <Stack.Screen name="notifications" options={{headerTitle: 'Notificaciones'}} />
-      <Stack.Screen name="posts/steps" options={{headerTitle: 'Volver al Inicio'}}/>
-      <Stack.Screen name="posts/detail/[id]" options={{headerTitle: 'Volver al inicio'}} />
-      <Stack.Screen name="adoption" options={{headerTitle: 'Volver al inicio'}} />
+      <Stack.Screen
+        name="notifications"
+        options={{ headerTitle: "Notificaciones" }}
+      />
+      <Stack.Screen
+        name="posts/steps"
+       /*  options={{ headerTitle: "Volver al Inicio" }} */
+      />
+      <Stack.Screen
+        name="posts/detail/[id]"
+        /* options={{ headerTitle: "Volver al Inicio" }} */
+      />
+      <Stack.Screen
+        name="adoption/request"
+        /* options={{ headerTitle: "Volver a la Publicación" }} */
+      />
+      {/* <Stack.Screen
+        name="adoption/detail/[postId]"
+      /> */}
     </Stack>
   );
 }

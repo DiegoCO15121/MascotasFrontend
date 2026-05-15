@@ -12,25 +12,22 @@ type AdoptionCardProps = {
 const styles = {
   [REQUEST_STATUS.APPROVED]: {
     statusStyle: "bg-green-200 text-green-800",
-    outlineCard: 'outline-green-400'
+    outlineCard: "outline-green-400",
   },
 
   [REQUEST_STATUS.REJECTED]: {
     statusStyle: "bg-red-200 text-red-800",
-    outlineCard: 'outline-red-400'
-
+    outlineCard: "outline-red-400",
   },
 
   [REQUEST_STATUS.PENDING]: {
     statusStyle: "bg-orange-200 text-orange-800",
-    outlineCard: 'outline-orange-300'
-    
+    outlineCard: "outline-orange-300",
   },
 
   [REQUEST_STATUS.CANCELLED]: {
     statusStyle: "bg-gray-200 text-gray-800",
-    outlineCard: 'outline-gray-400'
-
+    outlineCard: "outline-gray-400",
   },
 };
 
@@ -45,7 +42,12 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
 
   return (
     <Pressable
-    /*  onPress={} */
+      onPress={() =>
+        router.push({
+          pathname: "/adoption/detail/[postId]",
+          params: { postId: data.id },
+        })
+      }
     >
       <View
         className={`flex-row rounded-lg outline-4 outline-dashed bg-white 

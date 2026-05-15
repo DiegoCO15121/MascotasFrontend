@@ -18,7 +18,12 @@ export default function SummaryCard({ data }: SummaryCardProps) {
 
   return (
     <Pressable
-      onPress={() => router.push(`/posts/detail/${data.id}`)}
+      onPress={() =>
+        router.push({
+          pathname: "/posts/detail/[id]",
+          params: { id: data.id },
+        })
+      }
       android_ripple={{ color: "rgba(0,0,0,0.06)" }}
       style={({ pressed }) => ({ opacity: pressed ? 0.96 : 1 })}
       className="bg-white rounded-2xl shadow-md"
