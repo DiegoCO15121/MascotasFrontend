@@ -38,14 +38,14 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
     ? `${data.petPost.user.person.firstName} ${data.petPost.user.person.lastName}`
     : `${data.petPost.user.shelter?.name}`;
 
-  const currentStyle = styles[REQUEST_STATUS.CANCELLED];
+  const currentStyle = styles[data.status];
 
   return (
     <Pressable
       onPress={() =>
         router.push({
-          pathname: "/adoption/detail/[postId]",
-          params: { postId: data.id },
+          pathname: "/adoption/detail/[requestId]",
+          params: { requestId: data.id },
         })
       }
     >

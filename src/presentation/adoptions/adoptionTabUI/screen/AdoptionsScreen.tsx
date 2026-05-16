@@ -12,7 +12,6 @@ import React from "react";
 import { useGetMyAdoptionRequests } from "../../request/hooks/useGetMyAdoptionRequests";
 import RequestContent from "../components/RequestContent";
 import { useGetMyReceivedAdoptionRequest } from "../../request/hooks/useGetMyReceivedAdoptionRequest";
-import EmptyState from "../../request/components/EmptyState";
 
 export default function AdoptionsScreen() {
   const { data: myRequest, isLoading: isLoadingMyRequest } =
@@ -42,11 +41,11 @@ export default function AdoptionsScreen() {
 
         <TabsContentWrapper className={"mt-8"}>
           <TabsContent value="requests">
-            {allMyRequest.length !== 0 ? (
+            {allMyReceivedRequest.length !== 0 ? (
               <RequestContent
-                data={allMyRequest}
-                isLoading={isLoadingMyRequest}
-                isMyRequest
+                data={allMyReceivedRequest}
+                isLoading={isLoadingMyReceviedRequest}
+                isMyRequest={false}
               />
             ) : (
               <>{/* <EmptyState isMyRequest /> */}</>
@@ -54,11 +53,11 @@ export default function AdoptionsScreen() {
           </TabsContent>
 
           <TabsContent value="applications">
-            {allMyReceivedRequest.length !== 0 ? (
+            {allMyRequest.length !== 0 ? (
               <RequestContent
-                data={allMyReceivedRequest}
-                isLoading={isLoadingMyReceviedRequest}
-                isMyRequest={false}
+                data={allMyRequest}
+                isLoading={isLoadingMyRequest}
+                isMyRequest={true}
               />
             ) : (
               <>{/* <EmptyState isMyRequest={false} /> */}</>

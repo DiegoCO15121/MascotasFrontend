@@ -5,7 +5,7 @@ export const useGetAdoptionRequestDetail = (adoptionRequestId: string) => {
   const { adoption } = useAppContainer();
 
   return useQuery({
-    queryKey: ["RequestDetail"],
+    queryKey: ["RequestDetail", {adoptionRequestId}],
     queryFn: async () =>
       adoption.getAdoptionRequestDetailUseCase.execute(adoptionRequestId),
     retry: 3,

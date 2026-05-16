@@ -18,19 +18,19 @@ import {
 } from "@/shared/ui/gluestack/select";
 
 type StatusButtonProps = {
-  initialStatus?: REQUEST_STATUS;
+  initialStatus: REQUEST_STATUS;
   readOnly?: boolean;
   onChange?: (status: REQUEST_STATUS) => void;
 };
 
 export default function StatusButton({
-  initialStatus = REQUEST_STATUS.PENDING,
+  initialStatus,
   readOnly = false,
   onChange,
 }: StatusButtonProps) {
-  const [status, setStatus] = useState<REQUEST_STATUS>(initialStatus);
 
-  const config = STATUS_CONFIG[status];
+
+  const config = STATUS_CONFIG[initialStatus];
 
   const isReadOnly = readOnly || config.transitions.length === 0;
 
@@ -41,7 +41,6 @@ export default function StatusButton({
 
   const handleChange = (value: string) => {
     const next = value as REQUEST_STATUS;
-    setStatus(next);
     onChange?.(next);
   };
 
@@ -52,14 +51,14 @@ export default function StatusButton({
           className={`flex-row justify-center items-center gap-x-2 rounded-full px-4 py-2 ${config.badge}`}
         >
           <Text
-            className={`text-lg font-semibold uppercase text-center ${STATUS_TEXT_COLOR[status]}`}
+            className={`text-lg font-semibold uppercase text-center ${STATUS_TEXT_COLOR[initialStatus]}`}
           >
             {config.label}
           </Text>
         </View>
       ) : (
         <Select
-          defaultValue={status}
+          defaultValue={initialStatus}
           initialLabel={config.label}
           onValueChange={handleChange}
         >
@@ -70,7 +69,7 @@ export default function StatusButton({
           >
             <View className="flex-row items-center gap-x-2">
               <SelectInput
-                className={`text-lg font-semibold ${STATUS_TEXT_COLOR[status]}`}
+                className={`text-lg font-semibold ${STATUS_TEXT_COLOR[initialStatus]}`}
                 placeholder={config.label}
               />
             </View>

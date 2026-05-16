@@ -25,7 +25,8 @@ export function getAdoptionUserData(
   data: AdoptionRequestDetailResponseType,
   fromRequester: boolean,
 ): ParsedUser {
-  const user = fromRequester ? data.petPost.user : data.petPost.user;
+
+  const user = fromRequester ? data.petPost.user : data.requesterUser;
 
   const isPerson = !!user.person;
 

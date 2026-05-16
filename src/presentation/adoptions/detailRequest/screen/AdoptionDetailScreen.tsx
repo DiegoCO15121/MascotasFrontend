@@ -20,45 +20,41 @@ import { translatePetGender } from "@/shared/lib/translatePetGender";
 import { getAdoptionUserData } from "../data/getAdoptionUserData";
 import { useGetAddress } from "@/shared/hooks/useGetAddress";
 import { StandarButton } from "@/shared/ui/buttons";
+import { useUpdateAdoptionRequest } from "../hooks/useUpdateAdoptionRequest";
 
 export default function AdoptionDetailScreen() {
-  const { postId } = useLocalSearchParams();
+  const { requestId } = useLocalSearchParams();
 
-  const { data, isLoading, isError } =
-    useGetAdoptionRequestDetail(postId as string);
-
-  const [currentStatus, setCurrentStatus] =
-    useState<REQUEST_STATUS>();
+  const { data, isLoading, isError } = useGetAdoptionRequestDetail(
+    requestId as string,
+  );
 
   useAutoLoader(isLoading);
+
+  const userId = SecureStore.getItem("userId");
+
+  const isMyRequest = data?.requesterUser.id === userId;
+
+  const requester = data ? getAdoptionUserData(data, false) : null;
+
+  const owner = data ? getAdoptionUserData(data, true) : null;
+
+  const coordinates = !isMyRequest ? requester?.location : owner?.location;
+
+  const { data: addressData } = useGetAddress({
+    lat: coordinates?.latitude ?? 0,
+    lng: coordinates?.longitude ?? 0,
+  });
+
+  const { mutate } = useUpdateAdoptionRequest();
+
+  const [currentStatus, setCurrentStatus] = useState<REQUEST_STATUS>();
 
   useEffect(() => {
     if (data?.status) {
       setCurrentStatus(data.status);
     }
   }, [data?.status]);
-
-  const userId = SecureStore.getItem("userId");
-
-  const isMyRequest = data?.requesterUser.id === userId;
-
-  const requester = data
-    ? getAdoptionUserData(data, !isMyRequest)
-    : null;
-
-  const owner = data
-    ? getAdoptionUserData(data, isMyRequest)
-    : null;
-
-  const coordinates =
-    !isMyRequest
-      ? requester?.location
-      : owner?.location;
-
-  const { data: addressData } = useGetAddress({
-    lat: coordinates?.latitude ?? 0,
-    lng: coordinates?.longitude ?? 0,
-  });
 
   if (isLoading || !data || !requester || !owner) {
     return null;
@@ -79,7 +75,7 @@ export default function AdoptionDetailScreen() {
 
             <View className="flex-row gap-x-2 rounded-full p-2 bg-slate-200">
               <Text className="font-bold text-slate-700">Estado:</Text>
-              <Text className="text-orange-800 font-bold">
+              <Text className="text-cyan-700 font-bold">
                 {translateAdoptionStatus(data.status)}
               </Text>
             </View>
@@ -108,8 +104,12 @@ export default function AdoptionDetailScreen() {
               </View>
 
               <View className="gap-y-3">
-                <PetHealtComponent text="La mascota esta vacunada" />
-                <PetHealtComponent text="La mascota esta esterilizada" />
+                {data.petPost.isVaccinated && (
+                  <PetHealtComponent text="La mascota esta vacunada" />
+                )}
+                {data.petPost.isSterilized && (
+                  <PetHealtComponent text="La mascota esta esterilizada" />
+                )}
               </View>
 
               <Text className="text-slate-700 text-justify">
@@ -121,7 +121,7 @@ export default function AdoptionDetailScreen() {
 
         <View className="gap-y-5">
           <Text className="text-2xl text-slate-700 font-bold">
-            {!isMyRequest ? "El Dueño" : "El Aplicante"}
+            {isMyRequest ? "El Dueño" : "El Aplicante"}
           </Text>
 
           <View className="gap-x-5 flex-row items-center">
@@ -129,7 +129,7 @@ export default function AdoptionDetailScreen() {
 
             <View>
               <Text className="text-slate-700 text-xl font-bold">
-                {!isMyRequest ? requester.displayName : owner.displayName}
+                {isMyRequest ? owner.displayName : requester.displayName}
               </Text>
               <View className="flex-row gap-x-1">
                 <Text className="text-slate-500">Solicitud enviada:</Text>
@@ -148,7 +148,7 @@ export default function AdoptionDetailScreen() {
             />
             <UserInformationCard
               label="Teléfono"
-              value={!isMyRequest ? requester.phone : requester.phone}
+              value={!isMyRequest ? requester.phone : owner.phone}
               iconName="phone"
             />
             <UserInformationCard
@@ -165,7 +165,7 @@ export default function AdoptionDetailScreen() {
               Datos de Aplicación
             </Text>
             <Text className="text-md text-slate-400 font-semibold">
-              Respuestas de Omar para adoptar a perroFoca
+              Respuestas del cuestionario de aplicación
             </Text>
           </View>
 
@@ -195,11 +195,21 @@ export default function AdoptionDetailScreen() {
 
         <View className="gap-y-3">
           <StatusButton
-            readOnly={!isMyRequest}
-            initialStatus={currentStatus}
+            readOnly={isMyRequest}
+            initialStatus={currentStatus ?? REQUEST_STATUS.PENDING}
             onChange={setCurrentStatus}
           />
-          {!isMyRequest || <StandarButton text="Guardar Cambios" onPress={() => {}} />}
+          {isMyRequest || (
+            <StandarButton
+              text="Guardar Cambios"
+              onPress={() =>
+                mutate({
+                  requestId: requestId as string,
+                  status: currentStatus ?? REQUEST_STATUS.PENDING,
+                })
+              }
+            />
+          )}
         </View>
       </View>
     );
