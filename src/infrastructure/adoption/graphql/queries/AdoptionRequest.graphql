@@ -14,7 +14,6 @@ query AdoptionRequest($adoptionRequestId: ID!) {
     hoursAlone
     acceptsFollowUpVisits
     createdAt
-    travelPlan
     requesterUser {
       id
       email
@@ -27,6 +26,10 @@ query AdoptionRequest($adoptionRequestId: ID!) {
       shelter {
         name
         description
+      }
+      location {
+        latitude
+        longitude
       }
     }
     petPost {
@@ -63,5 +66,6 @@ query AdoptionRequest($adoptionRequestId: ID!) {
       isSterilized
       isVaccinated
     }
+    travelPlan
   }
 }

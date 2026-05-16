@@ -14,5 +14,8 @@ export interface ResendVerifyEmailResult {
 
 export interface LoginResult {
   tokens: Auth;
-  userType: string;
+  user: {
+    userType: string;
+    id: string;
+  };
 }

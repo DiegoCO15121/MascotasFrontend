@@ -20,11 +20,12 @@ export class LoginUseCase {
       data.password,
     );
 
-    const { tokens, userType } = response;
-    
+    const { tokens, user } = response;
+
     await Promise.all([
       this.secureStorage.setTokens(tokens.accessToken, tokens.refreshToken),
-      this.secureStorage.setUserType(userType),
+      this.secureStorage.setUserType(user.userType),
+      this.secureStorage.setUserId(user.id),
     ]);
 
     return response;

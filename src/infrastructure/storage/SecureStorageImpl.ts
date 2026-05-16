@@ -27,4 +27,8 @@ export class SecureStorageImpl implements SecureStorage {
   async setUserType(userType: string): Promise<void> {
     await SecureStore.setItemAsync('userType', userType )
   }
+
+  async setUserId(userId: string) : Promise<void> {
+    await SecureStore.setItemAsync('userId', userId)
+  }
 }

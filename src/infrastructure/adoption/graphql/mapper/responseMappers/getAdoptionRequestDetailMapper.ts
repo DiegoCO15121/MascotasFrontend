@@ -57,7 +57,7 @@ export const getAdoptionRequestDetailMapper = (
     hoursAlone,
     acceptsFollowUpVisits,
 
-    createdAt: new Date(createdAt),
+    createdAt: new Date(Number(createdAt)),
 
     requesterUser: requesterData,
 

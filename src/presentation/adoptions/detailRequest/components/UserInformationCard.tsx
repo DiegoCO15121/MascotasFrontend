@@ -18,9 +18,9 @@ export default function UserInformationCard({
         <MaterialIcons name={iconName} size={20} color={'#007595'} />
       </View>
 
-      <View className="gap-y-1">
+      <View className="gap-y-1 flex-1">
         <Text className="uppercase font-bold text-xs text-slate-400">{label}</Text>
-        <Text className="font-bold text-md">{value}</Text>
+        <Text className="font-bold text-md shrink text-justify">{value}</Text>
       </View>
     </View>
   );

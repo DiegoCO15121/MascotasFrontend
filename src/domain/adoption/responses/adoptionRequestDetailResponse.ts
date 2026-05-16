@@ -17,6 +17,11 @@ export type AdoptionRequestDetailResponseType = Adoption & {
       name: string;
       description: string;
     } | null;
+
+    location: {
+      latitude: number;
+      longitude: number;
+    };
   };
 
   petPost: {
