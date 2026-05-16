@@ -3,6 +3,7 @@ import SectionCard from "./cardComponents/SectionCard";
 import FieldLabel from "./cardComponents/FieldLabel";
 import BoolBadge from "./cardComponents/BoolBadge";
 import DetailBox from "./cardComponents/DetailBox";
+import { AdoptionRequestDetailResponseType } from "@/domain/adoption/responses/adoptionRequestDetailResponse";
 
 export default function LifestyleCard({
   hasAllergies,
@@ -10,7 +11,7 @@ export default function LifestyleCard({
   hasOtherPets,
   otherPetsDetails,
 }: Pick<
-  AdoptionRequestData,
+  AdoptionRequestDetailResponseType,
   "hasAllergies" | "allergyDetails" | "hasOtherPets" | "otherPetsDetails"
 >) {
   return (
@@ -33,8 +34,6 @@ export default function LifestyleCard({
             <DetailBox text={allergyDetails} />
           )}
         </View>
-
-        <View className="my-3 h-px bg-slate-100" />
 
         <View>
           <FieldLabel icon="pets" label="¿Tiene otras mascotas?" />

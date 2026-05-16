@@ -5,7 +5,11 @@ export const LoginResponseSchema = z.object({
     accessToken: z.string(),
     refreshToken: z.string(),
   }),
-  userType: z.string(),
+
+  user: z.object({
+    userType: z.string(),
+    id: z.string(),
+  }),
 });
 
 export const RegisterResponseSchema = z.object({
@@ -17,7 +21,11 @@ export const RefreshTokenResultSchema = z.object({
     accessToken: z.string(),
     refreshToken: z.string(),
   }),
-  userType: z.string(),
+
+  user: z.object({
+    userType: z.string(),
+    id: z.string(),
+  }),
 });
 
 export const VerifyEmailSchema = z.object({

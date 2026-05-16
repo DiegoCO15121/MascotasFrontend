@@ -14,6 +14,7 @@ query AdoptionRequest($adoptionRequestId: ID!) {
     hoursAlone
     acceptsFollowUpVisits
     createdAt
+    travelPlan
     requesterUser {
       id
       email

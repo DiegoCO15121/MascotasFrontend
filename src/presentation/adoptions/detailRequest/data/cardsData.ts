@@ -1,9 +1,12 @@
-import { REQUEST_HOUSING_TYPE } from "@/domain/adoption/enums";
+import {
+  PET_STAY_LOCATION,
+  REQUEST_HOUSING_TYPE,
+} from "@/domain/adoption/enums";
 
 export const HOUSING_LABELS: Record<REQUEST_HOUSING_TYPE, string> = {
   HOUSE: "Casa",
   APARTMENT: "Departamento",
-  FARM: "Finca / Granja",
+  FARM: "Granja",
 };
 
 export const HOUSING_ICONS: Record<REQUEST_HOUSING_TYPE, string> = {
@@ -21,3 +24,15 @@ export const BADGE_STYLES: Record<BadgeVariant, { bg: string; text: string }> =
     neutral: { bg: "#F1EFE8", text: "#5F5E5A" },
     info: { bg: "#E6F1FB", text: "#185FA5" },
   };
+
+export const STAY_LOCATION_LABELS: Record<PET_STAY_LOCATION, string> = {
+  INDOOR: "Interior",
+  PATIO: "Patio",
+  GARDEN: "Jardín",
+};
+
+export const STAY_LOCATION_ICONS: Record<PET_STAY_LOCATION, string> = {
+  INDOOR: "house",
+  PATIO: "deck",
+  GARDEN: "nature",
+};

@@ -4,6 +4,9 @@ import FieldLabel from "./cardComponents/FieldLabel";
 import FieldValue from "./cardComponents/FieldValue";
 import BoolBadge from "./cardComponents/BoolBadge";
 import DetailBox from "./cardComponents/DetailBox";
+import { AdoptionRequestDetailResponseType } from "@/domain/adoption/responses/adoptionRequestDetailResponse";
+import { STAY_LOCATION_ICONS, STAY_LOCATION_LABELS } from "../data/cardsData";
+import Badge from "./cardComponents/Badge";
 
 export default function CareCard({
   petStayLocation,
@@ -11,7 +14,7 @@ export default function CareCard({
   travelPlan,
   acceptsFollowUpVisits,
 }: Pick<
-  AdoptionRequestData,
+  AdoptionRequestDetailResponseType,
   "petStayLocation" | "hoursAlone" | "travelPlan" | "acceptsFollowUpVisits"
 >) {
   return (
@@ -25,32 +28,29 @@ export default function CareCard({
       <View className="gap-y-3">
         <View>
           <FieldLabel icon="location-on" label="¿Dónde estará la mascota?" />
-          <FieldValue value={petStayLocation} />
+          <Badge
+            label={STAY_LOCATION_LABELS[petStayLocation]}
+            icon={STAY_LOCATION_ICONS[petStayLocation]}
+            variant="info"
+          />
         </View>
 
-        <View className="my-3 h-px bg-slate-100" />
-
-        <View className="flex-row gap-x-4">
-          <View className="flex-1">
-            <FieldLabel icon="schedule" label="Horas solo al día" />
-            <FieldValue
-              value={hoursAlone !== null ? `${hoursAlone} hrs` : null}
-            />
-          </View>
-          <View className="flex-1">
-            <FieldLabel icon="event-available" label="Visitas de seguimiento" />
-            <BoolBadge
-              value={acceptsFollowUpVisits}
-              trueLabel="Acepta"
-              falseLabel="No acepta"
-              trueIcon="check-circle"
-              falseIcon="cancel"
-            />
-          </View>
+        <View className="flex-1">
+          <FieldLabel icon="schedule" label="Horas solo al día" />
+          <FieldValue
+            value={hoursAlone !== null ? `${hoursAlone} hrs` : null}
+          />
         </View>
-
-        <View className="my-3 h-px bg-slate-100" />
-
+        <View className="flex-1">
+          <FieldLabel icon="event-available" label="Visitas de seguimiento" />
+          <BoolBadge
+            value={acceptsFollowUpVisits}
+            trueLabel="Acepta"
+            falseLabel="No acepta"
+            trueIcon="check-circle"
+            falseIcon="cancel"
+          />
+        </View>
         <View>
           <FieldLabel icon="flight" label="Plan de viaje / ausencias" />
           {travelPlan ? (

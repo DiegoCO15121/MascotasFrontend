@@ -1,17 +1,18 @@
 import { CreateAdoptionRequestData } from "@/domain/adoption/dto/createAdoptionRequestData";
 import { AdoptionRepository } from "@/domain/adoption/repositories/AdoptionRepository";
 import {
+  AdoptionRequestDocument,
+  AdoptionRequestQuery,
+  AdoptionRequestQueryVariables,
   AdoptionRequestsDocument,
   AdoptionRequestsQuery,
-  AdoptionRequestsQueryVariables,
-  AdoptionRequestStatus,
-  AdoptionRequestType,
+  AdoptionRequestsQueryVariables, AdoptionRequestType,
   CreateAdoptionRequestDocument,
   CreateAdoptionRequestMutation,
   CreateAdoptionRequestMutationVariables,
   UpdateAdoptionRequestStatusDocument,
   UpdateAdoptionRequestStatusMutation,
-  UpdateAdoptionRequestStatusMutationVariables,
+  UpdateAdoptionRequestStatusMutationVariables
 } from "@/infrastructure/graphql/generated/graphql";
 import { ApolloClient } from "@apollo/client";
 import { mapHousingType } from "../mapper/typeMappers/mapHousingType";
@@ -21,6 +22,8 @@ import { mapRequestStatusType } from "../mapper/typeMappers/mapStatusAdoptionTyp
 import { AdoptionRequestsArgs } from "@/domain/adoption/dto/queriesAdoptionArgs";
 import { AdoptionResquestsResponseType } from "@/domain/adoption/responses/adoptionRequestsResponses";
 import { getMyAdoptionRequestMapper } from "../mapper/responseMappers/getMyAdoptionRequestMapper";
+import { AdoptionRequestDetailResponseType } from "@/domain/adoption/responses/adoptionRequestDetailResponse";
+import { getAdoptionRequestDetailMapper } from "../mapper/responseMappers/getAdoptionRequestDetailMapper";
 
 export class AdoptionRepositoryImpl implements AdoptionRepository {
   constructor(private client: ApolloClient) {}
@@ -93,8 +96,6 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
 
     if (!response.data) throw new Error("Erro de respuesta");
 
-    console.log(response)
-
     const responseMapped = getMyAdoptionRequestMapper(response.data);
 
     return responseMapped;
@@ -119,13 +120,26 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
         adoptionRequestType: AdoptionRequestType.Received,
       },
     });
-  
 
     if (!response.data) throw new Error("Erro de respuesta");
-
 
     const responseMapped = getMyAdoptionRequestMapper(response.data);
 
     return responseMapped;
+  }
+
+  async getAdoptionRequestDetail(
+    adoptionRequestId: string,
+  ): Promise<AdoptionRequestDetailResponseType> {
+    const response = await this.client.query<
+      AdoptionRequestQuery,
+      AdoptionRequestQueryVariables
+    >({ query: AdoptionRequestDocument, variables: { adoptionRequestId } });
+
+    if (!response.data) throw new Error("Error de respuesta");
+
+    const responseMappers = getAdoptionRequestDetailMapper(response.data);
+
+    return responseMappers;
   }
 }

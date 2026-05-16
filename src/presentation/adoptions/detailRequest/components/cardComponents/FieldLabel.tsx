@@ -12,8 +12,8 @@ export default function FieldLabel({
     <View className="flex-row items-center gap-x-1 mb-1">
       <MaterialIcons name={icon as any} size={11} color="#888780" />
       <Text
-        className="text-slate-400 font-semibold"
-        style={{ fontSize: 10, letterSpacing: 0.5 }}
+        className="text-slate-400 font-semibold tracking-wider text-[13px]"
+      
       >
         {label.toUpperCase()}
       </Text>

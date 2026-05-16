@@ -21,8 +21,6 @@ export default function AdoptionsScreen() {
   const { data: myReceivedRequest, isLoading: isLoadingMyReceviedRequest } =
     useGetMyReceivedAdoptionRequest({});
 
-  console.log(myReceivedRequest);
-
   const allMyRequest = myRequest?.pages.flatMap((page) => page.data) ?? [];
 
   const allMyReceivedRequest =

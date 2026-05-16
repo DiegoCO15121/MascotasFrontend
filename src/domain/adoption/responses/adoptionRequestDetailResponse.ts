@@ -8,7 +8,7 @@ export type AdoptionRequestDetailResponseType = Adoption & {
     id: string;
     email: string;
     phone: string;
-    profileImageUrl: string;
+    profileImageUrl?: string | null;
     person?: {
       firstName: string;
       lastName: string;
@@ -20,21 +20,21 @@ export type AdoptionRequestDetailResponseType = Adoption & {
   };
 
   petPost: {
-    images: { url: string }[];
+    images?: string[];
 
     user: {
       email: string;
       phone: string;
-      profileImageUrl: string;
+      profileImageUrl?: string | null;
 
       person: {
-        firstName: string;
-        lastName: string;
+        firstName?: string | null;
+        lastName?: string | null;
       } | null;
 
       shelter: {
-        name: string;
-        description: string;
+        name?: string | null;
+        description?: string | null;
       } | null;
     };
 
@@ -42,15 +42,17 @@ export type AdoptionRequestDetailResponseType = Adoption & {
       latitude: number;
       longitude: number;
     };
-    petName: string;
-    yearOfBirth: number;
+
+    petName?: string | null;
+    yearOfBirth?: number | null;
     sex: PET_SEX;
     breed: {
-      name: string;
-      specie: string;
+      name?: string | null;
+      specie?: string | null;
     };
+
     size: PET_SIZE;
-    description: string;
+    description?: string | null;
     color: string;
     isSterilized: boolean;
     isVaccinated: boolean;

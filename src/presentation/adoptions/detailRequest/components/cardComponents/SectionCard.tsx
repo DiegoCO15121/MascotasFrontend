@@ -17,25 +17,23 @@ export default function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <View className="bg-white rounded-2xl px-4 py-4">
+    <View className="bg-primary-color/10 rounded-2xl px-4 py-4">
       <View
-        className="flex-row items-center gap-x-2.5 pb-3 mb-3"
-        style={{ borderBottomWidth: 0.5, borderBottomColor: "#E5E7EB" }}
+        className="flex-row items-center gap-x-2.5 pb-3 mb-3 border-b border-gray-200"
       >
         <View
-          className="rounded-lg items-center justify-center"
-          style={{ width: 32, height: 32, backgroundColor: iconBg }}
+          className="rounded-lg items-center justify-center size-15 "
         >
-          <MaterialIcons name={iconName as any} size={17} color={iconColor} />
+          <MaterialIcons name={iconName as any} size={20} color={iconColor} />
         </View>
         <View>
           <Text
-            className="text-slate-700 font-semibold"
-            style={{ fontSize: 14 }}
+            className="text-slate-700 font-semibold text-xl"
+            style={{color: iconColor}}
           >
             {title}
           </Text>
-          <Text className="text-slate-400" style={{ fontSize: 11 }}>
+          <Text className="text-slate-400 text-lg">
             {subtitle}
           </Text>
         </View>

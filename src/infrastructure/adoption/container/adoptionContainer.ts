@@ -4,6 +4,7 @@ import { CreateAdoptionRequestUseCase } from "@/application/adoption/CreateAdopt
 import { UpdateAdoptionRequestUseCase } from "@/application/adoption/UpdateAdoptionRequestUseCase";
 import { GetMyAdoptionRequestUseCase } from "@/application/adoption/GetMyAdoptionRequestUseCase";
 import { GetMyReceivedAdoptionRequestUseCase } from "@/application/adoption/GetMyReceivedAdoptionRequestUseCase";
+import { GetAdoptionRequestDetailUseCase } from "@/application/adoption/GetAdoptionRequestDetailUseCase";
 
 export const createAdoptionContainer = ({
   apolloClient,
@@ -25,5 +26,9 @@ export const createAdoptionContainer = ({
 
     getMyReceivedAdoptionRequestUseCase:
       new GetMyReceivedAdoptionRequestUseCase(adoptionRepository),
+
+    getAdoptionRequestDetailUseCase: new GetAdoptionRequestDetailUseCase(
+      adoptionRepository,
+    ),
   };
 };

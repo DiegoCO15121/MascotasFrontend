@@ -8,12 +8,12 @@ export interface Adoption {
   status: REQUEST_STATUS;
   housingType: REQUEST_HOUSING_TYPE;
   isOwned: boolean;
-  allowsPets?: boolean;
+  allowsPets?: boolean | null;
   hasChildren: boolean;
   hasAllergies: boolean;
-  allergyDetails?: string;
+  allergyDetails?: string | null;
   hasOtherPets: boolean;
-  otherPetsDetails?: string;
+  otherPetsDetails?: string | null;
   petStayLocation: PET_STAY_LOCATION;
   hoursAlone: number;
   travelPlan: string;

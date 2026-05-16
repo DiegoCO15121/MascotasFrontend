@@ -17,8 +17,8 @@ export default function Badge({
       className="flex-row items-center gap-x-1 self-start rounded-full px-2 py-1"
       style={{ backgroundColor: style.bg }}
     >
-      <MaterialIcons name={icon as any} size={12} color={style.text} />
-      <Text className="text-xs font-semibold" style={{ color: style.text }}>
+      <MaterialIcons name={icon as any} size={13} color={style.text} />
+      <Text className="text-[13px] font-semibold" style={{ color: style.text }}>
         {label}
       </Text>
     </View>
