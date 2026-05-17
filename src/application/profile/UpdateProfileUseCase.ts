@@ -9,7 +9,13 @@ export class UpdateProfileUseCase {
     private profileImageRepository: ProfileImageRepository,
   ) {}
 
-  async execute(personData: UpdateProfileDto, userType: USER_TYPES) {
+  async execute({
+    personData,
+    userType,
+  }: {
+    personData: UpdateProfileDto;
+    userType: USER_TYPES;
+  }) {
     const { profileImageUrl, ...person } = personData;
 
     await this.profileImageRepository.uploadProfilePicture(profileImageUrl);

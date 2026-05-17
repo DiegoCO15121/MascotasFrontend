@@ -2,11 +2,11 @@ export type UpdateMyProfileFormType = {
     email: string,
     phone: string,
 
-    name?: string,
-    description?: string,
+    name: string,
+    description: string,
 
-    firstName?: string,
-    lastName?: string,
+    firstName: string,
+    lastName: string,
 
     profileImageUrl: string
 

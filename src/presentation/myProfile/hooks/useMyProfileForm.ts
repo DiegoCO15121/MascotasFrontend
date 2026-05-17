@@ -5,15 +5,19 @@ import * as SecureStore from "expo-secure-store";
 import { USER_TYPES } from "@/domain/user/enums/User";
 import { useEffect } from "react";
 import { UpdateMyProfileDefaultValues } from "../form/profile.default";
+import { useUpdateProfile } from "./useUpdateProfile";
+import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 
 export const useMyProfileForm = () => {
   const userId = SecureStore.getItem("userId");
   const userType = SecureStore.getItem("userType");
 
-  const { data } = useGetProfile({
+  const { data, isLoading } = useGetProfile({
     userId: userId ?? "",
     userType: userType as USER_TYPES,
   });
+
+  useAutoLoader(isLoading);
 
   const { handleSubmit, control, reset } = useForm<UpdateMyProfileFormType>({
     defaultValues: UpdateMyProfileDefaultValues,
@@ -33,7 +37,13 @@ export const useMyProfileForm = () => {
 
   const { latitude, longitude } = location;
 
-  const submit = handleSubmit((data) => {});
+  const { mutate, isPending } = useUpdateProfile();
+
+  useAutoLoader(isPending);
+
+  const submit = handleSubmit((data) => {
+    mutate({ data, userType: userType as USER_TYPES });
+  });
 
   return {
     control,

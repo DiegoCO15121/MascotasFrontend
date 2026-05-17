@@ -5,6 +5,8 @@ import { ScrollView, View } from "react-native";
 import LocationModal from "@/shared/ui/modal/ui/LocationModal";
 import { useModalStore } from "@/shared/ui/modal/store/modalStore";
 import { useGetAddress } from "@/shared/hooks/useGetAddress";
+import { useController } from "react-hook-form";
+import { useImageField } from "@/shared/hooks";
 
 export default function MyProfileScreen() {
   const {
@@ -22,6 +24,12 @@ export default function MyProfileScreen() {
     lng: longitude,
   });
 
+  const {
+    field: { onChange: onChangeImage, value: image },
+  } = useController({ control, name: "profileImageUrl" });
+
+  const { handlePickImage } = useImageField(onChangeImage);
+
   return (
     <ScrollView
       keyboardShouldPersistTaps="handled"
@@ -29,8 +37,8 @@ export default function MyProfileScreen() {
     >
       <View className="gap-y-10 my-10 flex-1">
         <InputImage
-          value={profileImageUrlValue}
-          onPress={profileImageUrlOnChange}
+          value={image}
+          onPress={handlePickImage}
         />
 
         <View className="gap-y-3">
@@ -47,7 +55,7 @@ export default function MyProfileScreen() {
           />
         </View>
 
-        <StandarButton text="Guardar Cambios" />
+        <StandarButton text="Guardar Cambios" onPress={submit} />
 
         <LocationModal
           name="location"
