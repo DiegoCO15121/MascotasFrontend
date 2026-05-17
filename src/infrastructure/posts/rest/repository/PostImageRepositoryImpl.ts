@@ -2,7 +2,6 @@ import { PostImageRepository } from "@/domain/post/repositories/PostImageReposit
 import { UploadImagesResponse } from "@/domain/post/responses/postResponse";
 import { PostImageResponseSchema } from "../validation/post.schema";
 import { AxiosInstance, isAxiosError } from "axios";
-import { JSONSchema } from "zod/v4/core";
 
 export class PostImageRepositoryImpl implements PostImageRepository {
   constructor(private restClient: AxiosInstance) {}

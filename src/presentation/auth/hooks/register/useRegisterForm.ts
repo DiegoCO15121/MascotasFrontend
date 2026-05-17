@@ -23,7 +23,6 @@ export const useRegisterForm = () => {
       "name",
       "description",
       "phone",
-      "profileImageUrl",
       "userType",
     ]);
   };
@@ -31,7 +30,7 @@ export const useRegisterForm = () => {
   useAutoLoader(isPending);
 
   const submit = handleSubmit((data) => {
-    const { profileImageUrl, confirmPassword, ...registerData } = data;
+    const { confirmPassword, ...registerData } = data;
     mutate(registerData);
     setUserEmail(data.email);
   });

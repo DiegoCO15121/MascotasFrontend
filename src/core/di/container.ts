@@ -10,6 +10,7 @@ import { createBreedContainer } from "@/infrastructure/breed/container/breedCont
 import { createLocationContainer } from "@/domain/location/container/createLocationContainer";
 import Constants from "expo-constants";
 import { createAdoptionContainer } from "@/infrastructure/adoption/container/adoptionContainer";
+import { createProfileContainer } from "@/infrastructure/profile/container/profileContainer";
 
 const { googleMapsApiKey } = Constants.expoConfig?.extra ?? {};
 
@@ -48,6 +49,11 @@ export const createAppContainer = () => {
     apolloClient,
   });
 
+  const profile = createProfileContainer({
+    apolloClient,
+    httpClient,
+  });
+
   return {
     auth,
     posts,
@@ -55,5 +61,6 @@ export const createAppContainer = () => {
     breeds,
     address,
     adoption,
+    profile,
   };
 };

@@ -7,7 +7,6 @@ export const registerDefaultValues = {
   password: "",
   confirmPassword: "",
   phone: "",
-  profileImageUrl: "",
 
   firstName: "",
   lastName: "",

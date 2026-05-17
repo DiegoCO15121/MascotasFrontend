@@ -1,0 +1,20 @@
+query User($userId: ID!) {
+  user(id: $userId) {
+    id
+    email
+    phone
+    profileImageUrl
+    person {
+      firstName
+      lastName
+    }
+    shelter {
+      name
+      description
+    }
+    location {
+      latitude
+      longitude
+    }
+  }
+}

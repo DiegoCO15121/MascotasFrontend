@@ -1,25 +1,60 @@
 import { InputForm, InputImage } from "@/shared/ui/inputs";
 import { StandarButton, UbicationButton } from "@/shared/ui/buttons";
 import { useMyProfileForm } from "../hooks/useMyProfileForm";
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
+import LocationModal from "@/shared/ui/modal/ui/LocationModal";
+import { useModalStore } from "@/shared/ui/modal/store/modalStore";
+import { useGetAddress } from "@/shared/hooks/useGetAddress";
 
 export default function MyProfileScreen() {
-  const { control, errors } = useMyProfileForm();
+  const {
+    control,
+    profileImageUrlValue,
+    profileImageUrlOnChange,
+    submit,
+    latitude,
+    longitude,
+  } = useMyProfileForm();
+  const { setShowModal } = useModalStore();
+
+  const { data, isLoading } = useGetAddress({
+    lat: latitude,
+    lng: longitude,
+  });
 
   return (
-    <View className="gap-y-10 ">
-      <InputImage onPress={() => {}} />
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ flexGrow: 1 }}
+    >
+      <View className="gap-y-10 my-10 flex-1">
+        <InputImage
+          value={profileImageUrlValue}
+          onPress={profileImageUrlOnChange}
+        />
 
-      <View className="gap-y-3">
-        <InputForm label="Nombre" control={control} name="name" />
-        <InputForm label="Apellidos" control={control} name="lastname" />
-        <InputForm label="email" control={control} name="email" />
-        <InputForm label="Télefono" control={control} name="phone" />
+        <View className="gap-y-3">
+          <InputForm label="Nombre" control={control} name="firstName" />
+          <InputForm label="Apellidos" control={control} name="lastName" />
+          <InputForm label="Email" control={control} name="email" />
+          <InputForm label="Teléfono" control={control} name="phone" />
 
-        <UbicationButton label="Ubicación Actual" currentLocation="New York, Lower Manhattan, ESU" />
+          <UbicationButton
+            onPress={() => setShowModal(true)}
+            isLoading={isLoading}
+            label="Ubicación Actual"
+            currentLocation={data?.address}
+          />
+        </View>
+
+        <StandarButton text="Guardar Cambios" />
+
+        <LocationModal
+          name="location"
+          control={control}
+          title="Confirma tu Ubicación"
+        />
       </View>
-
-      <StandarButton text="Guardar Cambios" />
-    </View>
+    </ScrollView>
   );
 }

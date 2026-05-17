@@ -1,13 +1,13 @@
-import { UserType } from "@/domain/auth/entities";
+import { USER_TYPES } from "@/domain/user/enums/User";
+
 
 export type RegisterFormValuesType = {
-  userType: UserType;
+  userType: USER_TYPES;
 
   email: string;
   password: string;
   confirmPassword: string;
   phone: string;
-  profileImageUrl: string;
 
   firstName: string;
   lastName: string;

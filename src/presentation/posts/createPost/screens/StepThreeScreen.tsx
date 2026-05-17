@@ -12,7 +12,7 @@ import { useMemo } from "react";
 import { useImageField } from "@/shared/hooks";
 import { useCreatePostForm } from "../hooks/useCreatePostForm";
 import { useModalStore } from "@/shared/ui/modal/store/modalStore";
-import LocationModal from "../components/LocationModal";
+import LocationModal from "../../../../shared/ui/modal/ui/LocationModal";
 import { usePostLocation } from "../hooks/usePostLocation";
 import { POST_TYPE } from "@/domain/post/enums";
 
@@ -115,7 +115,12 @@ export default function StepThreeScreen() {
         />
       </View>
 
-      <LocationModal control={control} postType={postType} />
+      <LocationModal
+        name={"location"}
+        control={control}
+        title="Confirma la ubicación de la mascota"
+        isLostMap={postType === POST_TYPE.LOST}
+      />
     </View>
   );
 }

@@ -17,15 +17,9 @@ export default function StepOne() {
     field: { onChange: onChangeUser, value: user },
   } = useController({ control, name: "userType" });
 
-  const {
-    field: { onChange: onChangeImage, value: image },
-  } = useController({ control, name: "profileImageUrl" });
-
-  const { handlePickImage } = useImageField(onChangeImage);
 
   return (
     <View className="gap-y-3 flex-1">
-      <InputImage onPress={handlePickImage} value={image} />
 
       <InputSelect
         data={userTypes}
