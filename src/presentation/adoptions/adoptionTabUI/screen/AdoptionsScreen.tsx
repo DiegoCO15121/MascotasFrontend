@@ -26,7 +26,7 @@ export default function AdoptionsScreen() {
     myReceivedRequest?.pages.flatMap((page) => page.data) ?? [];
 
   return (
-    <View>
+    <View className="py-10">
       <Tabs defaultValue="requests">
         <TabsList>
           <TabsTrigger value="requests">

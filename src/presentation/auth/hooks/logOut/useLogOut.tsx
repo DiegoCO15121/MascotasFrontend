@@ -19,11 +19,11 @@ export const useLogOut = () => {
         description: "Sesión Cerrada Correctamente",
       });
 
-      queryClient.invalidateQueries({ queryKey: ["myAdoptionRequests"] });
-      queryClient.invalidateQueries({
+      queryClient.cancelQueries({ queryKey: ["myAdoptionRequests"] });
+      queryClient.cancelQueries({
         queryKey: ["myReceivedAdoptionRequest"],
       });
-      queryClient.invalidateQueries({ queryKey: ["RequestDetail"] });
+      queryClient.cancelQueries({ queryKey: ["RequestDetail"] });
 
       setAuth(false);
       router.replace("/auth/login");

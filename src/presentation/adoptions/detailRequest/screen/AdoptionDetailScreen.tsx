@@ -1,4 +1,4 @@
-import { View, Text } from "react-native";
+import { View, Text, Image } from "react-native";
 import React, { useEffect, useState } from "react";
 import CarouselComponent from "@/shared/ui/paralax/CarouselComponent";
 import PetHealtComponent from "../components/PetHealtComponent";
@@ -21,6 +21,7 @@ import { getAdoptionUserData } from "../data/getAdoptionUserData";
 import { useGetAddress } from "@/shared/hooks/useGetAddress";
 import { StandarButton } from "@/shared/ui/buttons";
 import { useUpdateAdoptionRequest } from "../hooks/useUpdateAdoptionRequest";
+import NoProfilePicture from "@/shared/ui/icons/NoProfilePicture";
 
 export default function AdoptionDetailScreen() {
   const { requestId } = useLocalSearchParams();
@@ -63,6 +64,10 @@ export default function AdoptionDetailScreen() {
   if (isError) {
     return <Redirect href="/adoption" />;
   }
+
+  const profileImg = isMyRequest
+    ? owner?.profileImageUrl
+    : requester?.profileImageUrl;
 
   if (data)
     return (
@@ -125,18 +130,31 @@ export default function AdoptionDetailScreen() {
           </Text>
 
           <View className="gap-x-5 flex-row items-center">
-            <View className="bg-cyan-700 size-20 rounded-full" />
+            {!profileImg ? (
+              <NoProfilePicture />
+            ) : (
+              <View className="size-20 rounded-full">
+                <Image
+                  source={{ uri: profileImg }}
+                  resizeMode="cover"
+                  className="w-full h-full rounded-full"
+                />
+              </View>
+            )}
 
             <View>
               <Text className="text-slate-700 text-xl font-bold">
                 {isMyRequest ? owner.displayName : requester.displayName}
               </Text>
-              <View className="flex-row gap-x-1">
-                <Text className="text-slate-500">Solicitud enviada:</Text>
-                <Text className="text-slate-500">
-                  {data.createdAt.toLocaleDateString()}
-                </Text>
-              </View>
+
+              {!isMyRequest && (
+                <View className="flex-row gap-x-1">
+                  <Text className="text-slate-500">Solicitud enviada:</Text>
+                  <Text className="text-slate-500">
+                    {data.createdAt.toLocaleDateString()}
+                  </Text>
+                </View>
+              )}
             </View>
           </View>
 

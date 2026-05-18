@@ -12,13 +12,15 @@ export class UpdateProfileUseCase {
   async execute({
     personData,
     userType,
+    newProfileImg = false
   }: {
     personData: UpdateProfileDto;
     userType: USER_TYPES;
+    newProfileImg?: boolean
   }) {
     const { profileImageUrl, ...person } = personData;
 
-    await this.profileImageRepository.uploadProfilePicture(profileImageUrl);
+    if(newProfileImg) await this.profileImageRepository.uploadProfilePicture(profileImageUrl);
 
     if (userType === USER_TYPES.PERSON) {
       await this.profileRepository.updatePersonProfile(person);

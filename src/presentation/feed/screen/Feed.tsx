@@ -54,7 +54,7 @@ export default function Feed() {
     <FlatList
       data={posts}
       keyExtractor={(item) => item.id}
-      contentContainerStyle={{ paddingBottom: 40, gap: 20 }}
+      contentContainerStyle={{ paddingBottom: 30, gap: 20, paddingTop: 30 }}
       ListHeaderComponent={
         <View className="gap-y-6">
           <View className="gap-y-4">

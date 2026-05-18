@@ -67,9 +67,11 @@ export default function DetailPostScreen() {
         <View className="items-center">
           <CarouselComponent
             images={data.petPost.images ?? []}
-            bottomData={formatDaysAgo(
-              data.petPost.lostPost?.lastSeenDate ?? "",
-            )}
+            bottomData={
+              isLostPost
+                ? formatDaysAgo(data.petPost.lostPost?.lastSeenDate ?? "")
+                : undefined
+            }
           />
         </View>
 
@@ -239,7 +241,10 @@ export default function DetailPostScreen() {
               <StandarButton
                 text="Enviar solicitud"
                 onPress={() =>
-                  router.push(`/adoption/request/${id}/stepOneRequest`)
+                  router.push({
+                    pathname: `/adoption/request/[postId]/stepOneRequest`,
+                    params: { postId: data.petPost.id },
+                  })
                 }
                 disabled={!data.canRequestAdoption.canRequest}
               />

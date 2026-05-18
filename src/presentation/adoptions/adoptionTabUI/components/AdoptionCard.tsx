@@ -1,8 +1,10 @@
-import { View, Text, Pressable } from "react-native";
+import { View, Text, Pressable, Image } from "react-native";
 import React from "react";
 import { useRouter } from "expo-router";
 import { AdoptionRequestDataResponseType } from "@/domain/adoption/responses/adoptionRequestsResponses";
 import { REQUEST_STATUS } from "@/domain/adoption/enums";
+import { getAdoptionCardData } from "../utils/getAdoptionCardData";
+import NoProfilePicture from "@/shared/ui/icons/NoProfilePicture";
 
 type AdoptionCardProps = {
   isMyRequest: boolean;
@@ -34,11 +36,15 @@ const styles = {
 export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
   const router = useRouter();
 
-  const userName = data.petPost.user.person
-    ? `${data.petPost.user.person.firstName} ${data.petPost.user.person.lastName}`
-    : `${data.petPost.user.shelter?.name}`;
-
   const currentStyle = styles[data.status];
+
+  const requester = data ? getAdoptionCardData(data, false) : null;
+
+  const owner = data ? getAdoptionCardData(data, true) : null;
+
+  const profileImg = isMyRequest
+    ? owner?.profileImageUrl
+    : requester?.profileImageUrl;
 
   return (
     <Pressable
@@ -53,12 +59,24 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
         className={`flex-row rounded-lg outline-4 outline-dashed bg-white 
               ${currentStyle.outlineCard} items-center gap-x-8 relative py-4 px-4 min-h-20`}
       >
-        <View className="bg-gray-200 size-20 rounded-full" />
+        {!profileImg ? (
+          <NoProfilePicture />
+        ) : (
+          <View className="size-20 rounded-full">
+            <Image
+              source={{ uri: profileImg }}
+              resizeMode="cover"
+              className="w-full h-full rounded-full"
+            />
+          </View>
+        )}
 
         <View className="gap-y-2 flex-1">
           <View className="flex-row">
             <Text>{!isMyRequest ? "Aplicante:" : "Dueño:"} </Text>
-            <Text className="shrink">{userName}</Text>
+            <Text className="shrink">
+              {!isMyRequest ? requester?.displayName : owner?.displayName}
+            </Text>
           </View>
 
           <Text className="shrink">{data.petPost.petName}</Text>

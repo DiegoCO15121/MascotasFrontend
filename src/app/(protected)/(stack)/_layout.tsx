@@ -14,26 +14,6 @@ export default function RootLayout() {
       screenLayout={({ children }) => (
         <GlobalAppLayout>{children}</GlobalAppLayout>
       )}
-    >
-      <Stack.Screen
-        name="notifications"
-        options={{ headerTitle: "Notificaciones" }}
-      />
-      <Stack.Screen
-        name="posts/steps"
-       /*  options={{ headerTitle: "Volver al Inicio" }} */
-      />
-      <Stack.Screen
-        name="posts/detail/[id]"
-        /* options={{ headerTitle: "Volver al Inicio" }} */
-      />
-      <Stack.Screen
-        name="adoption/request"
-        /* options={{ headerTitle: "Volver a la Publicación" }} */
-      />
-      {/* <Stack.Screen
-        name="adoption/detail/[postId]"
-      /> */}
-    </Stack>
+    />
   );
 }

@@ -27,7 +27,7 @@ export type InputFormProps<T extends FieldValues> = {
   required?: string;
   validate?: (value: string) => string | true;
   textArea?: boolean;
-  keyboardType?: KeyboardTypeOptions
+  keyboardType?: KeyboardTypeOptions;
 };
 
 export default function InputForm<T extends FieldValues>({
@@ -39,7 +39,7 @@ export default function InputForm<T extends FieldValues>({
   required,
   validate,
   textArea = false,
-  keyboardType
+  keyboardType,
 }: InputFormProps<T>) {
   const {
     field: { value, onChange },
@@ -105,7 +105,6 @@ export default function InputForm<T extends FieldValues>({
                 placeholder={placeholder}
                 onChangeText={onChange}
                 value={value}
-                className="text-slate-500"
               />
             </Textarea>
           </>

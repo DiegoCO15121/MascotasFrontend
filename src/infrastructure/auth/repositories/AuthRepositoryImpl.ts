@@ -23,7 +23,7 @@ export class AuthRepositoryImpl implements AuthRepository {
         email,
         password,
       });
-
+      
       const response = LoginResponseSchema.safeParse(data);
 
       if (!response.success) {

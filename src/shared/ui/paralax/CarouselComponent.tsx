@@ -1,5 +1,5 @@
 import Carousel from "react-native-reanimated-carousel";
-import { Dimensions, Image, View, StyleSheet, Text } from "react-native";
+import { Dimensions, Image, View, Text } from "react-native";
 import { useState } from "react";
 import { Feather } from "@expo/vector-icons";
 
@@ -13,14 +13,40 @@ type CarouselComponentProps = {
   bottomData?: string;
 };
 
-export default function CarouselComponent({
-  images,
-  bottomData,
-}: CarouselComponentProps) {
+function CarouselSlide({ item, bottomData }: { item: string; bottomData?: string }) {
+  const [hasError, setHasError] = useState(false);
+
+  return (
+    <View className="flex-1 rounded-xl overflow-hidden mx-1 bg-gray-100" style={{ elevation: 4, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.12, shadowRadius: 6 }}>
+      {hasError ? (
+        <View className="flex-1 justify-center items-center gap-2 bg-gray-100">
+          <Feather name="image" size={40} color="#aaa" />
+          <Text className="text-sm text-gray-400 font-medium">Imagen no disponible</Text>
+        </View>
+      ) : (
+        <Image
+          source={{ uri: item }}
+          className="w-full h-full"
+          resizeMode="cover"
+          onError={() => setHasError(true)}
+        />
+      )}
+
+      {bottomData && (
+        <View className="absolute bottom-5 right-5 flex-row items-center gap-1">
+          <Feather name="clock" size={12} color="rgba(255,255,255,0.9)" />
+          <Text className="text-white/90 text-sm font-medium">{bottomData}</Text>
+        </View>
+      )}
+    </View>
+  );
+}
+
+export default function CarouselComponent({ images, bottomData }: CarouselComponentProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <View style={styles.container}>
+    <View className="items-center">
       <Carousel
         width={CAROUSEL_WIDTH}
         height={300}
@@ -28,31 +54,16 @@ export default function CarouselComponent({
         loop={false}
         onSnapToItem={(index) => setActiveIndex(index)}
         renderItem={({ item }) => (
-          <View style={styles.slide}>
-            <Image
-              source={{ uri: item }}
-              style={styles.image}
-              resizeMode="cover"
-            />
-
-            {bottomData && (
-              <View className="absolute bottom-5 right-5 flex-row items-center gap-1">
-                <Feather name="clock" size={12} color="rgba(255,255,255,0.9)" />
-                <Text className="text-white/90 text-md font-medium">
-                  {bottomData}
-                </Text>
-              </View>
-            )}
-          </View>
+          <CarouselSlide item={item} bottomData={bottomData} />
         )}
       />
 
       {images.length > 1 && (
-        <View style={styles.dotsContainer}>
+        <View className="flex-row justify-center items-center mt-2.5 gap-1.5">
           {images.map((_, index) => (
             <View
               key={index}
-              style={[styles.dot, index === activeIndex && styles.dotActive]}
+              className={`h-1.5 rounded-full ${index === activeIndex ? "w-4.5 bg-gray-800" : "w-1.5 bg-gray-300"}`}
             />
           ))}
         </View>
@@ -60,42 +71,3 @@ export default function CarouselComponent({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-  },
-  slide: {
-    flex: 1,
-    borderRadius: 12,
-    overflow: "hidden",
-    marginHorizontal: 4,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 6,
-    elevation: 4,
-    backgroundColor: "#f0f0f0",
-  },
-  image: {
-    width: "100%",
-    height: "100%",
-  },
-  dotsContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: 10,
-    gap: 6,
-  },
-  dot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: "#ccc",
-  },
-  dotActive: {
-    width: 18,
-    backgroundColor: "#333",
-  },
-});

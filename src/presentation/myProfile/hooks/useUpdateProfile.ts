@@ -12,13 +12,16 @@ export const useUpdateProfile = () => {
     mutationFn: async ({
       data,
       userType,
+      newProfileImg
     }: {
       data: UpdateProfileDto;
       userType: USER_TYPES;
+      newProfileImg?: boolean
     }) =>
       profile.updateProfileUseCase.execute({
         userType,
         personData: data,
+        newProfileImg
       }),
 
     onSuccess: () => {
