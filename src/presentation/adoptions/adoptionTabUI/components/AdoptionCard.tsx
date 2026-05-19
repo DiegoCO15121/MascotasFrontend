@@ -17,22 +17,22 @@ const statusConfig = {
   [REQUEST_STATUS.APPROVED]: {
     badge: "bg-emerald-100 text-emerald-700",
     dot: "bg-emerald-400",
-    outline: "border-emerald-300",
+    outline: "outline-emerald-300",
   },
   [REQUEST_STATUS.REJECTED]: {
     badge: "bg-red-100 text-red-600",
     dot: "bg-red-400",
-    outline: "border-red-300",
+    outline: "outline-red-300",
   },
   [REQUEST_STATUS.PENDING]: {
     badge: "bg-amber-100 text-amber-700",
     dot: "bg-amber-400",
-    outline: "border-amber-300",
+    outline: "outline-amber-300",
   },
   [REQUEST_STATUS.CANCELLED]: {
     badge: "bg-slate-100 text-slate-500",
     dot: "bg-slate-300",
-    outline: "border-slate-200",
+    outline: "outline-slate-200",
   },
 };
 
@@ -93,7 +93,6 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
           </View>
         </View>
 
-        {/* Status badge */}
         <View
           className={`flex-row items-center gap-x-1.5 px-2.5 py-1.5 rounded-xl ${config.badge}`}
         >

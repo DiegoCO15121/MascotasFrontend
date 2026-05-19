@@ -1,13 +1,13 @@
 import { InputForm, InputSelect } from "@/shared/ui/inputs";
 import { ArrowButton } from "@/shared/ui/buttons";
 import { CreatePostFormValuesType } from "../form/createPost.types";
-import { petSex, petSpecie, postTypes } from "../data/createPost.data";
+import { petSex, petSpecie, postTypes } from "../../shared/data/postData";
 import { useRouter } from "expo-router";
 import { useController, useFormContext } from "react-hook-form";
 import { ScrollView, Text, View } from "react-native";
 import { POST_TYPE } from "@/domain/post/enums";
 import InputDateTime from "@/shared/ui/inputs/InputDateTime";
-import { validateYear } from "../form/createPost.rules";
+import { validateYear } from "../../shared/form/post.rules";
 
 export default function StepOneScreen() {
   const { trigger, control } = useFormContext<CreatePostFormValuesType>();

@@ -3,18 +3,22 @@ import { useGetAddress } from "@/shared/hooks/useGetAddress";
 import { useController, type Control } from "react-hook-form";
 import { CreatePostFormValuesType } from "../form/createPost.types";
 import { useEffect } from "react";
+import { UpdatePostFormValuesType } from "../../editPost/form/updatePost.type";
 
 export const usePostLocation = ({
   control,
 }: {
-  control: Control<CreatePostFormValuesType>;
+  control: Control<CreatePostFormValuesType | UpdatePostFormValuesType | any>;
 }) => {
   const { location } = useCurrentLocation();
 
   const {
     field: { onChange, value },
     fieldState: { isDirty },
-  } = useController<CreatePostFormValuesType, "location">({
+  } = useController<
+    CreatePostFormValuesType | UpdatePostFormValuesType | any,
+    "location"
+  >({
     control,
     name: "location",
   });

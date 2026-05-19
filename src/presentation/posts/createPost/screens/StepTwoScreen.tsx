@@ -1,7 +1,7 @@
 import { InputGroupRadios, InputForm, InputSelect } from "@/shared/ui/inputs/";
 import { ArrowButton } from "@/shared/ui/buttons";
 import { CreatePostFormValuesType } from "../form/createPost.types";
-import { petSize, petSterilized, petVaccinated } from "../data/createPost.data";
+import { petSize, petSterilized, petVaccinated } from "../../shared/data/postData";
 import { useRouter } from "expo-router";
 import { useController, useFormContext } from "react-hook-form";
 import { Text, View } from "react-native";

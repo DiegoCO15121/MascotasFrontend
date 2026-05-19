@@ -22,14 +22,14 @@ export default function SummaryCard({
   const router = useRouter();
   const isAdoption = data.postType === POST_TYPE.ADOPTION;
 
-  const route = isMyPost ? "/posts/myPost/[id]" : "/posts/detail/[id]";
+  const route = isMyPost ? "/posts/edit/[postId]" : "/posts/detail/[postId]";
 
   return (
     <Pressable
       onPress={() =>
         router.push({
           pathname: route,
-          params: { id: data.id },
+          params: { postId: data.id },
         })
       }
       android_ripple={{ color: "rgba(0,0,0,0.06)" }}
@@ -130,7 +130,15 @@ export default function SummaryCard({
 
           {isMyPost ? (
             <View className="flex-row justify-between items-center gap-x-3">
-              <ActionButton action="edit" />
+              <ActionButton
+                action="edit"
+                onPress={() =>
+                  router.push({
+                    pathname: "/posts/edit/[postId]",
+                    params: { postId: data.id },
+                  })
+                }
+              />
               <ActionButton
                 action="delete"
                 onPress={() => handleAction && handleAction(data.id)}

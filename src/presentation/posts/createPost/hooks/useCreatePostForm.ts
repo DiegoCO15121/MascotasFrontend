@@ -2,10 +2,10 @@ import { CreatePostFormValuesType } from "../form/createPost.types";
 import { useCreatePost } from "./useCreatePost";
 import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 import { useController, useFormContext } from "react-hook-form";
-import { validateImages } from "../form/createPost.rules";
 import { POST_TYPE } from "@/domain/post/enums";
 import { formatDate } from "@/presentation/posts/createPost/lib/formatDate";
 import { formatTime } from "@/presentation/posts/createPost/lib/formatTime";
+import { validateImages } from "../../shared/form/post.rules";
 
 export const useCreatePostForm = () => {
   const { handleSubmit, trigger, control, reset } =
