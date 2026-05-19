@@ -28,6 +28,7 @@ export class ProfileRepositoryImpl implements ProfileRepository {
       UserQueryVariables
     >({
       query: UserDocument,
+      fetchPolicy: "no-cache",
       variables: {
         userId,
       },
@@ -46,6 +47,7 @@ export class ProfileRepositoryImpl implements ProfileRepository {
       UserQueryVariables
     >({
       query: UserDocument,
+      fetchPolicy: "no-cache",
       variables: {
         userId,
       },

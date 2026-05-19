@@ -5,46 +5,47 @@ import { AdoptionRequestDataResponseType } from "@/domain/adoption/responses/ado
 import { REQUEST_STATUS } from "@/domain/adoption/enums";
 import { getAdoptionCardData } from "../utils/getAdoptionCardData";
 import NoProfilePicture from "@/shared/ui/icons/NoProfilePicture";
+import { translateAdoptionStatus } from "@/shared/lib/translateAdoptionStatus";
+import { FontAwesome } from "@expo/vector-icons";
 
 type AdoptionCardProps = {
   isMyRequest: boolean;
   data: AdoptionRequestDataResponseType;
 };
 
-const styles = {
+const statusConfig = {
   [REQUEST_STATUS.APPROVED]: {
-    statusStyle: "bg-green-200 text-green-800",
-    outlineCard: "outline-green-400",
+    badge: "bg-emerald-100 text-emerald-700",
+    dot: "bg-emerald-400",
+    outline: "border-emerald-300",
   },
-
   [REQUEST_STATUS.REJECTED]: {
-    statusStyle: "bg-red-200 text-red-800",
-    outlineCard: "outline-red-400",
+    badge: "bg-red-100 text-red-600",
+    dot: "bg-red-400",
+    outline: "border-red-300",
   },
-
   [REQUEST_STATUS.PENDING]: {
-    statusStyle: "bg-orange-200 text-orange-800",
-    outlineCard: "outline-orange-300",
+    badge: "bg-amber-100 text-amber-700",
+    dot: "bg-amber-400",
+    outline: "border-amber-300",
   },
-
   [REQUEST_STATUS.CANCELLED]: {
-    statusStyle: "bg-gray-200 text-gray-800",
-    outlineCard: "outline-gray-400",
+    badge: "bg-slate-100 text-slate-500",
+    dot: "bg-slate-300",
+    outline: "border-slate-200",
   },
 };
 
 export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
   const router = useRouter();
-
-  const currentStyle = styles[data.status];
-
+  const config = statusConfig[data.status];
   const requester = data ? getAdoptionCardData(data, false) : null;
-
   const owner = data ? getAdoptionCardData(data, true) : null;
-
   const profileImg = isMyRequest
     ? owner?.profileImageUrl
     : requester?.profileImageUrl;
+  const displayName = isMyRequest ? owner?.displayName : requester?.displayName;
+  const label = isMyRequest ? "Dueño" : "Aplicante";
 
   return (
     <Pressable
@@ -54,40 +55,53 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
           params: { requestId: data.id },
         })
       }
+      className="active:opacity-75"
     >
       <View
-        className={`flex-row rounded-lg outline-4 outline-dashed bg-white 
-              ${currentStyle.outlineCard} items-center gap-x-8 relative py-4 px-4 min-h-20`}
+        className={`flex-row bg-white rounded-2xl outline-3 outline-dashed ${config.outline} 
+    items-center px-4 py-4 gap-x-4 shadow-sm shadow-slate-200`}
       >
-        {!profileImg ? (
-          <NoProfilePicture />
-        ) : (
-          <View className="size-20 rounded-full">
+        <View className="size-17 rounded-full overflow-hidden bg-slate-100 shrink-0">
+          {profileImg ? (
             <Image
               source={{ uri: profileImg }}
               resizeMode="cover"
-              className="w-full h-full rounded-full"
+              className="w-full h-full"
             />
-          </View>
-        )}
-
-        <View className="gap-y-2 flex-1">
-          <View className="flex-row">
-            <Text>{!isMyRequest ? "Aplicante:" : "Dueño:"} </Text>
-            <Text className="shrink">
-              {!isMyRequest ? requester?.displayName : owner?.displayName}
-            </Text>
-          </View>
-
-          <Text className="shrink">{data.petPost.petName}</Text>
+          ) : (
+            <View className="w-full h-full items-center justify-center">
+              <NoProfilePicture />
+            </View>
+          )}
         </View>
 
-        <Text
-          className={`${currentStyle.statusStyle} absolute right-3 
-            bottom-3 font-semibold capitalize rounded-lg py-1 px-2`}
+        <View className="flex-1 gap-y-1">
+          <Text className="text-md text-slate-400 font-semibold uppercase tracking-widest">
+            {label}
+          </Text>
+          <Text
+            className="text-slate-800 font-semibold text-md leading-tight"
+            numberOfLines={1}
+          >
+            {displayName}
+          </Text>
+          <View className="flex-row items-center gap-x-1 mt-0.5">
+            <FontAwesome name="paw" size={12} color="#62748e" />
+            <Text className="text-md text-slate-500" numberOfLines={1}>
+              {data.petPost.petName}
+            </Text>
+          </View>
+        </View>
+
+        {/* Status badge */}
+        <View
+          className={`flex-row items-center gap-x-1.5 px-2.5 py-1.5 rounded-xl ${config.badge}`}
         >
-          {data.status}
-        </Text>
+          <View className={`size-2 rounded-full ${config.dot}`} />
+          <Text className="text-md font-semibold capitalize text-slate-700">
+            {translateAdoptionStatus(data.status)}
+          </Text>
+        </View>
       </View>
     </Pressable>
   );

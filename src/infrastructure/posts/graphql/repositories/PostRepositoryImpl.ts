@@ -46,6 +46,7 @@ export class PostRepositoryImpl implements PostRepository {
     postType,
     limit,
     cursor,
+    userId,
   }: GetPostsArgs): Promise<GetPostsResponse> {
     const postTypeMapped: PostType | undefined = mapPostType(
       postType as POST_TYPE,
@@ -60,6 +61,7 @@ export class PostRepositoryImpl implements PostRepository {
             postType: postTypeMapped,
             limit,
             cursor,
+            userId,
           },
         },
       );
@@ -147,8 +149,7 @@ export class PostRepositoryImpl implements PostRepository {
 
       return responseMapped;
     } catch (error: any) {
-      console.log(JSON.stringify(error, null, 2));
-      throw new Error(error);
+      throw new Error(JSON.stringify(error, null, 2));
     }
   }
 
@@ -198,7 +199,7 @@ export class PostRepositoryImpl implements PostRepository {
     }
   }
 
-  async deletePost(id: string): Promise<DeletePostResponse> {
+  async deletePost(id: string): Promise<void> {
     try {
       const response = await this.client.mutate<
         RemovePostMutation,
@@ -211,8 +212,6 @@ export class PostRepositoryImpl implements PostRepository {
       });
 
       if (!response.data) throw new Error("Error de respuesta");
-
-      return response.data.removePost;
     } catch (error: any) {
       throw new Error(error);
     }

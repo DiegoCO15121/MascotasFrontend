@@ -40,7 +40,7 @@ export default function AdoptionDetailScreen() {
 
   const owner = data ? getAdoptionUserData(data, true) : null;
 
-  const coordinates = !isMyRequest ? requester?.location : owner?.location;
+  const coordinates = isMyRequest ? owner?.location : requester?.location;
 
   const { data: addressData } = useGetAddress({
     lat: coordinates?.latitude ?? 0,
@@ -49,7 +49,7 @@ export default function AdoptionDetailScreen() {
 
   const { mutate } = useUpdateAdoptionRequest();
 
-  const [currentStatus, setCurrentStatus] = useState<REQUEST_STATUS>();
+  const [currentStatus, setCurrentStatus] = useState<REQUEST_STATUS>(REQUEST_STATUS.PENDING);
 
   useEffect(() => {
     if (data?.status) {
@@ -170,7 +170,7 @@ export default function AdoptionDetailScreen() {
               iconName="phone"
             />
             <UserInformationCard
-              label="Dirección"
+              label="Dirección (mascota)"
               value={addressData?.address ?? "Ubicación desconocida"}
               iconName="location-history"
             />
@@ -214,7 +214,7 @@ export default function AdoptionDetailScreen() {
         <View className="gap-y-3">
           <StatusButton
             readOnly={isMyRequest}
-            initialStatus={currentStatus ?? REQUEST_STATUS.PENDING}
+            initialStatus={currentStatus}
             onChange={setCurrentStatus}
           />
           {isMyRequest || (
@@ -223,7 +223,7 @@ export default function AdoptionDetailScreen() {
               onPress={() =>
                 mutate({
                   requestId: requestId as string,
-                  status: currentStatus ?? REQUEST_STATUS.PENDING,
+                  status: currentStatus!,
                 })
               }
             />

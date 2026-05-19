@@ -32,9 +32,9 @@ export default function _layout() {
       />
 
       <Tabs.Screen
-        name="posts/index"
+        name="myPosts/index"
         options={{
-          title: "Posts",
+          title: "Mis Posts",
           tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons size={28} name="post" color={color} />
           ),

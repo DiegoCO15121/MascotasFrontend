@@ -3,9 +3,8 @@ import { GetPostsArgs } from "../dto/getPostArgs";
 import { UpdatePostData } from "../dto/updatePostData";
 import { Post } from "../entities/Post";
 import {
-  DeletePostResponse,
   GetPostByIdResponse,
-  GetPostsResponse,
+  GetPostsResponse
 } from "../responses/postResponse";
 
 export interface PostRepository {
@@ -17,5 +16,5 @@ export interface PostRepository {
 
   getPostById(id: string): Promise<GetPostByIdResponse>;
 
-  deletePost(id: string): Promise<DeletePostResponse>;
+  deletePost(id: string): Promise<void>;
 }

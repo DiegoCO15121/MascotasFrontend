@@ -1,5 +1,5 @@
-query Posts($postType: PostType, $cursor: String, $limit: Int) {
-  posts(postType: $postType, cursor: $cursor, limit: $limit) {
+query Posts($postType: PostType, $cursor: String, $limit: Int, $userId: ID) {
+  posts(postType: $postType, cursor: $cursor, limit: $limit, userId: $userId) {
     hasNextPage
     cursor
     data {

@@ -1,5 +1,4 @@
 import { REQUEST_STATUS } from "@/domain/adoption/enums";
-import { useState } from "react";
 import { View } from "react-native";
 import { STATUS_CONFIG, STATUS_TEXT_COLOR } from "../data/buttonData";
 import { translateAdoptionStatus } from "@/shared/lib/translateAdoptionStatus";
@@ -28,8 +27,6 @@ export default function StatusButton({
   readOnly = false,
   onChange,
 }: StatusButtonProps) {
-
-
   const config = STATUS_CONFIG[initialStatus];
 
   const isReadOnly = readOnly || config.transitions.length === 0;
@@ -51,17 +48,13 @@ export default function StatusButton({
           className={`flex-row justify-center items-center gap-x-2 rounded-full px-4 py-2 ${config.badge}`}
         >
           <Text
-            className={`text-lg font-semibold uppercase text-center ${STATUS_TEXT_COLOR[initialStatus]}`}
+            className={`text-lg font-semibold capitalize text-center ${STATUS_TEXT_COLOR[initialStatus]}`}
           >
             {config.label}
           </Text>
         </View>
       ) : (
-        <Select
-          defaultValue={initialStatus}
-          initialLabel={config.label}
-          onValueChange={handleChange}
-        >
+        <Select selectedValue={initialStatus} onValueChange={handleChange}>
           <SelectTrigger
             variant="outline"
             size="md"
@@ -70,7 +63,7 @@ export default function StatusButton({
             <View className="flex-row items-center gap-x-2">
               <SelectInput
                 className={`text-lg font-semibold ${STATUS_TEXT_COLOR[initialStatus]}`}
-                placeholder={config.label}
+                value={config.label}
               />
             </View>
             <Entypo name="chevron-down" size={18} color={config.iconColor} />

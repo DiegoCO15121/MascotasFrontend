@@ -15,7 +15,7 @@ export const STATUS_CONFIG: Record<REQUEST_STATUS, StatusConfig > = {
   },
   APPROVED: {
     label: "Aprobado",
-    badge: "bg-green-200 border border-green-800",
+    badge: "bg-emerald-200 border border-emerald-800",
     iconColor: "#10b981",
     transitions: ["CANCELLED"],
   },  

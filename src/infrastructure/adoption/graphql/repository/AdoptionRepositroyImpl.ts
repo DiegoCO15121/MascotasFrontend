@@ -86,6 +86,7 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
       AdoptionRequestsQueryVariables
     >({
       query: AdoptionRequestsDocument,
+      fetchPolicy: "no-cache",
       variables: {
         limit,
         cursor,
@@ -113,6 +114,7 @@ export class AdoptionRepositoryImpl implements AdoptionRepository {
       AdoptionRequestsQueryVariables
     >({
       query: AdoptionRequestsDocument,
+      fetchPolicy: "no-cache",
       variables: {
         limit,
         cursor,

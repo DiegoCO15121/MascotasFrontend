@@ -1,4 +1,3 @@
-import { Post } from "@/domain/post";
 import { POST_TYPE } from "@/domain/post/enums";
 import { useRouter } from "expo-router";
 import React from "react";
@@ -7,20 +6,29 @@ import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
 import { formatBreedSpecie } from "@/shared/lib/formatBreedSpecie";
+import ActionButton from "../buttons/ActionButton";
 
 type SummaryCardProps = {
   data: PostWithUser;
+  isMyPost?: boolean;
+  handleAction?: (postId: string) => void;
 };
 
-export default function SummaryCard({ data }: SummaryCardProps) {
+export default function SummaryCard({
+  data,
+  isMyPost = false,
+  handleAction,
+}: SummaryCardProps) {
   const router = useRouter();
   const isAdoption = data.postType === POST_TYPE.ADOPTION;
+
+  const route = isMyPost ? "/posts/myPost/[id]" : "/posts/detail/[id]";
 
   return (
     <Pressable
       onPress={() =>
         router.push({
-          pathname: "/posts/detail/[id]",
+          pathname: route,
           params: { id: data.id },
         })
       }
@@ -120,19 +128,29 @@ export default function SummaryCard({ data }: SummaryCardProps) {
               </Text>
             </View> */}
 
-          <Pressable
-            className={`px-4 py-1.5 rounded-full w-full ${
-              isAdoption ? "bg-primary-color" : "bg-red-100"
-            }`}
-          >
-            <Text
-              className={`text-lg font-semibold text-center ${
-                isAdoption ? "text-cyan-700" : "text-red-700"
+          {isMyPost ? (
+            <View className="flex-row justify-between items-center gap-x-3">
+              <ActionButton action="edit" />
+              <ActionButton
+                action="delete"
+                onPress={() => handleAction && handleAction(data.id)}
+              />
+            </View>
+          ) : (
+            <Pressable
+              className={`px-4 py-1.5 rounded-full w-full ${
+                isAdoption ? "bg-primary-color" : "bg-red-100"
               }`}
             >
-              {isAdoption ? "Adóptame" : "Ver detalles"}
-            </Text>
-          </Pressable>
+              <Text
+                className={`text-lg font-semibold text-center ${
+                  isAdoption ? "text-cyan-700" : "text-red-700"
+                }`}
+              >
+                {isAdoption ? "Adóptame" : "Ver detalles"}
+              </Text>
+            </Pressable>
+          )}
         </View>
       </View>
     </Pressable>
