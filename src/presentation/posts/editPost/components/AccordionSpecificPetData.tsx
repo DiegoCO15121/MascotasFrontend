@@ -20,22 +20,14 @@ import BreedSearchInput from "../../breed/components/BreedSearchInput";
 import PopoverVaccines from "../../createPost/components/PopoverVaccines";
 import { useGetBreeds } from "../../breed/hooks/useGetBreeds";
 import { BREED_SPECIE } from "@/domain/breed/enum";
+import { useWatch } from "react-hook-form";
 
 export default function AccordionSpecificPetData() {
-  const {
-    onChangeSize,
-    valueSize,
-    onChangeSterilized,
-    sterilizedValue,
-    onChangeVaccinated,
-    vaccinatedValue,
-    control,
-    data,
-    getValues,
-  } = useUpdatePostForm();
+  const { size, sterilized, vaccinated, control, data } =
+    useUpdatePostForm();
 
   const [search, setSearch] = useState("");
-  const specie = getValues("specie");
+  const specie = useWatch({ control, name: "specie" });
 
   const handleSearch = (q: string) => {
     setSearch(q.toLowerCase());
@@ -76,8 +68,8 @@ export default function AccordionSpecificPetData() {
           <InputSelect
             data={petSize}
             label="Tamaño de la mascota"
-            value={valueSize}
-            onChange={onChangeSize}
+            value={size.value}
+            onChange={size.onChange}
           />
 
           <BreedSearchInput
@@ -100,16 +92,16 @@ export default function AccordionSpecificPetData() {
           <InputGroupRadios
             data={petSterilized}
             label="¿La mascota esta esterilizada?"
-            defaultValue={sterilizedValue}
-            onChange={onChangeSterilized}
+            defaultValue={sterilized.value}
+            onChange={sterilized.onChange}
           />
 
           <View className="relative">
             <InputGroupRadios
               data={petVaccinated}
               label="¿La mascota esta vacunada?"
-              defaultValue={vaccinatedValue}
-              onChange={onChangeVaccinated}
+              defaultValue={vaccinated.value}
+              onChange={vaccinated.onChange}
             />
 
             <View className="absolute top-0 -translate-x-22 right-0">

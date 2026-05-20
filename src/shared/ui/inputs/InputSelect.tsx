@@ -29,7 +29,7 @@ export default function InputSelect({
   const intialLabel = data.find((d) => d.value === value)?.label;
 
   return (
-    <View className="gap-y-2">
+    <View className="gap-y-2 ">
       <Text className="text-slate-500 font-bold">{label}</Text>
       <Select
         defaultValue={value}

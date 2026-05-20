@@ -12,7 +12,7 @@ import AntDesign from "@expo/vector-icons/AntDesign";
 import { StandarButton } from "@/shared/ui/buttons";
 
 export default function EditPostScreen() {
-  const { data } = useUpdatePostForm();
+  const { data, submit } = useUpdatePostForm();
   const isLostPost = data?.petPost.postType === POST_TYPE.LOST;
 
   return (
@@ -58,7 +58,7 @@ export default function EditPostScreen() {
         </Accordion>
       </View>
 
-      <StandarButton text="Guardar Cambios" />
+      <StandarButton text="Guardar Cambios" onPress={submit} />
     </View>
   );
 }

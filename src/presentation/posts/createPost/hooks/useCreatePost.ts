@@ -25,7 +25,7 @@ export const useCreatePost = () => {
         duration: 5000,
       });
 
-      router.replace("/(protected)/(tabs)/home");
+      router.replace("/home");
     },
 
     onError: (error) => {

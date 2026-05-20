@@ -5,12 +5,12 @@ import { PostRepository } from "@/domain/post/repositories/PostRepository";
 export class UpdatePostUseCase {
   constructor(private postRepository: PostRepository) {}
 
-  async execute(data: UpdatePostData, postId: string): Promise<Post> {
+  async execute({data, postId}:{data: UpdatePostData, postId: string}): Promise<Post> {
     if (!postId) {
       throw new Error("PostId no válido");
     }
 
-    const post = await this.postRepository.updatePost(postId, data);
+    const post = await this.postRepository.updatePost({ postId, data });
 
     return post;
   }

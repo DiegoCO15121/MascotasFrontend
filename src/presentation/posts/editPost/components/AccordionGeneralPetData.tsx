@@ -11,24 +11,20 @@ import { FontAwesome6 } from "@expo/vector-icons";
 import { InputForm, InputSelect } from "@/shared/ui/inputs";
 import { POST_TYPE } from "@/domain/post/enums";
 import { useUpdatePostForm } from "../hooks/useUpdatePostForm";
-import { petSex, petSpecie, postTypes } from "../../shared/data/postData";
+import { petSex, petSpecie } from "../../shared/data/postData";
 import { validateYear } from "../../shared/form/post.rules";
 import InputDateTime from "@/shared/ui/inputs/InputDateTime";
-import { View } from "react-native";
+import { Text, View } from "react-native";
+import { translatePostType } from "@/shared/lib/translatePostType";
 
 export default function AccordionGeneralPetData() {
-  const {
-    postTypeOnChange,
-    postTypeValue,
-    specieValue,
-    specieOnChange,
-    control,
-    sexValue,
-    sexOnchange,
-  } = useUpdatePostForm();
+  const { specie, control, sex, data } = useUpdatePostForm();
   return (
-    <AccordionItem value="b" className="bg-amber-500/20 p-3 pr-10 rounded-xl">
-      <AccordionHeader className="flex-row">
+    <AccordionItem
+      value="b"
+      className="bg-amber-500/20 p-3 pr-10 rounded-xl w-full"
+    >
+      <AccordionHeader>
         <AccordionTrigger>
           {({ isExpanded }: { isExpanded: boolean }) => {
             return (
@@ -49,17 +45,32 @@ export default function AccordionGeneralPetData() {
       </AccordionHeader>
       <AccordionContent className="p-3 gap-y-7">
         <View className="gap-y-3">
-          <InputSelect
+          {/*   <InputSelect
             data={postTypes}
-            onChange={postTypeOnChange}
+            onChange={postType.onChange}
             label="Tipo de publicación"
-            value={postTypeValue}
-          />
+            value={postType.value}
+          /> */}
+
+          <View className="gap-x-1">
+            <Text className="text-slate-700 font-bold text-md">
+              Tipo de post:
+            </Text>
+            <Text
+              className={`font-bold text-md ${
+                data?.petPost.postType === POST_TYPE.ADOPTION
+                  ? "text-primary-color"
+                  : "text-red-600"
+              }`}
+            >
+              {translatePostType(data?.petPost.postType!)}
+            </Text>
+          </View>
 
           <InputSelect
             label="Tipo de Mascota"
-            onChange={specieOnChange}
-            value={specieValue}
+            onChange={specie.onChange}
+            value={specie.value}
             data={petSpecie}
           />
 
@@ -84,11 +95,11 @@ export default function AccordionGeneralPetData() {
           <InputSelect
             data={petSex}
             label="Sexo"
-            onChange={sexOnchange}
-            value={sexValue}
+            onChange={sex.onChange}
+            value={sex.value}
           />
 
-          {postTypeValue === POST_TYPE.LOST && (
+          {data?.petPost.postType === POST_TYPE.LOST && (
             <>
               <InputDateTime
                 name="lastSeenDate"

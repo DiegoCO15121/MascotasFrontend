@@ -39,7 +39,7 @@ export const useCreatePostForm = () => {
       reward,
       additionalInfo,
       ...postData
-    } = data;
+    } = data; 
 
     const postDataMapped = {
       ...postData,

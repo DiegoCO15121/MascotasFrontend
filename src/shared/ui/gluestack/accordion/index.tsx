@@ -16,7 +16,7 @@ import { accordionAnimationConfig } from './animation-config';
 /** Styles */
 
 const accordionStyle = tva({
-  base: 'w-full',
+  base: 'w-full justify-center',
 });
 
 const accordionItemStyle = tva({
@@ -32,7 +32,7 @@ const accordionIconStyle = tva({
 });
 
 const accordionContentTextStyle = tva({
-  base: 'text-foreground text-sm font-normal',
+  base: 'text-foreground text-sm font-normal ',
 });
 
 const accordionHeaderStyle = tva({

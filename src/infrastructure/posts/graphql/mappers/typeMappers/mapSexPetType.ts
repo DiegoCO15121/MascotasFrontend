@@ -8,7 +8,16 @@ export const mapPetSexType = (type: PET_SEX): PetSex => {
 
     case PET_SEX.FEMALE:
       return PetSex.Female;
+
     default:
-      throw new Error("Invalid post type");
+      throw new Error(`Invalid pet sex: ${type}`);
   }
+};
+
+export const mapPetSexTypeOptional = (
+  type?: PET_SEX
+): PetSex | undefined => {
+  if (!type) return undefined;
+
+  return mapPetSexType(type);
 };

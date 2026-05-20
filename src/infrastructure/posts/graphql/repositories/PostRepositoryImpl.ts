@@ -26,8 +26,10 @@ import {
 import { CreatePostData } from "@/domain/post/dto/createPostData";
 import {
   mapPetSexType,
+  mapPetSexTypeOptional,
   mapPostType,
   mapSizeType,
+  mapSizeTypeOptional,
 } from "../mappers/typeMappers";
 import {
   getPostByIdMapper,
@@ -153,19 +155,16 @@ export class PostRepositoryImpl implements PostRepository {
     }
   }
 
-  async updatePost(postId: string, data: UpdatePostData): Promise<Post> {
-    const {
-      petName,
-      yearOfBirth,
-      sex,
-      breedId,
-      location,
-      size,
-      description,
-      color,
-      isSterilized,
-      isVaccinated,
-    } = data;
+  async updatePost({
+    postId,
+    data,
+  }: {
+    postId: string;
+    data: UpdatePostData;
+  }): Promise<Post> {
+    console.log(postId)
+    console.log(data)
+    const { sex, size, postType ,...rest } = data;
     try {
       const response = await this.client.mutate<
         UpdatePostMutation,
@@ -175,16 +174,11 @@ export class PostRepositoryImpl implements PostRepository {
         variables: {
           updatePostId: postId,
           updatePostInput: {
-            petName,
-            yearOfBirth,
-            sex: mapPetSexType(sex),
-            breedId,
-            location,
-            color,
-            isSterilized,
-            isVaccinated,
-            size: mapSizeType(size),
-            description,
+
+            ...rest,
+            sex: mapPetSexTypeOptional(sex),
+            postType: mapPostType(postType),
+            size: mapSizeTypeOptional(size),
           },
         },
       });
@@ -195,6 +189,7 @@ export class PostRepositoryImpl implements PostRepository {
 
       return responseMapped;
     } catch (error: any) {
+      console.log(JSON.stringify(error));
       throw new Error(error);
     }
   }
@@ -213,6 +208,7 @@ export class PostRepositoryImpl implements PostRepository {
 
       if (!response.data) throw new Error("Error de respuesta");
     } catch (error: any) {
+
       throw new Error(error);
     }
   }

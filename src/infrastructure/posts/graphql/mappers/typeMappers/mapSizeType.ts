@@ -14,7 +14,16 @@ export const mapSizeType = (type: PET_SIZE): PetSize => {
 
     case PET_SIZE.EXTRA_LARGE:
       return PetSize.ExtraLarge;
+
     default:
-      throw new Error("Invalid post type");
+      throw new Error(`Invalid pet size: ${type}`);
   }
+};
+
+export const mapSizeTypeOptional = (
+  type?: PET_SIZE
+): PetSize | undefined => {
+  if (!type) return undefined;
+
+  return mapSizeType(type);
 };

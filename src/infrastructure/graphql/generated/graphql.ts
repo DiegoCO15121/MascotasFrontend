@@ -88,12 +88,6 @@ export type CommentResponse = {
   userName: Scalars['String']['output'];
 };
 
-export type CommentsResponse = {
-  __typename?: 'CommentsResponse';
-  comments: Array<CommentResponse>;
-  total: Scalars['Int']['output'];
-};
-
 export type CreateAdoptionRequestInput = {
   acceptsFollowUpVisits: Scalars['Boolean']['input'];
   allergyDetails?: InputMaybe<Scalars['String']['input']>;
@@ -237,6 +231,13 @@ export type PaginatedAdoptionRequests = {
   hasNextPage: Scalars['Boolean']['output'];
 };
 
+export type PaginatedComments = {
+  __typename?: 'PaginatedComments';
+  cursor?: Maybe<Scalars['String']['output']>;
+  data: Array<CommentResponse>;
+  hasNextPage: Scalars['Boolean']['output'];
+};
+
 export type PaginatedPosts = {
   __typename?: 'PaginatedPosts';
   cursor?: Maybe<Scalars['String']['output']>;
@@ -321,8 +322,7 @@ export type Query = {
   adoptionRequest: AdoptionRequest;
   adoptionRequests: PaginatedAdoptionRequests;
   breeds: BreedsResponse;
-  commentChildren: CommentsResponse;
-  comments: CommentsResponse;
+  comments: PaginatedComments;
   me: User;
   petPostDetails: PetPostDetails;
   posts: PaginatedPosts;
@@ -350,16 +350,11 @@ export type QueryBreedsArgs = {
 };
 
 
-export type QueryCommentChildrenArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  page?: InputMaybe<Scalars['Int']['input']>;
-  parentId: Scalars['ID']['input'];
-};
-
-
 export type QueryCommentsArgs = {
+  cursor?: InputMaybe<Scalars['String']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
-  page?: InputMaybe<Scalars['Int']['input']>;
+  parentId?: InputMaybe<Scalars['ID']['input']>;
+  petPostId: Scalars['ID']['input'];
 };
 
 

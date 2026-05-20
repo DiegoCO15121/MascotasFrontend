@@ -19,7 +19,7 @@ export const useDeletePost = () => {
       });
 
       queryClient.cancelQueries({ queryKey: ["posts"] });
-      queryClient.refetchQueries({queryKey: ['posts']})
+      queryClient.refetchQueries({ queryKey: ["posts"] });
     },
 
     onError: (error) => {

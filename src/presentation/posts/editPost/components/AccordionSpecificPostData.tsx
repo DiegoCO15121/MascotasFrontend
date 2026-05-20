@@ -18,14 +18,13 @@ import { useModalStore } from "@/shared/ui/modal/store/modalStore";
 import { useGetAddress } from "@/shared/hooks/useGetAddress";
 
 export default function AccordionSpecificPostData() {
-  const { locationValue, control, data } =
-    useUpdatePostForm();
+  const { location, control, data } = useUpdatePostForm();
 
   const { setShowModal } = useModalStore();
 
   const { data: addressData, isLoading } = useGetAddress({
-    lat: locationValue.latitude,
-    lng: locationValue.longitude,
+    lat: location.value.latitude,
+    lng: location.value.longitude,
   });
 
   return (
