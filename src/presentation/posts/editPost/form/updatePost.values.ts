@@ -25,8 +25,8 @@ export const updatePostDefaultValues: UpdatePostFormValuesType = {
     longitude: 0,
   },
 
-  lastSeenTime: new Date(),
-  lastSeenDate: new Date(),
+ /*  lastSeenTime: new Date(),
+  lastSeenDate: new Date(), */
   reward: null,
   additionalInfo: "",
 };

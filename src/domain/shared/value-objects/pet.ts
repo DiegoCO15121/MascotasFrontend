@@ -1,6 +1,6 @@
 export enum PET_SEX {
-  MALE = "male",
-  FEMALE = "female",
+  MALE = "MALE",
+  FEMALE = "FEMALE",
 }
 
 export enum PET_SIZE {

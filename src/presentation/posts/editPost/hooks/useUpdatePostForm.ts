@@ -69,7 +69,10 @@ export const useUpdatePostForm = () => {
 
     const changedFields = getChangedFields(values, originalValues.current);
 
-    const payload = formToUpdatePayload(changedFields);
+    const payload = formToUpdatePayload({
+      data: changedFields,
+      postType: data?.petPost.postType,
+    });
 
     mutate({
       data: payload,

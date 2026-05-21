@@ -32,7 +32,8 @@ export default function InputSelect({
     <View className="gap-y-2 ">
       <Text className="text-slate-500 font-bold">{label}</Text>
       <Select
-        defaultValue={value}
+        key={value}
+        selectedValue={value}
         initialLabel={intialLabel}
         onValueChange={onChange}
         className=" p-1"

@@ -4,8 +4,7 @@ import { dateMapper } from "../data/dateMapper";
 import { timeMapper } from "../data/timeMapper";
 
 export const postToForm = (petPost: any): UpdatePostFormValuesType => ({
-  postType: petPost.postType,
-
+ 
   specie: petPost.pet.breed.specie,
   petName: petPost.pet.petName,
   yearOfBirth: petPost.pet.yearOfBirth?.toString() ?? "",
@@ -31,6 +30,6 @@ export const postToForm = (petPost: any): UpdatePostFormValuesType => ({
   lastSeenTime: petPost.lostPost?.lastSeenTime
     ? timeMapper(petPost.lostPost.lastSeenTime)
     : new Date(),
-  reward: petPost.lostPost?.reward ?? null,
+  reward: petPost.lostPost?.reward.toString() ?? null,
   additionalInfo: petPost.lostPost?.additionalInfo ?? "",
 });

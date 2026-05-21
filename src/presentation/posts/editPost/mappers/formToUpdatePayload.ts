@@ -4,11 +4,11 @@ import { UpdatePostFormValuesType } from "../form/updatePost.type";
 import { formatDate } from "../../createPost/lib/formatDate";
 import { formatTime } from "../../createPost/lib/formatTime";
 
-export const formToUpdatePayload = (
-  data: Partial<UpdatePostFormValuesType>,
+export const formToUpdatePayload = ({data, postType}:
+  {data: Partial<UpdatePostFormValuesType>,
+  postType?: POST_TYPE}
 ): UpdatePostData => {
   const {
-    postType,
     yearOfBirth,
     lastSeenDate,
     lastSeenTime,
@@ -36,11 +36,13 @@ export const formToUpdatePayload = (
       yearOfBirth: Number(yearOfBirth),
     }),
 
-    ...(data.postType !== POST_TYPE.ADOPTION && {
+    ...(postType === POST_TYPE.LOST && {
       lostPost: {
-        lastSeenDate: formatDate(lastSeenDate!),
+        
 
-        lastSeenTime: formatTime(lastSeenTime!),
+        lastSeenDate: formatDate(data.lastSeenDate ?? new Date()),
+
+        lastSeenTime: formatTime(lastSeenTime?? new Date()),
 
         ...(reward !== undefined && {
           reward: Number(reward),

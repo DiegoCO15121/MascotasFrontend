@@ -3,7 +3,6 @@ import { POST_TYPE } from "@/domain/post/enums";
 import { PET_SEX, PET_SIZE } from "@/domain/shared/value-objects/pet";
 
 export type UpdatePostFormValuesType = {
-  postType: POST_TYPE;
   specie: BREED_SPECIE;
   petName: string;
   yearOfBirth: string;
@@ -23,8 +22,8 @@ export type UpdatePostFormValuesType = {
     longitude: number;
   };
 
-  lastSeenTime: Date;
-  lastSeenDate: Date;
-  reward: number | null;
-  additionalInfo: string | string;
+  lastSeenTime?: Date;
+  lastSeenDate?: Date;
+  reward?: number | null;
+  additionalInfo?: string | string;
 };

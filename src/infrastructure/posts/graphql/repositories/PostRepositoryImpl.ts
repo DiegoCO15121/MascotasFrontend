@@ -162,8 +162,7 @@ export class PostRepositoryImpl implements PostRepository {
     postId: string;
     data: UpdatePostData;
   }): Promise<Post> {
-    console.log(postId)
-    console.log(data)
+
     const { sex, size, postType ,...rest } = data;
     try {
       const response = await this.client.mutate<
