@@ -23,7 +23,7 @@ export default function MiniCard({ data }: MiniCardProps) {
 
   return (
     <Pressable
-      onPress={() => router.push(`/posts/detail/${data.id}`)}
+      onPress={() => router.push({pathname: '/posts/detail/[postId]', params: {postId: data.id}})}
       android_ripple={{ color: "rgba(0,0,0,0.06)" }}
       style={({ pressed }) => ({ opacity: pressed ? 0.96 : 1 })}
       

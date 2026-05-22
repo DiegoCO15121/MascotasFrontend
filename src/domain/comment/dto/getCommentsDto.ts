@@ -1,6 +1,6 @@
 export type GetCommentsDto = {
   petPostId: string;
-  parentId: string;
+  parentId?: string | null;
   limit?: number;
   cursor?: string;
 };

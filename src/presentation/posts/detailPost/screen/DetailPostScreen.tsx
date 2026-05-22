@@ -4,7 +4,7 @@ import PetDetailCard from "../components/PetDetailCard";
 import { StandarButton } from "@/shared/ui/buttons";
 import AppMapView from "@/shared/ui/appMapView/AppMapView";
 import { BottomSheetRef } from "@/shared/ui/gluestack/bottomsheet";
-import CustomBottomSheet from "../components/CustomBottomSheet";
+import CustomBottomSheet from "../components/comments/CustomBottomSheet";
 import { useGetPostById } from "../hooks/useGetPostById";
 import { RouteProp, useRoute } from "@react-navigation/native";
 import CarouselComponent from "@/shared/ui/paralax/CarouselComponent";
@@ -23,17 +23,17 @@ import { formatDaysAgo } from "@/shared/lib/formatDaysAgo";
 import { useAutoLoader } from "@/shared/loading/hooks/useAutoLoader";
 
 type RootStackParamList = {
-  postDetail: { id: string };
+  postDetail: { postId: string };
 };
 
 type PostDetailRouteProp = RouteProp<RootStackParamList, "postDetail">;
 
 export default function DetailPostScreen() {
   const route = useRoute<PostDetailRouteProp>();
-  const { id } = route.params;
+  const { postId } = route.params;
   const router = useRouter();
 
-  const { data, isLoading, isError } = useGetPostById(id);
+  const { data, isLoading, isError } = useGetPostById(postId);
 
   const [location, setLocation] = useState<{
     latitude: number;
@@ -257,7 +257,7 @@ export default function DetailPostScreen() {
           </View>
         </View>
 
-        <CustomBottomSheet bottomSheetRef={bottomSheetRef} />
+        <CustomBottomSheet postId={postId} bottomSheetRef={bottomSheetRef} />
       </View>
     );
 }
