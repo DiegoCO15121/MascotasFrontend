@@ -1,0 +1,5 @@
+mutation RemoveComment($removeCommentId: ID!) {
+  removeComment(id: $removeCommentId) {
+    id
+  }
+}

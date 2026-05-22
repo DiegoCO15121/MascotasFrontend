@@ -1,0 +1,15 @@
+query Comments($petPostId: ID!, $parentId: ID, $limit: Int, $cursor: String) {
+  comments(petPostId: $petPostId, parentId: $parentId, limit: $limit, cursor: $cursor) {
+    cursor
+    hasNextPage
+    data {
+      profileImageUrl
+      userName
+      childrenCount
+      createdAt
+      userId
+      content
+      id
+    }
+  }
+}
