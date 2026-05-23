@@ -7,13 +7,15 @@ export interface CommentItem {
 
   userName: string;
 
-  profileImageUrl?: string;
+  profileImageUrl: string ;
 
-  createdAt: string;
+  createdAt: Date;
 
   childrenCount: number;
 
   depth: number;
 
   expanded: boolean;
+
+  userId: string;
 }

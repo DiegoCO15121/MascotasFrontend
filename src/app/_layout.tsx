@@ -14,8 +14,8 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <AppContainerProvider>
         <ApolloProviderWrapper>
-          <GluestackUIProvider mode="system">
-            <ReactQueryProvider>
+          <ReactQueryProvider>
+            <GluestackUIProvider mode="system">
               <RehydrateSessionProvider>
                 <Stack screenOptions={{ headerShown: false }}>
                   <Stack.Screen name="auth" />
@@ -24,8 +24,8 @@ export default function RootLayout() {
 
                 <SpinnerView />
               </RehydrateSessionProvider>
-            </ReactQueryProvider>
-          </GluestackUIProvider>
+            </GluestackUIProvider>
+          </ReactQueryProvider>
         </ApolloProviderWrapper>
       </AppContainerProvider>
     </GestureHandlerRootView>

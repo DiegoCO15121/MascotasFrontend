@@ -14,6 +14,8 @@ import {
 import SendCommentButton from "./SendCommentButton";
 import { Controller } from "react-hook-form";
 import { useSendMessage } from "../../hooks/comments/useSendMessage";
+import { useGetComments } from "../../hooks/comments/useGetComments";
+import CommentsSection from "./CommentsSection";
 
 type CustomBottomSheetProps = {
   bottomSheetRef: React.RefObject<BottomSheetRef | null>;
@@ -35,9 +37,14 @@ export default function CustomBottomSheet({
         <Controller
           control={control}
           name="content"
-          rules={{ required: "Contenido de comentario obligatorio" }}
+          rules={{
+            required: "Contenido de comentario obligatorio",
+            validate: (value) => value.length !== 0,
+          }}
           render={({ field: { value, onChange } }) => (
             <BottomSheetTextInput
+            multiline
+            textAlignVertical="top"
               value={value}
               onChangeText={onChange}
               placeholder="Escribe un comentario..."
@@ -59,10 +66,8 @@ export default function CustomBottomSheet({
         handleComponent={BottomSheetDragIndicator}
         footerComponent={footer}
       >
-        <BottomSheetContent className="items-end">
-          <BottomSheetItem>
-            <BottomSheetItemText>Comentario</BottomSheetItemText>
-          </BottomSheetItem>
+        <BottomSheetContent>
+          <CommentsSection postId={postId} />
         </BottomSheetContent>
       </BottomSheetPortal>
     </BottomSheet>

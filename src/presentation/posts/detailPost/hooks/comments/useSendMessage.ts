@@ -12,6 +12,7 @@ export const useSendMessage = (postId: string) => {
   const { mutate } = useCreateComment();
 
   const submit = handleSubmit((data) => {
+    console.log(data)
     mutate({ content: data.content, petPostId: postId });
     reset();
   });

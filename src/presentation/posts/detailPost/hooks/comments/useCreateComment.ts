@@ -19,8 +19,10 @@ export const useCreateComment = () => {
       }); */
       console.log('Comentario Creado correctamente')
 
-      queryClient.cancelQueries({ queryKey: ["comments", "postById"] });
-      queryClient.refetchQueries({ queryKey: ["comments", "postById"] });
+      queryClient.cancelQueries({ queryKey: ["comments"] });
+      queryClient.cancelQueries({ queryKey: ["postById"] });
+      queryClient.refetchQueries({ queryKey: ["comments"] });
+      queryClient.refetchQueries({ queryKey: ["postById"] });
     },
 
     onError: (error) => {

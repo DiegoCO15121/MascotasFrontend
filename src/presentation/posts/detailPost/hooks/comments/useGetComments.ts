@@ -1,7 +1,7 @@
 import { useAppContainer } from "@/core/providers/create-app-container/AppContainerProvider";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-export const useGetPosts = ({
+export const useGetComments = ({
   petPostId,
   parentId,
   limit = 5,
