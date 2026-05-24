@@ -4,11 +4,11 @@ import { CommentItem } from "../interface/CommentItem";
 export const rootComments = ({
   response,
 }: {
-  response?: GetCommentsResponse | null;
+  response?: GetCommentsResponse['data'] | null;
 }): CommentItem [] => {
-  if (!response?.data) return [] as CommentItem[] ;
+  if (!response) return [] as CommentItem[] ;
 
-  return response.data.map((comment) => ({
+  return response.map((comment) => ({
     ...comment,
 
     parentId: null,

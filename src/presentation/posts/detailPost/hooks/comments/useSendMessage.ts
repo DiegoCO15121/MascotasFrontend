@@ -1,7 +1,13 @@
 import { useForm } from "react-hook-form";
 import { useCreateComment } from "./useCreateComment";
 
-export const useSendMessage = (postId: string) => {
+export const useSendMessage = ({
+  postId,
+  parentId,
+}: {
+  postId: string;
+  parentId?: string | null;
+}) => {
   const {
     control,
     handleSubmit,
@@ -12,8 +18,7 @@ export const useSendMessage = (postId: string) => {
   const { mutate } = useCreateComment();
 
   const submit = handleSubmit((data) => {
-    console.log(data)
-    mutate({ content: data.content, petPostId: postId });
+    mutate({ content: data.content, petPostId: postId, parentId });
     reset();
   });
 
