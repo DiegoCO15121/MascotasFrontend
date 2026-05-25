@@ -1,5 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useCreateComment } from "./useCreateComment";
+import { useCurrentCommentStore } from "@/presentation/posts/shared/store/currentCommentStore";
 
 export const useSendMessage = ({
   postId,
@@ -17,10 +18,13 @@ export const useSendMessage = ({
 
   const { mutate } = useCreateComment();
 
+  const { setCurrentComment } = useCurrentCommentStore();
+
   const submit = handleSubmit((data) => {
     mutate({ content: data.content, petPostId: postId, parentId });
+    setCurrentComment(null);
     reset();
   });
 
-  return { control, isValid, submit };
+  return { control, isValid, submit, reset };
 };

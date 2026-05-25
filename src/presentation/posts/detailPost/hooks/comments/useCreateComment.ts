@@ -19,8 +19,14 @@ export const useCreateComment = () => {
       }); */
       console.log('Comentario Creado correctamente')
 
-      queryClient.cancelQueries({ queryKey: ["comments"] });
+      /* queryClient.cancelQueries({ queryKey: ["comments"] });
       queryClient.cancelQueries({ queryKey: ["postById"] });
+      queryClient.refetchQueries({ queryKey: ["comments"] });
+      queryClient.refetchQueries({ queryKey: ["postById"] }); */
+
+      queryClient.invalidateQueries({ queryKey: ["comments"] });
+      queryClient.invalidateQueries({ queryKey: ["postById"] });
+
       queryClient.refetchQueries({ queryKey: ["comments"] });
       queryClient.refetchQueries({ queryKey: ["postById"] });
     },

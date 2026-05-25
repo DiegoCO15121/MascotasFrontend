@@ -3,7 +3,6 @@ import { CommentItem } from "../../interface/CommentItem";
 import { Text } from "react-native";
 import { Image } from "react-native";
 import NoProfilePicture from "@/shared/ui/icons/NoProfilePicture";
-import { useCreateComment } from "../../hooks/comments/useCreateComment";
 import { useCurrentCommentStore } from "@/presentation/posts/shared/store/currentCommentStore";
 
 type CommentCardProps = {
@@ -15,11 +14,11 @@ export default function CommentCard({ comment, onExpand }: CommentCardProps) {
   const { setCurrentComment } = useCurrentCommentStore();
   return (
     <View
-      className=" rounded-xl p-3 gap-y-3"
+      className={`rounded-xl p-3 gap-y-3 ${comment.depth > 0 && 'border-l border-slate-500'}`}
       style={{ marginLeft: comment.depth * 20 }}
     >
       <View className="flex-row gap-x-5">
-        <View className="size-17 rounded-full overflow-hidden bg-slate-100 shrink-0">
+        <View className="size-15 rounded-full overflow-hidden bg-slate-100 shrink-0">
           {comment.profileImageUrl ? (
             <Image
               source={{ uri: comment.profileImageUrl }}

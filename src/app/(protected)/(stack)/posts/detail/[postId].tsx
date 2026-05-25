@@ -4,7 +4,7 @@ import DetailPostScreen from '@/presentation/posts/detailPost/screen/DetailPostS
 
 export default function DetailPost() {
   return (
-    <View>
+    <View style={{flex: 1}}>
       <DetailPostScreen />
     </View>
   )
