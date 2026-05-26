@@ -52,7 +52,7 @@ export default function CommentFooter({ props, control, isValid, submit }: Comme
             />
           )}
         />
-        <SendCommentButton onPress={submit} disabled={isValid} />
+        <SendCommentButton onPress={submit} disabled={!isValid} />
       </View>
     </BottomSheetFooter>
   );

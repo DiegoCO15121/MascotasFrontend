@@ -35,7 +35,7 @@ export default function CustomBottomSheet({
       submit={submit}
     />
   ),
-  [control]
+  [control, submit]
 );
 
   return (

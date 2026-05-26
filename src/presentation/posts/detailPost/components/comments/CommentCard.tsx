@@ -12,9 +12,10 @@ type CommentCardProps = {
 
 export default function CommentCard({ comment, onExpand }: CommentCardProps) {
   const { setCurrentComment } = useCurrentCommentStore();
+
   return (
     <View
-      className={`rounded-xl p-3 gap-y-3 ${comment.depth > 0 && 'border-l border-slate-500'}`}
+      className={`rounded-xl p-3 gap-y-3 ${comment.depth > 0 && "border-l border-slate-500"}`}
       style={{ marginLeft: comment.depth * 20 }}
     >
       <View className="flex-row gap-x-5">
@@ -47,11 +48,15 @@ export default function CommentCard({ comment, onExpand }: CommentCardProps) {
           <Text className="text-slate-400 text-[13px]">Responder</Text>
         </Pressable>
 
-        <Pressable onPress={() => onExpand(comment)}>
-          <Text className="text-slate-400 text-[13px]">
-            Ver respuestas({comment.childrenCount})
-          </Text>
-        </Pressable>
+        {comment.childrenCount > 0 && (
+          <Pressable onPress={() => onExpand(comment)}>
+            <Text className="text-slate-400 text-[13px]">
+              {comment.expanded
+                ? "Ocultar respuesta(s)"
+                : `Ver ${comment.childrenCount} respuesta(s)`}
+            </Text>
+          </Pressable>
+        )}
       </View>
     </View>
   );

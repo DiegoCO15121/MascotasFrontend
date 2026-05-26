@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CommentItem } from "../../interface/CommentItem";
 import { useGetComments } from "../../hooks/comments/useGetComments";
 import { rootComments } from "../../utils/rootComments";
@@ -6,10 +6,10 @@ import CommentCard from "./CommentCard";
 import { View } from "react-native";
 import { mappedReplies } from "../../utils/mappedReplies";
 import { BottomSheetFlatList } from "@/shared/ui/gluestack/bottomsheet";
+import { removeNestedReplies } from "../../utils/removeRepliesRecursively";
 
 export default function CommentsSection({ postId }: { postId: string }) {
   const [flatList, setFlatList] = useState<CommentItem[]>([]);
-  const expandedIdsRef = useRef<Set<string>>(new Set());
 
   const { data } = useGetComments({ petPostId: postId });
   const allComments = data?.pages.flatMap((page) => page.data) ?? [];
@@ -32,7 +32,18 @@ export default function CommentsSection({ postId }: { postId: string }) {
   const [selectedCommentId, setSelectedCommentId] = useState<string>();
 
   const handleExpand = (comment: CommentItem) => {
-    if (expandedIdsRef.current.has(comment.id)) return;
+    if (comment.expanded) {
+      setFlatList((current) => {
+        const withoutReplies = removeNestedReplies(current, comment.id);
+
+        return withoutReplies.map((c) =>
+          c.id === comment.id ? { ...c, expanded: false } : c,
+        );
+      });
+
+      return;
+    }
+
     setSelectedCommentId(comment.id);
   };
 
@@ -59,7 +70,6 @@ export default function CommentsSection({ postId }: { postId: string }) {
         comment: { ...parentComment, expanded: true },
       });
 
-      
       const withoutOldReplies = current.filter(
         (c) => c.parentId !== selectedCommentId,
       );
