@@ -162,12 +162,27 @@ export default function DetailPostScreen() {
 
           <View className="flex-1 gap-y-7">
             <View className="gap-y-5">
-              <Text className="text-2xl text-slate-700 font-bold">
-                Propietario:{" "}
-                {data.petPost.user.person
-                  ? data.petPost.user.person.firstName
-                  : data.petPost.user.shelter?.name}
-              </Text>
+              <View className="flex-row items-center gap-x-5">
+                <View className="size-17 rounded-full overflow-hidden bg-slate-100 shrink-0">
+                  {data.petPost.user.profileImage ? (
+                    <Image
+                      source={{ uri: data.petPost.user.profileImage }}
+                      resizeMode="cover"
+                      className="w-full h-full"
+                    />
+                  ) : (
+                    <View className="w-full h-full items-center justify-center">
+                      <NoProfilePicture />
+                    </View>
+                  )}
+                </View>
+                <Text className="text-2xl text-slate-700 font-bold">
+                  Propietario:{" "}
+                  {data.petPost.user.person
+                    ? data.petPost.user.person.firstName
+                    : data.petPost.user.shelter?.name}
+                </Text>
+              </View>
 
               {data.petPost.user.shelter && (
                 <Text className="text-slate-500 text-justify text-lg">

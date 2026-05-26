@@ -22,7 +22,7 @@ export const mapPost = (postData: any): PostWithUser => {
 
     user: {
       id: postData.user.id,
-      profileImage: postData.user.profileImage,
+      profileImage: postData.user.profileImageUrl,
       person,
       shelter,
     },
