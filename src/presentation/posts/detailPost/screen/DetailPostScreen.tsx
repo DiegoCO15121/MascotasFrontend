@@ -1,10 +1,11 @@
-import { View, Text, ScrollView } from "react-native";
+import { View, Text, ScrollView, Image } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import PetDetailCard from "../components/PetDetailCard";
 import { StandarButton } from "@/shared/ui/buttons";
 import AppMapView from "@/shared/ui/appMapView/AppMapView";
 import { BottomSheetRef } from "@/shared/ui/gluestack/bottomsheet";
 import CustomBottomSheet from "../components/comments/CustomBottomSheet";
+import NoProfilePicture from "@/shared/ui/icons/NoProfilePicture";
 import { useGetPostById } from "../hooks/useGetPostById";
 import { RouteProp, useRoute } from "@react-navigation/native";
 import CarouselComponent from "@/shared/ui/paralax/CarouselComponent";
