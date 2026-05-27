@@ -4,7 +4,7 @@ import NotificationsScreen from '@/presentation/notifications/screen/Notificatio
 
 export default function notifications() {
   return (
-    <View>
+    <View style={{ flex: 1 }}>
       <NotificationsScreen />
     </View>
   )
