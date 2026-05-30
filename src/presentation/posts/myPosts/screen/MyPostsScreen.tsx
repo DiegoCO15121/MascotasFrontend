@@ -1,5 +1,5 @@
 import { SummaryCard, LoaderCard } from "@/shared/ui/cards";
-import { View, Text, FlatList } from "react-native";
+import { View, Text, FlatList, RefreshControl } from "react-native";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
 import { POST_TYPE } from "@/domain/post/enums";
 import { useState } from "react";
@@ -7,6 +7,8 @@ import { useGetPosts } from "@/presentation/feed/hooks/useGetPosts";
 import * as SecureStore from "expo-secure-store";
 import Filters from "@/presentation/feed/components/Filters";
 import DeleteMyPostModal from "../components/DeleteMyPostModal";
+import { useScrollTop } from "@/shared/hooks/useScrollTop";
+import ScrollTopButton from "@/shared/ui/buttons/ScrollTopButton";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type FeedItem = PostWithUser & { isSkeleton: false };
@@ -22,7 +24,7 @@ export default function MyPostsScreen() {
   const userId = SecureStore.getItem("userId");
   const [filter, setFilter] = useState<POST_TYPE | "">("");
 
-  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
+  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage, handleRefresh,isRefetching } =
     useGetPosts({
       limit: 3,
       postType: filter === "" ? undefined : filter,
@@ -42,9 +44,19 @@ export default function MyPostsScreen() {
     setCurrentPost(postId);
   };
 
+  const { scrollToTop, showScrollTop, setShowScrollTop, flatListRef } = useScrollTop();
+
   return (
     <>
       <FlatList
+        ref={flatListRef}
+        onScroll={(event) => 
+          setShowScrollTop(event.nativeEvent.contentOffset.y > 500)
+        }
+        scrollEventThrottle={16}
+        refreshControl={
+          <RefreshControl refreshing={isRefetching} onRefresh={handleRefresh} />
+        }
         data={posts}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingBottom: 30, gap: 20, paddingTop: 30 }}
@@ -88,6 +100,11 @@ export default function MyPostsScreen() {
         isOpen={isOpen}
         setIsOpen={setIsOpen}
       />
+      {showScrollTop && (
+
+          <ScrollTopButton scrollToTop={scrollToTop} />
+        
+      )}
     </>
   );
 }
