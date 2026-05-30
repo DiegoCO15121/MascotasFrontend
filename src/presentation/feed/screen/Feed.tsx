@@ -5,8 +5,10 @@ import { MiniCard } from "@/shared/ui/cards";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
 import { POST_TYPE } from "@/domain/post/enums";
 import Filters from "../components/Filters";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useGetLostPost } from "../hooks/usGetLostPost";
+import ScrollTopButton from "@/shared/ui/buttons/ScrollTopButton";
+import { useScrollTop } from "@/shared/hooks/useScrollTop";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type FeedItem = PostWithUser & { isSkeleton: false };
@@ -30,7 +32,7 @@ export default function Feed() {
     hasNextPage,
     isFetchingNextPage,
     isRefetching,
-    handleRefresh
+    handleRefresh,
   } = useGetPosts({
     limit: 3,
     postType: filter === "" ? undefined : filter,
@@ -57,74 +59,87 @@ export default function Feed() {
         isSkeleton: false as const,
       }));
 
+  const { flatListRef, setShowScrollTop, showScrollTop, scrollToTop } =
+    useScrollTop();
+
   return (
-    <FlatList
-      refreshControl={
-        <RefreshControl refreshing={isRefetching} onRefresh={handleRefresh} />
-      }
-      data={posts}
-      keyExtractor={(item) => item.id}
-      contentContainerStyle={{ paddingBottom: 30, gap: 20, paddingTop: 30 }}
-      ListHeaderComponent={
-        <View className="gap-y-6">
-          <View className="gap-y-4">
-            <Text className="bg-red-200 rounded-full py-1 px-3 text-red-800 font-bold max-w-3/12 text-center">
-              Urgencia
-            </Text>
-            <Text className="text-xl font-semibold text-slate-700">
-              Recientemente Pérdidos
-            </Text>
-            <FlatList
-              horizontal
-              data={horizontalPosts}
-              keyExtractor={(item) => item.id + "_horizontal"}
-              renderItem={({ item }) =>
-                item.isSkeleton ? (
-                  <View className="size-70">
-                    <LoaderCard />
-                  </View>
-                ) : (
-                  <MiniCard data={item} />
-                )
-              }
-              contentContainerStyle={{ gap: 20 }}
-              showsHorizontalScrollIndicator={false}
-              /*  onEndReached={() => {
+    <>
+      <FlatList
+        ref={flatListRef}
+        onScroll={(event) => {
+          const offsetY = event.nativeEvent.contentOffset.y;
+
+          setShowScrollTop(offsetY > 500);
+        }}
+        scrollEventThrottle={16}
+        refreshControl={
+          <RefreshControl refreshing={isRefetching} onRefresh={handleRefresh} />
+        }
+        data={posts}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ paddingBottom: 30, gap: 20, paddingTop: 30 }}
+        ListHeaderComponent={
+          <View className="gap-y-6">
+            <View className="gap-y-4">
+              <Text className="bg-red-200 rounded-full py-1 px-3 text-red-800 font-bold max-w-3/12 text-center">
+                Urgencia
+              </Text>
+              <Text className="text-xl font-semibold text-slate-700">
+                Recientemente Pérdidos
+              </Text>
+              <FlatList
+                horizontal
+                data={horizontalPosts}
+                keyExtractor={(item) => item.id + "_horizontal"}
+                renderItem={({ item }) =>
+                  item.isSkeleton ? (
+                    <View className="size-70">
+                      <LoaderCard />
+                    </View>
+                  ) : (
+                    <MiniCard data={item} />
+                  )
+                }
+                contentContainerStyle={{ gap: 20 }}
+                showsHorizontalScrollIndicator={false}
+                /*  onEndReached={() => {
                 if(hasNextPage && !isFetchingNextPage) {
                   fetchNextPage();
                 }
               }} */
-            />
-          </View>
-          <View className="border border-slate-200 w-full" />
+              />
+            </View>
+            <View className="border border-slate-200 w-full" />
 
-          <Text className="text-slate-500 font-bold text-xl">Filtros</Text>
+            <Text className="text-slate-500 font-bold text-xl">Filtros</Text>
 
-          <Filters value={filter} onChange={setFilter} />
-        </View>
-      }
-      renderItem={({ item }) =>
-        item.isSkeleton ? (
-          <View className="h-105 w-full">
-            <LoaderCard />
+            <Filters value={filter} onChange={setFilter} />
           </View>
-        ) : (
-          <SummaryCard data={item} />
-        )
-      }
-      onEndReached={() => {
-        if (hasNextPage && !isFetchingNextPage) {
-          fetchNextPage();
         }
-      }}
-      onEndReachedThreshold={0.5}
-      ListFooterComponent={
-        isFetchingNextPage ? (
-          <View className="py-4">
-            <LoaderCard />
-          </View>
-        ) : null
-      }
-    />
+        renderItem={({ item }) =>
+          item.isSkeleton ? (
+            <View className="h-105 w-full">
+              <LoaderCard />
+            </View>
+          ) : (
+            <SummaryCard data={item} />
+          )
+        }
+        onEndReached={() => {
+          if (hasNextPage && !isFetchingNextPage) {
+            fetchNextPage();
+          }
+        }}
+        onEndReachedThreshold={0.5}
+        ListFooterComponent={
+          isFetchingNextPage ? (
+            <View className="py-4">
+              <LoaderCard />
+            </View>
+          ) : null
+        }
+      />
+      {showScrollTop && <ScrollTopButton scrollToTop={scrollToTop} />}
+    </>
   );
 }
