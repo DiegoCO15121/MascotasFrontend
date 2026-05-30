@@ -73,8 +73,9 @@ export default function Feed() {
         }}
         scrollEventThrottle={16}
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={handleRefresh} />
+          <RefreshControl refreshing={isRefetching} onRefresh={handleRefresh} colors={["#80c8ed"]} />
         }
+
         data={posts}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingBottom: 30, gap: 20, paddingTop: 30 }}
