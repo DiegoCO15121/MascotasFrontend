@@ -1,5 +1,5 @@
 import { SummaryCard, LoaderCard } from "@/shared/ui/cards";
-import { View, Text, FlatList } from "react-native";
+import { View, Text, FlatList, RefreshControl } from "react-native";
 import { useGetPosts } from "../hooks/useGetPosts";
 import { MiniCard } from "@/shared/ui/cards";
 import { PostWithUser } from "@/domain/post/responses/postResponse";
@@ -23,11 +23,18 @@ const SKELETON_HORIZONTAL: SkeletonItem[] = Array.from(
 
 export default function Feed() {
   const [filter, setFilter] = useState<POST_TYPE | "">("");
-  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useGetPosts({
-      limit: 3,
-      postType: filter === "" ? undefined : filter,
-    });
+  const {
+    data,
+    isLoading,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isRefetching,
+    handleRefresh
+  } = useGetPosts({
+    limit: 3,
+    postType: filter === "" ? undefined : filter,
+  });
   const allPosts = data?.pages.flatMap((page) => page.data) ?? [];
 
   const { data: recentlyLost, isLoading: isLoadingRecentlyLost } =
@@ -52,6 +59,9 @@ export default function Feed() {
 
   return (
     <FlatList
+      refreshControl={
+        <RefreshControl refreshing={isRefetching} onRefresh={handleRefresh} />
+      }
       data={posts}
       keyExtractor={(item) => item.id}
       contentContainerStyle={{ paddingBottom: 30, gap: 20, paddingTop: 30 }}
@@ -79,6 +89,11 @@ export default function Feed() {
               }
               contentContainerStyle={{ gap: 20 }}
               showsHorizontalScrollIndicator={false}
+              /*  onEndReached={() => {
+                if(hasNextPage && !isFetchingNextPage) {
+                  fetchNextPage();
+                }
+              }} */
             />
           </View>
           <View className="border border-slate-200 w-full" />
