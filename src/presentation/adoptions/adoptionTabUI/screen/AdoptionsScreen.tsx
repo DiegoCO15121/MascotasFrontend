@@ -41,15 +41,11 @@ export default function AdoptionsScreen() {
 
         <TabsContentWrapper className={"mt-8"}>
           <TabsContent value="requests">
-            {allMyReceivedRequest.length !== 0 ? (
-              <RequestContent
-                data={allMyReceivedRequest}
-                isLoading={isLoadingMyReceviedRequest}
-                isMyRequest={false}
-              />
-            ) : (
-              <>{/* <EmptyState isMyRequest /> */}</>
-            )}
+            <RequestContent
+              data={allMyReceivedRequest}
+              isLoading={isLoadingMyReceviedRequest}
+              isMyRequest={false}
+            />
           </TabsContent>
 
           <TabsContent value="applications">

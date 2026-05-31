@@ -1,9 +1,9 @@
 import AdoptionCard from "./AdoptionCard";
-import { View } from "react-native";
+import { Text, View } from "react-native";
 import React from "react";
 import { FlatList } from "react-native-gesture-handler";
 import { AdoptionRequestDataResponseType } from "@/domain/adoption/responses/adoptionRequestsResponses";
-import { LoaderCard } from "@/shared/ui/cards";
+import EmptyRequest from "./EmptyRequest";
 
 type RequestContentProps = {
   data: AdoptionRequestDataResponseType[];
@@ -35,16 +35,38 @@ export default function RequestContent({
     <FlatList
       data={request}
       keyExtractor={(item) => item.id}
-      contentContainerStyle={{  gap: 40, paddingVertical: 16, paddingHorizontal:10 }}
+      contentContainerStyle={{
+        gap: 40,
+        /*  paddingVertical: 16, */
+        paddingHorizontal: 10,
+      }}
+      ListHeaderComponent={
+        <View className="items-center gap-y-2">
+          {/* <View className="px-4 py-1.5 bg-primary-color/12 rounded-full">
+            <Text className="text-primary-color text-center text-lg font-semibold tracking-widest uppercase">
+              {isMyRequest? 'Mis Aplicaciones' : 'Mis Solicitudes'}
+            </Text>
+          </View> */}
+          <Text className="text-slate-500 text-md text-center">
+            {isMyRequest
+              ? "En esta sección puedes ver las aplicaciones que has hecho para adoptar mascotas."
+              : "En esta sección puedes ver las solicitudes que te hacen para adoptar a tus mascotas."}
+          </Text>
+        </View>
+      }
       renderItem={({ item }) =>
         item.isSkeleton ? (
-          <View className="h-105 w-full">
-          </View>
+          <View className="h-105 w-full"></View>
         ) : (
           <>
-          <AdoptionCard isMyRequest={isMyRequest} data={item} />
+            <AdoptionCard isMyRequest={isMyRequest} data={item} />
           </>
         )
+      }
+      ListEmptyComponent={
+        <View className="flex-1">
+          <EmptyRequest myRequest={isMyRequest} />
+        </View>
       }
     />
   );
