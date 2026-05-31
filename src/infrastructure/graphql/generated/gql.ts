@@ -23,6 +23,7 @@ type Documents = {
     "mutation RemoveComment($removeCommentId: ID!) {\n  removeComment(id: $removeCommentId) {\n    id\n  }\n}": typeof types.RemoveCommentDocument,
     "mutation UpdateComment($updateCommentInput: UpdateCommentInput!, $commentId: ID!) {\n  updateComment(updateCommentInput: $updateCommentInput, commentId: $commentId) {\n    id\n  }\n}": typeof types.UpdateCommentDocument,
     "mutation CreateComment($createCommentInput: CreateCommentInput!) {\n  createComment(createCommentInput: $createCommentInput) {\n    success\n    message\n  }\n}": typeof types.CreateCommentDocument,
+    "mutation RegisterPushToken($registerPushTokenInput: RegisterPushTokenInput!) {\n  registerPushToken(registerPushTokenInput: $registerPushTokenInput) {\n    id\n  }\n}": typeof types.RegisterPushTokenDocument,
     "mutation CreatePost($createPostInput: CreatePetPostInput!) {\n  createPost(createPostInput: $createPostInput) {\n    id\n    postType\n    petName\n    yearOfBirth\n    breed {\n      name\n      specie\n      id\n    }\n    user {\n      id\n    }\n    location {\n      latitude\n      longitude\n    }\n    sex\n    size\n    description\n    color\n    isSterilized\n    isVaccinated\n    images {\n      url\n    }\n    commentCount\n  }\n}": typeof types.CreatePostDocument,
     "mutation RemovePost($removePostId: String!) {\n  removePost(id: $removePostId) {\n    id\n  }\n}": typeof types.RemovePostDocument,
     "mutation UpdatePost($updatePostId: ID!, $updatePostInput: UpdatePetPostInput!) {\n  updatePost(id: $updatePostId, updatePostInput: $updatePostInput) {\n    id\n    postType\n    petName\n    yearOfBirth\n    breed {\n      name\n      specie\n      id\n    }\n    user {\n      id\n    }\n    location {\n      latitude\n      longitude\n    }\n    sex\n    size\n    description\n    color\n    isSterilized\n    isVaccinated\n    images {\n      url\n    }\n    commentCount\n  }\n}": typeof types.UpdatePostDocument,
@@ -41,6 +42,7 @@ const documents: Documents = {
     "mutation RemoveComment($removeCommentId: ID!) {\n  removeComment(id: $removeCommentId) {\n    id\n  }\n}": types.RemoveCommentDocument,
     "mutation UpdateComment($updateCommentInput: UpdateCommentInput!, $commentId: ID!) {\n  updateComment(updateCommentInput: $updateCommentInput, commentId: $commentId) {\n    id\n  }\n}": types.UpdateCommentDocument,
     "mutation CreateComment($createCommentInput: CreateCommentInput!) {\n  createComment(createCommentInput: $createCommentInput) {\n    success\n    message\n  }\n}": types.CreateCommentDocument,
+    "mutation RegisterPushToken($registerPushTokenInput: RegisterPushTokenInput!) {\n  registerPushToken(registerPushTokenInput: $registerPushTokenInput) {\n    id\n  }\n}": types.RegisterPushTokenDocument,
     "mutation CreatePost($createPostInput: CreatePetPostInput!) {\n  createPost(createPostInput: $createPostInput) {\n    id\n    postType\n    petName\n    yearOfBirth\n    breed {\n      name\n      specie\n      id\n    }\n    user {\n      id\n    }\n    location {\n      latitude\n      longitude\n    }\n    sex\n    size\n    description\n    color\n    isSterilized\n    isVaccinated\n    images {\n      url\n    }\n    commentCount\n  }\n}": types.CreatePostDocument,
     "mutation RemovePost($removePostId: String!) {\n  removePost(id: $removePostId) {\n    id\n  }\n}": types.RemovePostDocument,
     "mutation UpdatePost($updatePostId: ID!, $updatePostInput: UpdatePetPostInput!) {\n  updatePost(id: $updatePostId, updatePostInput: $updatePostInput) {\n    id\n    postType\n    petName\n    yearOfBirth\n    breed {\n      name\n      specie\n      id\n    }\n    user {\n      id\n    }\n    location {\n      latitude\n      longitude\n    }\n    sex\n    size\n    description\n    color\n    isSterilized\n    isVaccinated\n    images {\n      url\n    }\n    commentCount\n  }\n}": types.UpdatePostDocument,
@@ -100,6 +102,10 @@ export function graphql(source: "mutation UpdateComment($updateCommentInput: Upd
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "mutation CreateComment($createCommentInput: CreateCommentInput!) {\n  createComment(createCommentInput: $createCommentInput) {\n    success\n    message\n  }\n}"): (typeof documents)["mutation CreateComment($createCommentInput: CreateCommentInput!) {\n  createComment(createCommentInput: $createCommentInput) {\n    success\n    message\n  }\n}"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation RegisterPushToken($registerPushTokenInput: RegisterPushTokenInput!) {\n  registerPushToken(registerPushTokenInput: $registerPushTokenInput) {\n    id\n  }\n}"): (typeof documents)["mutation RegisterPushToken($registerPushTokenInput: RegisterPushTokenInput!) {\n  registerPushToken(registerPushTokenInput: $registerPushTokenInput) {\n    id\n  }\n}"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

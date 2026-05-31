@@ -7,11 +7,12 @@ import { SecureStorageImpl } from "@/infrastructure/storage/SecureStorageImpl";
 import { createPostsContainer } from "@/infrastructure/posts/container/postContainer";
 import { createApolloClient } from "../apollo";
 import { createBreedContainer } from "@/infrastructure/breed/container/breedContainer";
-import { createLocationContainer } from "@/domain/location/container/createLocationContainer";
+import { createLocationContainer } from "@/infrastructure/location/container/createLocationContainer";
 import Constants from "expo-constants";
 import { createAdoptionContainer } from "@/infrastructure/adoption/container/adoptionContainer";
 import { createProfileContainer } from "@/infrastructure/profile/container/profileContainer";
 import { createCommentContainer } from "@/infrastructure/comment/container/commentContainer";
+import { createNotificationContainer } from "@/infrastructure/notification/container/NotificationContainer";
 
 const { googleMapsApiKey } = Constants.expoConfig?.extra ?? {};
 
@@ -56,8 +57,10 @@ export const createAppContainer = () => {
   });
 
   const comment = createCommentContainer({
-    apolloClient
-  })
+    apolloClient,
+  });
+
+  const notification = createNotificationContainer({ apolloClient });
 
   return {
     auth,
@@ -67,6 +70,7 @@ export const createAppContainer = () => {
     address,
     adoption,
     profile,
-    comment
+    comment,
+    notification,
   };
 };
