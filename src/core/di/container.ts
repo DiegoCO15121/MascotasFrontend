@@ -12,7 +12,7 @@ import Constants from "expo-constants";
 import { createAdoptionContainer } from "@/infrastructure/adoption/container/adoptionContainer";
 import { createProfileContainer } from "@/infrastructure/profile/container/profileContainer";
 import { createCommentContainer } from "@/infrastructure/comment/container/commentContainer";
-import { createNotificationContainer } from "@/infrastructure/notification/container/NotificationContainer";
+import { createNotificationContainer } from "@/infrastructure/notification/container/notificationContainer";
 
 const { googleMapsApiKey } = Constants.expoConfig?.extra ?? {};
 

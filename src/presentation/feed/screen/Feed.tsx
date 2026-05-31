@@ -98,7 +98,13 @@ export default function Feed() {
                       <LoaderCard />
                     </View>
                   ) : (
-                    <MiniCard data={item} />
+                    <>
+                    {/* <View className="size-70">
+                      <LoaderCard />
+                    </View> */}
+                      <MiniCard data={item} /> 
+                    </>
+                   
                   )
                 }
                 contentContainerStyle={{ gap: 20 }}
@@ -134,7 +140,7 @@ export default function Feed() {
         onEndReachedThreshold={0.5}
         ListFooterComponent={
           isFetchingNextPage ? (
-            <View className="py-4">
+            <View className="h-105 w-full">
               <LoaderCard />
             </View>
           ) : null

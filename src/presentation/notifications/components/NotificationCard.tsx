@@ -1,7 +1,17 @@
 import Entypo from "@expo/vector-icons/Entypo";
 import { View, Text } from "react-native";
 
-export default function NotificationCard() {
+type NotificationCardProps = {
+  id: string;
+  title: string;
+  body: string;
+};
+
+export default function NotificationCard({
+  id,
+  title,
+  body,
+}: NotificationCardProps) {
   return (
     <View
       className="border-l-3 rounded-xl p-5 border-primary-color bg-primary-color/30 flex-row
@@ -12,12 +22,8 @@ export default function NotificationCard() {
       </View>
 
       <View className="gap-y-3  flex-1">
-        <Text className="text-2xl font-bold text-slate-700">
-          Petición Aceptada
-        </Text>
-        <Text className="shrink text-slate-700">
-          Melvin Potter te ha aceptado la solicitud de adopción.
-        </Text>
+        <Text className="text-2xl font-bold text-slate-700">{title}</Text>
+        <Text className="shrink text-slate-700">{body}</Text>
       </View>
     </View>
   );

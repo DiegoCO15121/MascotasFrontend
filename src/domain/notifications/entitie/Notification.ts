@@ -1,3 +1,5 @@
 export interface Notification {
-    content: string
+  title: string;
+  body: string;
+  id: string;
 }

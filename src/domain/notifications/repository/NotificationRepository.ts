@@ -1,7 +1,9 @@
-import { Notification } from "../entitie/Notification"
+import { getNotificationsArgs } from "../dto/getNotificationsArgs"
+import { NotificationsResponse } from "../responses/getNotificationsResponse"
+
 
 export interface NotificationRepository {
     registerPushToken(token: string) : Promise<void>
 
-    getNotifications(): Promise<Notification[]>
+    getNotifications(args: getNotificationsArgs): Promise<NotificationsResponse>
 }

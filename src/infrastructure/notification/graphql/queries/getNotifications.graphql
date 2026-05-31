@@ -1,0 +1,11 @@
+query Notifications($cursor: String, $limit: Int) {
+  notifications(cursor: $cursor, limit: $limit) {
+    data {
+      title
+      body
+      id
+    }
+    hasNextPage
+    cursor
+  }
+}
