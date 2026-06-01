@@ -4,8 +4,9 @@ import { View } from "react-native";
 
 export default function register() {
   return (
-    <View>
-      <RegisterScreen />
-    </View>
+  
+      <View style={{flex: 1}}>
+        <RegisterScreen />
+      </View>
   );
 }

@@ -6,7 +6,7 @@ import { Image, Text, View } from "react-native";
 
 export default function LoginScreen() {
   return (
-    <View className="h-screen gap-y-10">
+    <View className="gap-y-10">
       <View className="gap-y-7 mt-10">
         <Text className="text-3xl text-center font-bold text-slate-700">
           ¡Bienvenido de nuevo!

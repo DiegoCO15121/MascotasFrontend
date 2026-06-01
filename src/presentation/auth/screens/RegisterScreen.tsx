@@ -8,7 +8,7 @@ import StepTwo from "../components/register/StepTwo";
 import { useRegisterForm } from "../hooks/register/useRegisterForm";
 import { Link } from "expo-router";
 import { FormProvider } from "react-hook-form";
-import { Animated, Dimensions, Text, View } from "react-native";
+import { Animated, Dimensions, ScrollView, Text, View } from "react-native";
 import React, { useRef, useState } from "react";
 
 const { width } = Dimensions.get("window");
@@ -35,65 +35,67 @@ export default function RegisterScreen() {
 
   return (
     <FormProvider {...methods}>
-      <View className="flex-1 gap-y-10 my-10">
-        <View className="gap-y-3 ">
-          <Text className="text-3xl text-center font-bold text-slate-700">
-            Crea tu Cuenta
-          </Text>
+      <ScrollView>
+        <View className="flex-1 gap-y-10 my-10">
+          <View className="gap-y-3 ">
+            <Text className="text-3xl text-center font-bold text-slate-700">
+              Crea tu Cuenta
+            </Text>
 
-          <Text className=" text-center text-lg text-slate-500">
-            Únete a nuestra comunidad y encuentra a tu nuevo mejor amigo hoy.
-          </Text>
-        </View>
-
-        <Animated.View
-          style={{
-            flexDirection: "row",
-            width: width * 2,
-            transform: [{ translateX }],
-          }}
-        >
-          <View style={{ width }} className="pr-10">
-            {step === 0 && <StepOne />}
-          </View>
-
-          <View style={{ width }} className="pr-10 gap-y-5">
-            {step === 1 && <StepTwo />}
-            <StandarButton text="Crear Cuenta" onPress={submit} />
-          </View>
-        </Animated.View>
-
-        <View className="items-center">
-          <ArrowButton
-            onPress={step === 0 ? handleNext : () => goToStep(0)}
-            right={step === 0}
-          />
-        </View>
-
-        <View className="gap-y-10">
-          <View className="relative">
-            <View className="border border-slate-200 w-full " />
-            <Text
-              className="bg-slate-100 text-slate-500 absolute self-center-safe 
-                        -translate-y-3 px-2 rounded-xl uppercase "
-            >
-              O regístrare con
+            <Text className=" text-center text-lg text-slate-500">
+              Únete a nuestra comunidad y encuentra a tu nuevo mejor amigo hoy.
             </Text>
           </View>
 
-          <SocialMediaButtons />
+          <Animated.View
+            style={{
+              flexDirection: "row",
+              width: width * 2,
+              transform: [{ translateX }],
+            }}
+          >
+            <View style={{ width }} className="pr-10">
+              {step === 0 && <StepOne />}
+            </View>
 
-          <View className="flex flex-row gap-x-2 justify-center">
-            <Text className="">¿Ya tienes cuenta?</Text>
+            <View style={{ width }} className="pr-10 gap-y-5">
+              {step === 1 && <StepTwo />}
+              <StandarButton text="Crear Cuenta" onPress={submit} />
+            </View>
+          </Animated.View>
 
-            <Link href={"/auth/login"}>
-              <Text className="text-primary-color underline">
-                Iniciar Sesión
+          <View className="items-center">
+            <ArrowButton
+              onPress={step === 0 ? handleNext : () => goToStep(0)}
+              right={step === 0}
+            />
+          </View>
+
+          <View className="gap-y-10">
+            <View className="relative">
+              <View className="border border-slate-200 w-full " />
+              <Text
+                className="bg-slate-100 text-slate-500 absolute self-center-safe 
+                        -translate-y-3 px-2 rounded-xl uppercase "
+              >
+                O regístrare con
               </Text>
-            </Link>
+            </View>
+
+            <SocialMediaButtons />
+
+            <View className="flex flex-row gap-x-2 justify-center">
+              <Text className="">¿Ya tienes cuenta?</Text>
+
+              <Link href={"/auth/login"}>
+                <Text className="text-primary-color underline">
+                  Iniciar Sesión
+                </Text>
+              </Link>
+            </View>
           </View>
         </View>
-      </View>
+      </ScrollView>
     </FormProvider>
   );
 }

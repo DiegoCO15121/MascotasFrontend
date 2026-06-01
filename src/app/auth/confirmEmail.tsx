@@ -4,7 +4,7 @@ import ConfirmEmailScreen from '@/presentation/auth/screens/ConfirmEmailScreen'
 
 export default function confirmEmail() {
   return (
-    <View>
+    <View style={{flex: 1}}>
       <ConfirmEmailScreen />
     </View>
   )
