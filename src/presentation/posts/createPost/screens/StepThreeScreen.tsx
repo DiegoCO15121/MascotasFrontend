@@ -49,78 +49,80 @@ export default function StepThreeScreen() {
   const { data, isLoading } = usePostLocation({ control });
 
   return (
-    <View className="flex-1 gap-y-8 h-auto my-10">
-      <Text className="text-center text-xl font-bold text-slate-700 uppercase shrink">
-        Datos Específicos de la publicación
-      </Text>
+    <ScrollView>
+      <View className="flex-1 gap-y-8 h-auto my-10">
+        <Text className="text-center text-xl font-bold text-slate-700 uppercase shrink">
+          Datos Específicos de la publicación
+        </Text>
 
-      <View className={`${currentImages.length === 0 ? "items-center" : ""}`}>
-        <ScrollView horizontal>
-          <View
-            className={`flex-row h-full p-3 ${currentImages.length === 0 ? "" : "gap-x-10"}`}
-          >
-            {Array.from({ length: totalSlots }).map((_, index) => (
-              <InputImage
-                value={currentImages[index]}
-                onPress={handlePickImage}
-                variant="square"
-                isProfilePicture={false}
-                key={index}
-              />
-            ))}
-          </View>
-        </ScrollView>
-        <Text className="text-red-500">{imagesError?.message}</Text>
-      </View>
+        <View className={`${currentImages.length === 0 ? "items-center" : ""}`}>
+          <ScrollView horizontal>
+            <View
+              className={`flex-row h-full p-3 ${currentImages.length === 0 ? "" : "gap-x-10"}`}
+            >
+              {Array.from({ length: totalSlots }).map((_, index) => (
+                <InputImage
+                  value={currentImages[index]}
+                  onPress={handlePickImage}
+                  variant="square"
+                  isProfilePicture={false}
+                  key={index}
+                />
+              ))}
+            </View>
+          </ScrollView>
+          <Text className="text-red-500">{imagesError?.message}</Text>
+        </View>
 
-      <UbicationButton
-        onPress={() => setShowModal(true)}
-        currentLocation={data?.address}
-        isLoading={isLoading || !data}
-        label={
-          postType === POST_TYPE.LOST
-            ? "Última Ubicación de la Mascota"
-            : "Ubicación de adopción"
-        }
-      />
+        <UbicationButton
+          onPress={() => setShowModal(true)}
+          currentLocation={data?.address}
+          isLoading={isLoading || !data}
+          label={
+            postType === POST_TYPE.LOST
+              ? "Última Ubicación de la Mascota"
+              : "Ubicación de adopción"
+          }
+        />
 
-      {postType === POST_TYPE.LOST && (
-        <>
-          <InputForm
-            control={control}
-            label="Recompensa (MXN)"
-            name="reward"
-            placeholder="5.50"
-            keyboardType="decimal-pad"
+        {postType === POST_TYPE.LOST && (
+          <>
+            <InputForm
+              control={control}
+              label="Recompensa (MXN)"
+              name="reward"
+              placeholder="5.50"
+              keyboardType="decimal-pad"
+            />
+
+            <InputForm
+              control={control}
+              label="Detalles Adicionales"
+              name="additionalInfo"
+              placeholder="Puedes proporcionar más información para facilitar la búsqueda"
+              textArea
+            />
+          </>
+        )}
+
+        <StandarButton text="Crear Publicación" onPress={submit} />
+
+        <View className="items-center">
+          <ArrowButton
+            onPress={handleBack}
+            right={false}
+            size="size-20"
+            iconSize={30}
           />
+        </View>
 
-          <InputForm
-            control={control}
-            label="Detalles Adicionales"
-            name="additionalInfo"
-            placeholder="Puedes proporcionar más información para facilitar la búsqueda"
-            textArea
-          />
-        </>
-      )}
-
-      <StandarButton text="Crear Publicación" onPress={submit} />
-
-      <View className="items-center">
-        <ArrowButton
-          onPress={handleBack}
-          right={false}
-          size="size-20"
-          iconSize={30}
+        <LocationModal
+          name={"location"}
+          control={control}
+          title="Confirma la ubicación de la mascota"
+          isLostMap={postType === POST_TYPE.LOST}
         />
       </View>
-
-      <LocationModal
-        name={"location"}
-        control={control}
-        title="Confirma la ubicación de la mascota"
-        isLostMap={postType === POST_TYPE.LOST}
-      />
-    </View>
+    </ScrollView>
   );
 }

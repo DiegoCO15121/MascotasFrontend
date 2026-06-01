@@ -49,15 +49,11 @@ export default function AdoptionsScreen() {
           </TabsContent>
 
           <TabsContent value="applications">
-            {allMyRequest.length !== 0 ? (
-              <RequestContent
-                data={allMyRequest}
-                isLoading={isLoadingMyRequest}
-                isMyRequest={true}
-              />
-            ) : (
-              <>{/* <EmptyState isMyRequest={false} /> */}</>
-            )}
+            <RequestContent
+              data={allMyRequest}
+              isLoading={isLoadingMyRequest}
+              isMyRequest={true}
+            />
           </TabsContent>
         </TabsContentWrapper>
       </Tabs>

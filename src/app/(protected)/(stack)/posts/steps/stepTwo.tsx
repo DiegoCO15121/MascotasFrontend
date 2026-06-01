@@ -4,7 +4,7 @@ import StepTwoScreen from "@/presentation/posts/createPost/screens/StepTwoScreen
 
 export default function stepTwo() {
   return (
-    <View>
+    <View style={{flex: 1}}>
       <StepTwoScreen />
     </View>
   );

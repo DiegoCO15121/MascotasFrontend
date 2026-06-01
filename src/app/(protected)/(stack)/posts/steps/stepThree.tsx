@@ -4,7 +4,7 @@ import StepThreeScreen from '@/presentation/posts/createPost/screens/StepThreeSc
 
 export default function index() {
   return (
-    <View>
+    <View style={{flex: 1}}>
       <StepThreeScreen />
     </View>
   )

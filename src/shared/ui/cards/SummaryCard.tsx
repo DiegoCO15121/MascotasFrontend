@@ -11,6 +11,7 @@ import ActionButton from "../buttons/ActionButton";
 type SummaryCardProps = {
   data: PostWithUser;
   isMyPost?: boolean;
+  isLostPost?: boolean;
   handleAction?: (postId: string) => void;
 };
 
@@ -21,6 +22,8 @@ export default function SummaryCard({
 }: SummaryCardProps) {
   const router = useRouter();
   const isAdoption = data.postType === POST_TYPE.ADOPTION;
+
+  
 
   const route = isMyPost ? "/posts/edit/[postId]" : "/posts/detail/[postId]";
 

@@ -9,6 +9,8 @@ import { useRef, useState } from "react";
 import { useGetLostPost } from "../hooks/usGetLostPost";
 import ScrollTopButton from "@/shared/ui/buttons/ScrollTopButton";
 import { useScrollTop } from "@/shared/hooks/useScrollTop";
+import EmptyPosts from "@/presentation/posts/shared/components/EmptyPosts";
+import RecentlyLostEmpty from "../components/RecentlyLostEmpty";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type FeedItem = PostWithUser & { isSkeleton: false };
@@ -73,9 +75,12 @@ export default function Feed() {
         }}
         scrollEventThrottle={16}
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={handleRefresh} colors={["#80c8ed"]} />
+          <RefreshControl
+            refreshing={isRefetching}
+            onRefresh={handleRefresh}
+            colors={["#80c8ed"]}
+          />
         }
-
         data={posts}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingBottom: 30, gap: 20, paddingTop: 30 }}
@@ -99,16 +104,17 @@ export default function Feed() {
                     </View>
                   ) : (
                     <>
-                    {/* <View className="size-70">
-                      <LoaderCard />
-                    </View> */}
-                      <MiniCard data={item} /> 
+                      <MiniCard data={item} />
                     </>
-                   
                   )
                 }
-                contentContainerStyle={{ gap: 20 }}
+                contentContainerStyle={{ gap: 20, width: "100%" }}
                 showsHorizontalScrollIndicator={false}
+                ListEmptyComponent={
+                  <View className="justify-center items-center w-full">
+                    <RecentlyLostEmpty />
+                  </View>
+                }
                 /*  onEndReached={() => {
                 if(hasNextPage && !isFetchingNextPage) {
                   fetchNextPage();
@@ -123,7 +129,7 @@ export default function Feed() {
             <Filters value={filter} onChange={setFilter} />
           </View>
         }
-        renderItem={({ item }) =>
+        renderItem={({ item }: { item: SkeletonItem | FeedItem }) =>
           item.isSkeleton ? (
             <View className="h-105 w-full">
               <LoaderCard />
@@ -145,6 +151,7 @@ export default function Feed() {
             </View>
           ) : null
         }
+        ListEmptyComponent={<EmptyPosts isMyPosts={false} />}
       />
       {showScrollTop && <ScrollTopButton scrollToTop={scrollToTop} />}
     </>
