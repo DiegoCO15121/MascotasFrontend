@@ -1,4 +1,4 @@
-import { Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import React from "react";
 import CarouselComponent from "@/shared/ui/paralax/CarouselComponent";
 import { Accordion } from "@/shared/ui/gluestack/accordion";
@@ -16,7 +16,8 @@ export default function EditPostScreen() {
   const isLostPost = data?.petPost.postType === POST_TYPE.LOST;
 
   return (
-    <View className="gap-y-10 mb-10 flex-1">
+    <ScrollView keyboardShouldPersistTaps='always'>
+      <View className="gap-y-10 mb-10 flex-1">
       <View className="items-center">
         <CarouselComponent
           images={data?.petPost.images ?? []}
@@ -60,5 +61,6 @@ export default function EditPostScreen() {
 
       <StandarButton text="Guardar Cambios" onPress={submit} />
     </View>
+    </ScrollView>
   );
 }

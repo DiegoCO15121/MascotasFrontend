@@ -29,7 +29,7 @@ export default function StepTwoScreen() {
   const router = useRouter();
 
   const handleBack = () => {
-    router.replace("/(protected)/(stack)/posts/steps/stepOne");
+    router.replace("/posts/steps/stepOne");
   };
 
   const handleNext = async () => {
@@ -55,7 +55,7 @@ export default function StepTwoScreen() {
   const { data, isLoading } = useGetBreeds({ search, specie });
 
   return (
-    <ScrollView>
+    <ScrollView keyboardShouldPersistTaps='always' >
       <View className="flex-1 gap-y-10  my-10">
         <Text className="text-center text-xl font-bold text-slate-700 uppercase shrink">
           Datos Específicos de la Mascota

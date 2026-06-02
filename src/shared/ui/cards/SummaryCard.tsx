@@ -23,8 +23,6 @@ export default function SummaryCard({
   const router = useRouter();
   const isAdoption = data.postType === POST_TYPE.ADOPTION;
 
-  
-
   const route = isMyPost ? "/posts/edit/[postId]" : "/posts/detail/[postId]";
 
   return (
@@ -152,6 +150,12 @@ export default function SummaryCard({
               className={`px-4 py-1.5 rounded-full w-full ${
                 isAdoption ? "bg-primary-color" : "bg-red-100"
               }`}
+              onPress={() =>
+                router.push({
+                  pathname: route,
+                  params: { postId: data.id },
+                })
+              }
             >
               <Text
                 className={`text-lg font-semibold text-center ${

@@ -40,7 +40,7 @@ export const useLogin = () => {
         console.error(error);
       }
 
-      router.replace("/(protected)/(tabs)/home");
+      router.replace("/home");
     },
 
     onError: (error) => {

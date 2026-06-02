@@ -16,7 +16,7 @@ export default function NotificationsScreen() {
   const { data, fetchNextPage, hasNextPage, isLoading } = useGetNotifications(
     {},
   );
-  console.log("dataPages:", data?.pages);
+
 
   const allNotifications = data?.pages.flatMap((page) => page.data) ?? [];
 
@@ -27,7 +27,6 @@ export default function NotificationsScreen() {
         isSkeleton: false as const,
       }));
 
-  console.log("allNotifications: ", allNotifications);
 
   return (
     <>

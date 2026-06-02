@@ -46,6 +46,7 @@ export default function MyPostsScreen() {
 
   const { scrollToTop, showScrollTop, setShowScrollTop, flatListRef } = useScrollTop();
 
+  console.log(isLoading)
   return (
     <>
       <FlatList

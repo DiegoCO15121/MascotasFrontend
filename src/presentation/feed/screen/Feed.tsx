@@ -108,7 +108,7 @@ export default function Feed() {
                     </>
                   )
                 }
-                contentContainerStyle={{ gap: 20, width: "100%" }}
+                contentContainerStyle={{ gap: 20 }}
                 showsHorizontalScrollIndicator={false}
                 ListEmptyComponent={
                   <View className="justify-center items-center w-full">

@@ -9,7 +9,7 @@ export default function _layout() {
   useEffect(() => {
     const isIndex = segments[segments.length - 1] === "steps";
     if (isIndex) {
-      router.replace("/(protected)/(stack)/posts/steps/stepOne");
+      router.replace("/posts/steps/stepOne");
     }
   }, []);
 

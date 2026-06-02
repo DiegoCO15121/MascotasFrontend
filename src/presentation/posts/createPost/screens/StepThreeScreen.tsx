@@ -29,7 +29,7 @@ export default function StepThreeScreen() {
 
   const router = useRouter();
   const handleBack = () => {
-    router.replace("/(protected)/(stack)/posts/steps/stepTwo");
+    router.replace("/posts/steps/stepTwo");
   };
   const { getValues, setValue, watch, control } =
     useFormContext<CreatePostFormValuesType>();

@@ -4,7 +4,7 @@ import { View, Animated, Easing } from "react-native";
 export default function MainSpinner({
   size = 1,
   ballColor = "#62748e",
-  shadowColor = "#51a2ff",
+  shadowColor = "#80c8ed",
 }) {
   const animation = useRef(new Animated.Value(0)).current;
 

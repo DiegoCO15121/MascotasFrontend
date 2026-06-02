@@ -5,7 +5,7 @@ import React, { PropsWithChildren } from "react";
 export default function AuthGuard({ children }: PropsWithChildren) {
   const { isAuthenticated } = useAuthSessionStore();
 
-  if (isAuthenticated) return <Redirect href={"/(protected)/(tabs)/home"} />;
+  if (isAuthenticated) return <Redirect href={"/home"} />;
   
   return <>{children}</>;
 }

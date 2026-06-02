@@ -58,14 +58,14 @@ export default function DetailPostScreen() {
     lng: location.longitude,
   });
 
-  if (isError) return <Redirect href={"/(protected)/(tabs)/home"} />;
+  if (isError) return <Redirect href={"/home"} />;
 
   const isLostPost = data?.petPost.postType === POST_TYPE.LOST;
 
   if (data)
     return (
       <ScrollView
-        keyboardShouldPersistTaps="handled"
+        keyboardShouldPersistTaps='always'
         contentContainerStyle={{ flexGrow: 1, gap: 40, paddingBottom: 40 }}
       >
         <View className="gap-y-10 mb-10 flex-1">

@@ -1,4 +1,4 @@
-import { View, Text, Image } from "react-native";
+import { View, Text, Image, ScrollView } from "react-native";
 import React, { useEffect, useState } from "react";
 import CarouselComponent from "@/shared/ui/paralax/CarouselComponent";
 import PetHealtComponent from "../components/PetHealtComponent";
@@ -71,7 +71,8 @@ export default function AdoptionDetailScreen() {
 
   if (data)
     return (
-      <View className="gap-y-15 flex-1 mb-10">
+      <ScrollView>
+        <View className="gap-y-15 flex-1 mb-10">
         <View className="gap-y-5 bg-white px-5 py-7 rounded-xl">
           <View className="flex-row justify-between items-center">
             <Text className="text-slate-500 font-semibold">
@@ -230,5 +231,6 @@ export default function AdoptionDetailScreen() {
           )}
         </View>
       </View>
+      </ScrollView>
     );
 }
