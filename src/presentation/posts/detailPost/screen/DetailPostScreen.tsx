@@ -1,4 +1,11 @@
-import { View, Text, ScrollView, Image } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import PetDetailCard from "../components/PetDetailCard";
 import { StandarButton } from "@/shared/ui/buttons";
@@ -64,225 +71,233 @@ export default function DetailPostScreen() {
 
   if (data)
     return (
-      <ScrollView
-        keyboardShouldPersistTaps='always'
-        contentContainerStyle={{ flexGrow: 1, gap: 40, paddingBottom: 40 }}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <View className="gap-y-10 mb-10 flex-1">
-          <View className="items-center">
-            <CarouselComponent
-              images={data.petPost.images ?? []}
-              bottomData={
-                isLostPost
-                  ? formatDaysAgo(data.petPost.lostPost?.lastSeenDate ?? "")
-                  : undefined
-              }
-            />
-          </View>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ flexGrow: 1, gap: 40, paddingBottom: 40 }}
+        >
+          <View className="gap-y-10 mb-10 flex-1">
+            <View className="items-center">
+              <CarouselComponent
+                images={data.petPost.images ?? []}
+                bottomData={
+                  isLostPost
+                    ? formatDaysAgo(data.petPost.lostPost?.lastSeenDate ?? "")
+                    : undefined
+                }
+              />
+            </View>
 
-          <View className="bg-white rounded-xl p-10 gap-y-5">
-            <View className="flex-row">
-              <Text
-                className={`rounded-full py-1 px-3 font-bold  text-center uppercase text-xl 
+            <View className="bg-white rounded-xl p-10 gap-y-5">
+              <View className="flex-row">
+                <Text
+                  className={`rounded-full py-1 px-3 font-bold  text-center uppercase text-xl 
           ${
             !isLostPost
               ? "bg-primary-color text-cyan-700"
               : "bg-red-200 text-red-700"
           }`}
-              >
-                {translatePostType(data.petPost.postType)}
-              </Text>
-            </View>
-            <View>
-              <Text className="text-primary-color text-lg font-black">
-                Descripción de la mascota:
-              </Text>
-              <Text className="text-lg text-slate-700 text-justify">
-                {data.petPost.pet.description}
-              </Text>
-            </View>
-
-            {data.petPost.lostPost?.additionalInfo && (
+                >
+                  {translatePostType(data.petPost.postType)}
+                </Text>
+              </View>
               <View>
                 <Text className="text-primary-color text-lg font-black">
-                  Detalles adicionales:
+                  Descripción de la mascota:
                 </Text>
                 <Text className="text-lg text-slate-700 text-justify">
-                  {data.petPost.lostPost.additionalInfo}
+                  {data.petPost.pet.description}
                 </Text>
               </View>
-            )}
 
-            {isLostPost && (
-              <>
-                <View className="border border-slate-200 w-full" />
-
+              {data.petPost.lostPost?.additionalInfo && (
                 <View>
-                  <View className="flex-row items-center gap-1.5">
-                    <Feather name="calendar" size={15} color="#94a3b8" />
+                  <Text className="text-primary-color text-lg font-black">
+                    Detalles adicionales:
+                  </Text>
+                  <Text className="text-lg text-slate-700 text-justify">
+                    {data.petPost.lostPost.additionalInfo}
+                  </Text>
+                </View>
+              )}
 
-                    <Text className="text-slate-500 text-lg">
-                      Ultimo visto:{" "}
-                    </Text>
-                    <Text className="text-slate-500 text-lg">
-                      {formatDate(data.petPost.lostPost?.lastSeenDate ?? "")}
-                    </Text>
-                  </View>
+              {isLostPost && (
+                <>
+                  <View className="border border-slate-200 w-full" />
 
-                  <View className="flex-row items-center gap-1.5">
-                    <Feather name="clock" size={15} color="#94a3b8" />
-
-                    <Text className="text-slate-500 text-lg">
-                      Ultima hora de visto:{" "}
-                    </Text>
-                    <Text className="text-slate-500 text-lg">
-                      {data.petPost.lostPost?.lastSeenTime} hrs
-                    </Text>
-                  </View>
-
-                  {data.petPost.lostPost?.reward && (
+                  <View>
                     <View className="flex-row items-center gap-1.5">
-                      <MaterialIcons
-                        name="attach-money"
-                        size={20}
-                        color="#ebc454"
-                      />
+                      <Feather name="calendar" size={15} color="#94a3b8" />
 
                       <Text className="text-slate-500 text-lg">
-                        Recompensa:{" "}
+                        Ultimo visto:{" "}
                       </Text>
                       <Text className="text-slate-500 text-lg">
-                        ${data.petPost.lostPost?.reward} MXN
+                        {formatDate(data.petPost.lostPost?.lastSeenDate ?? "")}
                       </Text>
                     </View>
-                  )}
-                </View>
-              </>
-            )}
-          </View>
 
-          <View className="flex-1 gap-y-7">
-            <View className="gap-y-5">
-              <View className="flex-row items-center gap-x-5">
-                <View className="size-17 rounded-full overflow-hidden bg-slate-100 shrink-0">
-                  {data.petPost.user.profileImage ? (
-                    <Image
-                      source={{ uri: data.petPost.user.profileImage }}
-                      resizeMode="cover"
-                      className="w-full h-full"
-                    />
-                  ) : (
-                    <View className="w-full h-full items-center justify-center">
-                      <NoProfilePicture />
+                    <View className="flex-row items-center gap-1.5">
+                      <Feather name="clock" size={15} color="#94a3b8" />
+
+                      <Text className="text-slate-500 text-lg">
+                        Ultima hora de visto:{" "}
+                      </Text>
+                      <Text className="text-slate-500 text-lg">
+                        {data.petPost.lostPost?.lastSeenTime} hrs
+                      </Text>
                     </View>
-                  )}
-                </View>
-                <Text className="text-2xl text-slate-700 font-bold">
-                  Propietario:{" "}
-                  {data.petPost.user.person
-                    ? data.petPost.user.person.firstName
-                    : data.petPost.user.shelter?.name}
-                </Text>
-              </View>
 
-              {data.petPost.user.shelter && (
-                <Text className="text-slate-500 text-justify text-lg">
-                  {data.petPost.user.shelter.description}
-                </Text>
+                    {data.petPost.lostPost?.reward && (
+                      <View className="flex-row items-center gap-1.5">
+                        <MaterialIcons
+                          name="attach-money"
+                          size={20}
+                          color="#ebc454"
+                        />
+
+                        <Text className="text-slate-500 text-lg">
+                          Recompensa:{" "}
+                        </Text>
+                        <Text className="text-slate-500 text-lg">
+                          ${data.petPost.lostPost?.reward} MXN
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                </>
               )}
             </View>
 
-            <View className="gap-y-5">
-              <View>
-                <Text className="text-slate-500 font-bold text-xl">
-                  {!isLostPost
-                    ? "Ubicación de adpción:"
-                    : "Última ubicación conocida:"}
-                </Text>
-
-                {isLoadingAddress ? (
-                  <View className="flex-1">
-                    <SecondarySpinner size={0.25} />
+            <View className="flex-1 gap-y-7">
+              <View className="gap-y-5">
+                <View className="flex-row items-center gap-x-5">
+                  <View className="size-17 rounded-full overflow-hidden bg-slate-100 shrink-0">
+                    {data.petPost.user.profileImage ? (
+                      <Image
+                        source={{ uri: data.petPost.user.profileImage }}
+                        resizeMode="cover"
+                        className="w-full h-full"
+                      />
+                    ) : (
+                      <View className="w-full h-full items-center justify-center">
+                        <NoProfilePicture />
+                      </View>
+                    )}
                   </View>
-                ) : (
-                  <Text className="text-primary-color font-semibold text-lg">
-                    {addressData?.address
-                      ? addressData.address
-                      : "No fue posible recuperar la dirección"}
+                  <Text className="text-2xl text-slate-700 font-bold">
+                    Propietario:{" "}
+                    {data.petPost.user.person
+                      ? data.petPost.user.person.firstName
+                      : data.petPost.user.shelter?.name}
+                  </Text>
+                </View>
+
+                {data.petPost.user.shelter && (
+                  <Text className="text-slate-500 text-justify text-lg">
+                    {data.petPost.user.shelter.description}
                   </Text>
                 )}
               </View>
 
-              <View className="w-full h-70">
-                <AppMapView
-                  isLostMap={isLostPost}
-                  readonly
-                  latitude={data.petPost.location.latitude}
-                  longitude={data.petPost.location.longitude}
-                />
+              <View className="gap-y-5">
+                <View>
+                  <Text className="text-slate-500 font-bold text-xl">
+                    {!isLostPost
+                      ? "Ubicación de adpción:"
+                      : "Última ubicación conocida:"}
+                  </Text>
+
+                  {isLoadingAddress ? (
+                    <View className="flex-1">
+                      <SecondarySpinner size={0.25} />
+                    </View>
+                  ) : (
+                    <Text className="text-primary-color font-semibold text-lg">
+                      {addressData?.address
+                        ? addressData.address
+                        : "No fue posible recuperar la dirección"}
+                    </Text>
+                  )}
+                </View>
+
+                <View className="w-full h-70">
+                  <AppMapView
+                    isLostMap={isLostPost}
+                    readonly
+                    latitude={data.petPost.location.latitude}
+                    longitude={data.petPost.location.longitude}
+                  />
+                </View>
               </View>
             </View>
+
+            <View className="bg-white rounded-lg p-10 gap-y-10 flex-1">
+              <View className="gap-y-3">
+                <Text className="text-3xl font-black text-slate-700">
+                  {data.petPost.pet.petName}
+                </Text>
+                <Text className="font-bold text-lg text-primary-color">
+                  Raza: {data.petPost.pet.breed.name}
+                </Text>
+                <Text className="font-bold text-lg text-primary-color">
+                  Especie: {formatBreedSpecie(data.petPost.pet.breed.specie)}
+                </Text>
+              </View>
+
+              <View className="gap-y-3 flex-1">
+                <View className="gap-x-3 flex-row">
+                  <PetDetailCard
+                    title="Sexo"
+                    data={translatePetGender(data.petPost.pet.sex)}
+                  />
+                  <PetDetailCard
+                    title="Nacimiento"
+                    data={data.petPost.pet.yearOfBirth?.toString() ?? ""}
+                  />
+                </View>
+                <View className="gap-x-3 flex-row">
+                  <PetDetailCard
+                    title="Tamaño"
+                    data={translatePetSize(data.petPost.pet.size!)}
+                  />
+                  <PetDetailCard
+                    title="Color"
+                    data={data.petPost.pet.color ?? ""}
+                  />
+                </View>
+              </View>
+
+              <View>
+                {data.petPost.postType === POST_TYPE.ADOPTION ? (
+                  <StandarButton
+                    text="Enviar solicitud"
+                    onPress={() =>
+                      router.push({
+                        pathname: `/adoption/request/[postId]/stepOneRequest`,
+                        params: { postId: data.petPost.id },
+                      })
+                    }
+                    disabled={!data.canRequestAdoption.canRequest}
+                  />
+                ) : (
+                  <StandarButton
+                    text="Dejar Comentario"
+                    onPress={() => bottomSheetRef.current?.open()}
+                  />
+                )}
+              </View>
+            </View>
+
+            <CustomBottomSheet
+              postId={postId}
+              bottomSheetRef={bottomSheetRef}
+            />
           </View>
-
-          <View className="bg-white rounded-lg p-10 gap-y-10 flex-1">
-            <View className="gap-y-3">
-              <Text className="text-3xl font-black text-slate-700">
-                {data.petPost.pet.petName}
-              </Text>
-              <Text className="font-bold text-lg text-primary-color">
-                Raza: {data.petPost.pet.breed.name}
-              </Text>
-              <Text className="font-bold text-lg text-primary-color">
-                Especie: {formatBreedSpecie(data.petPost.pet.breed.specie)}
-              </Text>
-            </View>
-
-            <View className="gap-y-3 flex-1">
-              <View className="gap-x-3 flex-row">
-                <PetDetailCard
-                  title="Sexo"
-                  data={translatePetGender(data.petPost.pet.sex)}
-                />
-                <PetDetailCard
-                  title="Nacimiento"
-                  data={data.petPost.pet.yearOfBirth?.toString() ?? ""}
-                />
-              </View>
-              <View className="gap-x-3 flex-row">
-                <PetDetailCard
-                  title="Tamaño"
-                  data={translatePetSize(data.petPost.pet.size!)}
-                />
-                <PetDetailCard
-                  title="Color"
-                  data={data.petPost.pet.color ?? ""}
-                />
-              </View>
-            </View>
-
-            <View>
-              {data.petPost.postType === POST_TYPE.ADOPTION ? (
-                <StandarButton
-                  text="Enviar solicitud"
-                  onPress={() =>
-                    router.push({
-                      pathname: `/adoption/request/[postId]/stepOneRequest`,
-                      params: { postId: data.petPost.id },
-                    })
-                  }
-                  disabled={!data.canRequestAdoption.canRequest}
-                />
-              ) : (
-                <StandarButton
-                  text="Dejar Comentario"
-                  onPress={() => bottomSheetRef.current?.open()}
-                />
-              )}
-            </View>
-          </View>
-
-          <CustomBottomSheet postId={postId} bottomSheetRef={bottomSheetRef} />
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
     );
 }

@@ -17,7 +17,7 @@ export async function ensureNotificationPermission() {
   const currentStatus = await getNotificationsPermissionStatus();
 
   if (currentStatus === "granted") {
-    return true;
+    return false;
   }
 
   const requestStatus = await requestNotificationPermission();
