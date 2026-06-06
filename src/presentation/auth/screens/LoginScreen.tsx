@@ -28,7 +28,7 @@ export default function LoginScreen() {
         <LoginForm />
       </View>
 
-      <View className="relative">
+      {/* <View className="relative">
         <View className="border border-slate-200 w-full " />
         <Text
           className="bg-slate-100 text-slate-500 absolute self-center-safe 
@@ -38,7 +38,7 @@ export default function LoginScreen() {
         </Text>
       </View>
 
-      <SocialMediaButtons />
+      <SocialMediaButtons /> */}
 
       <View className="flex flex-row gap-x-2 justify-center">
         <Text className="text-slate-700">¿No tienes una cuenta?</Text>

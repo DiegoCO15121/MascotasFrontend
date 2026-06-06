@@ -72,7 +72,7 @@ export default function RegisterScreen() {
           </View>
 
           <View className="gap-y-10">
-            <View className="relative">
+            {/* <View className="relative">
               <View className="border border-slate-200 w-full " />
               <Text
                 className="bg-slate-100 text-slate-500 absolute self-center-safe 
@@ -82,7 +82,7 @@ export default function RegisterScreen() {
               </Text>
             </View>
 
-            <SocialMediaButtons />
+            <SocialMediaButtons /> */}
 
             <View className="flex flex-row gap-x-2 justify-center">
               <Text className="">¿Ya tienes cuenta?</Text>

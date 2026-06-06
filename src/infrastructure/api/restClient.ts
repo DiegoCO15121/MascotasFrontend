@@ -23,15 +23,16 @@ const processQueue = (error?: any) => {
 };
 
 export function createHttpClient(secureStorageRepo: SecureStorage) {
-  const client = axios.create({ baseURL });
+  const client = axios.create({
+    baseURL,
+    timeout: 15000,
+  });
 
   client.interceptors.request.use(async (config) => {
     const token = await secureStorageRepo.getAccessToken();
-
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-
     return config;
   });
 
@@ -40,12 +41,16 @@ export function createHttpClient(secureStorageRepo: SecureStorage) {
     async (error) => {
       const originalRequest = error.config;
 
+      if (!error.response) {
+        return Promise.reject(
+          new Error("Sin conexión o el servidor tardó demasiado en responder")
+        );
+      }
+
       if (error.response?.status === 401 && !originalRequest._retry) {
         if (isRefreshing) {
           return new Promise((resolve, reject) => {
-            failedQueue.push(() => {
-              resolve(client(originalRequest));
-            });
+            failedQueue.push(() => resolve(client(originalRequest)));
             failedQueue.push(reject);
           });
         }
