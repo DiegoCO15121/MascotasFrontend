@@ -31,10 +31,13 @@ export default function StatusButton({
 
   const isReadOnly = readOnly || config.transitions.length === 0;
 
-  const selectData = config.transitions.map((s) => ({
-    label: translateAdoptionStatus(s),
-    value: s,
-  }));
+   const selectData = [
+    { label: config.label, value: initialStatus },
+    ...config.transitions.map((s) => ({
+      label: translateAdoptionStatus(s),
+      value: s,
+    })),
+  ];
 
   const handleChange = (value: string) => {
     const next = value as REQUEST_STATUS;
