@@ -3,6 +3,7 @@ import { View, Text, FlatList } from "react-native";
 import { useGetNotifications } from "../hooks/useGetNotifications";
 import { Notification } from "@/infrastructure/graphql/generated/graphql";
 import EmptyNotifications from "../components/EmptyNotification";
+import SecondarySpinner from "@/shared/loading/ui/SecondarySpinner";
 
 type SkeletonItem = { id: string; isSkeleton: true };
 type NotificationItem = Notification & { isSkeleton: false };
@@ -13,9 +14,13 @@ const SKELETON_DATA: SkeletonItem[] = Array.from({ length: 4 }, (_, i) => ({
 }));
 
 export default function NotificationsScreen() {
-  const { data, fetchNextPage, hasNextPage, isLoading } = useGetNotifications(
-    {},
-  );
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+  } = useGetNotifications({});
 
 
   const allNotifications = data?.pages.flatMap((page) => page.data) ?? [];
@@ -54,6 +59,15 @@ export default function NotificationsScreen() {
           <View className="mt-30">
             <EmptyNotifications />
           </View>
+        }
+        onEndReached={() => {
+          if (hasNextPage && !isFetchingNextPage) {
+            fetchNextPage();
+          }
+        }}
+        onEndReachedThreshold={0.4}
+        ListFooterComponent={
+          isFetchingNextPage ? <SecondarySpinner size={0.2} /> : null
         }
       />
     </>

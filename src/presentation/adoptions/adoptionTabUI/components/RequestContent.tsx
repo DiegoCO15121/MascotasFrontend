@@ -4,11 +4,14 @@ import React from "react";
 import { FlatList } from "react-native-gesture-handler";
 import { AdoptionRequestDataResponseType } from "@/domain/adoption/responses/adoptionRequestsResponses";
 import EmptyRequest from "./EmptyRequest";
+import SecondarySpinner from "@/shared/loading/ui/SecondarySpinner";
 
 type RequestContentProps = {
   data: AdoptionRequestDataResponseType[];
+  isFetchingNextPage: boolean;
   isLoading: boolean;
   isMyRequest: boolean;
+  onEndReached: () => void;
 };
 
 type SkeletonItem = { id: string; isSkeleton: true };
@@ -21,8 +24,10 @@ const SKELETON_DATA: SkeletonItem[] = Array.from({ length: 4 }, (_, i) => ({
 
 export default function RequestContent({
   data,
+  isFetchingNextPage,
   isLoading,
   isMyRequest,
+  onEndReached,
 }: RequestContentProps) {
   const request: (SkeletonItem | AdoptionItem)[] = isLoading
     ? SKELETON_DATA
@@ -67,6 +72,11 @@ export default function RequestContent({
         <View className="flex-1">
           <EmptyRequest myRequest={isMyRequest} />
         </View>
+      }
+      onEndReached={onEndReached}
+      onEndReachedThreshold={0.4}
+      ListFooterComponent={
+        isFetchingNextPage ? <SecondarySpinner size={0.2} /> : null
       }
     />
   );

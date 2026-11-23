@@ -5,10 +5,12 @@ export const useGetComments = ({
   petPostId,
   parentId,
   limit = 5,
+  enabled = true,
 }: {
   petPostId: string;
   parentId?: string;
   limit?: number;
+  enabled?: boolean;
 }) => {
   const { comment } = useAppContainer();
 
@@ -30,6 +32,7 @@ export const useGetComments = ({
       return lastPage.hasNextPage ? lastPage.cursor : undefined;
     },
 
+    enabled,
     retry: 3,
   });
 };

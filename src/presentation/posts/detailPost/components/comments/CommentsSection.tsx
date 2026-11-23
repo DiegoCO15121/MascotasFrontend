@@ -1,33 +1,32 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { CommentItem } from "../../interface/CommentItem";
 import { useGetComments } from "../../hooks/comments/useGetComments";
 import { rootComments } from "../../utils/rootComments";
 import CommentCard from "./CommentCard";
 import { View } from "react-native";
-import { mappedReplies } from "../../utils/mappedReplies";
 import { BottomSheetFlatList } from "@/shared/ui/gluestack/bottomsheet";
 import { removeNestedReplies } from "../../utils/removeRepliesRecursively";
+import {
+  reconcileRootComments,
+  replaceCommentReplies,
+} from "../../utils/commentThread";
+import SecondarySpinner from "@/shared/loading/ui/SecondarySpinner";
 
 export default function CommentsSection({ postId }: { postId: string }) {
   const [flatList, setFlatList] = useState<CommentItem[]>([]);
 
-  const { data } = useGetComments({ petPostId: postId });
-  const allComments = data?.pages.flatMap((page) => page.data) ?? [];
+  const commentsQuery = useGetComments({ petPostId: postId });
+  const allComments = useMemo(
+    () => commentsQuery.data?.pages.flatMap((page) => page.data) ?? [],
+    [commentsQuery.data],
+  );
 
   useEffect(() => {
-    if (!data) return;
+    if (!commentsQuery.data) return;
 
     const rooted = rootComments({ response: allComments });
-
-    setFlatList((current) => {
-      if (current.length === 0) return rooted;
-
-      const currentIds = new Set(current.map((c) => c.id));
-      const newRoots = rooted.filter((c) => !currentIds.has(c.id));
-      if (newRoots.length === 0) return current;
-      return [...current, ...newRoots];
-    });
-  }, [data]);
+    setFlatList((current) => reconcileRootComments(current, rooted));
+  }, [allComments, commentsQuery.data]);
 
   const [selectedCommentId, setSelectedCommentId] = useState<string>();
 
@@ -41,6 +40,10 @@ export default function CommentsSection({ postId }: { postId: string }) {
         );
       });
 
+      if (selectedCommentId === comment.id) {
+        setSelectedCommentId(undefined);
+      }
+
       return;
     }
 
@@ -50,42 +53,36 @@ export default function CommentsSection({ postId }: { postId: string }) {
   const repliesQuery = useGetComments({
     petPostId: postId,
     parentId: selectedCommentId,
+    enabled: Boolean(selectedCommentId),
   });
 
-  const allReplies =
-    repliesQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const allReplies = useMemo(
+    () => repliesQuery.data?.pages.flatMap((page) => page.data) ?? [],
+    [repliesQuery.data],
+  );
 
   useEffect(() => {
     if (!selectedCommentId) return;
-    if (!allReplies.length) return;
+    if (!repliesQuery.data) return;
 
-    setFlatList((current) => {
-      const parentIndex = current.findIndex((c) => c.id === selectedCommentId);
-      if (parentIndex === -1) return current;
+    setFlatList((current) =>
+      replaceCommentReplies(current, selectedCommentId, allReplies),
+    );
+  }, [allReplies, repliesQuery.data, selectedCommentId]);
 
-      const parentComment = current[parentIndex];
+  const handleEndReached = useCallback(() => {
+    if (repliesQuery.hasNextPage && !repliesQuery.isFetchingNextPage) {
+      repliesQuery.fetchNextPage();
+      return;
+    }
 
-      const newReplies = mappedReplies({
-        replies: allReplies,
-        comment: { ...parentComment, expanded: true },
-      });
+    if (commentsQuery.hasNextPage && !commentsQuery.isFetchingNextPage) {
+      commentsQuery.fetchNextPage();
+    }
+  }, [commentsQuery, repliesQuery]);
 
-      const withoutOldReplies = current.filter(
-        (c) => c.parentId !== selectedCommentId,
-      );
-
-      const newParentIndex = withoutOldReplies.findIndex(
-        (c) => c.id === selectedCommentId,
-      );
-
-      return [
-        ...withoutOldReplies.slice(0, newParentIndex),
-        { ...parentComment, expanded: true },
-        ...newReplies,
-        ...withoutOldReplies.slice(newParentIndex + 1),
-      ];
-    });
-  }, [allReplies, selectedCommentId]);
+  const isFetchingNextPage =
+    commentsQuery.isFetchingNextPage || repliesQuery.isFetchingNextPage;
 
   return (
     <BottomSheetFlatList
@@ -95,6 +92,11 @@ export default function CommentsSection({ postId }: { postId: string }) {
       ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
       keyExtractor={(item) => item.id}
       showsVerticalScrollIndicator
+      onEndReached={handleEndReached}
+      onEndReachedThreshold={0.4}
+      ListFooterComponent={
+        isFetchingNextPage ? <SecondarySpinner size={0.2} /> : null
+      }
       renderItem={({ item }) => (
         <CommentCard comment={item} onExpand={handleExpand} />
       )}

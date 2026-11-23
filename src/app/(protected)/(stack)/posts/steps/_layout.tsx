@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Slot, useRouter, useSegments } from "expo-router";
 import CreatePostProvider from "@/presentation/posts/createPost/provider/CreatePostProvider";
 
-export default function _layout() {
+export default function CreatePostStepsLayout() {
   const router = useRouter();
   const segments = useSegments();
 
@@ -11,7 +11,7 @@ export default function _layout() {
     if (isIndex) {
       router.replace("/posts/steps/stepOne");
     }
-  }, []);
+  }, [router, segments]);
 
   return (
     <CreatePostProvider>

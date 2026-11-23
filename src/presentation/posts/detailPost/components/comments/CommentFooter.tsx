@@ -8,15 +8,23 @@ import {
 import SendCommentButton from "./SendCommentButton";
 import { Entypo } from "@expo/vector-icons";
 import { useCurrentCommentStore } from "@/presentation/posts/shared/store/currentCommentStore";
+import { CommentFormValues } from "../../hooks/comments/useSendMessage";
 
 type CommentFooterProps = {
   props: any;
-  control: Control<any>;
+  control: Control<CommentFormValues>;
+  isSubmitting: boolean;
   isValid: boolean;
-  submit: () => void;
+  submit: () => Promise<void>;
 };
 
-export default function CommentFooter({ props, control, isValid, submit }: CommentFooterProps) {
+export default function CommentFooter({
+  props,
+  control,
+  isSubmitting,
+  isValid,
+  submit,
+}: CommentFooterProps) {
   const { currentComment, setCurrentComment } = useCurrentCommentStore();
 
   return (
@@ -40,7 +48,8 @@ export default function CommentFooter({ props, control, isValid, submit }: Comme
           name="content"
           rules={{
             required: "Contenido de comentario obligatorio",
-            validate: (value) => value.length !== 0,
+            validate: (value) =>
+              value.trim().length > 0 || "Contenido de comentario obligatorio",
           }}
           render={({ field: { value, onChange } }) => (
             <BottomSheetTextInput
@@ -52,7 +61,10 @@ export default function CommentFooter({ props, control, isValid, submit }: Comme
             />
           )}
         />
-        <SendCommentButton onPress={submit} disabled={!isValid} />
+        <SendCommentButton
+          onPress={submit}
+          disabled={!isValid || isSubmitting}
+        />
       </View>
     </BottomSheetFooter>
   );

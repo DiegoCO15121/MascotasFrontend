@@ -10,11 +10,11 @@ export const useCurrentLocation = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    /*   let cancelled = false; */
+    let cancelled = false;
 
     (async () => {
       const res = await getCurrentLocation();
-      /*   if (cancelled) return; */
+      if (cancelled) return;
 
       if ("error" in res) {
         setError(res.error ?? null);
@@ -29,9 +29,9 @@ export const useCurrentLocation = () => {
       setLoading(false);
     })();
 
-    /* return () => {
+    return () => {
       cancelled = true;
-    }; */
+    };
   }, []);
 
   return { location, error, loading };

@@ -9,11 +9,13 @@ export class CreateCommentUseCase {
     petPostId,
     parentId,
   }: CreateCommentDto): Promise<void> {
-    if (!content) throw new Error("Contenido no válido");
+    const normalizedContent = content.trim();
+
+    if (!normalizedContent) throw new Error("Contenido no válido");
     if (!petPostId) throw new Error("petPostId no válido");
 
     await this.commentRepository.createComment({
-      content,
+      content: normalizedContent,
       petPostId,
       parentId,
     });

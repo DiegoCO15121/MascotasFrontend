@@ -5,6 +5,14 @@ module.exports = ({ config }) => ({
   name: config.name,
   slug: config.slug,
 
+  ios: {
+    ...config.ios,
+    config: {
+      ...config.ios?.config,
+      googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY,
+    },
+  },
+
   android: {
     ...config.android,
     googleServicesFile: "./google-services.json",
@@ -14,6 +22,18 @@ module.exports = ({ config }) => ({
       },
     },
   },
+
+  plugins: [
+    ...(config.plugins ?? []),
+    [
+      "expo-build-properties",
+      {
+        android: {
+          usesCleartextTraffic: true,
+        },
+      },
+    ],
+  ],
 
   extra: {
     router: {},               

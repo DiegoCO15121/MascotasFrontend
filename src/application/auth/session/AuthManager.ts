@@ -2,29 +2,19 @@ import { AuthManager } from "@/core/contracts";
 import { RefreshSessionUseCase } from "./refreshSessionUseCase";
 
 export class AuthManagerImpl implements AuthManager {
-  private isRefreshing = false;
-  private pendingRequests: (() => void)[] = [];
+  private refreshPromise: Promise<void> | null = null;
 
   constructor(private refresSession: RefreshSessionUseCase) {}
 
-  async refreshToken() {
-    if (this.isRefreshing) {
-      return new Promise<void>((resolve) => {
-        this.pendingRequests.push(resolve);
-      });
+  refreshToken(): Promise<void> {
+    if (!this.refreshPromise) {
+      this.refreshPromise = this.refresSession
+        .execute()
+        .finally(() => {
+          this.refreshPromise = null;
+        });
     }
 
-    this.isRefreshing = true;
-
-    try {
-      await this.refresSession.execute();
-
-      this.pendingRequests.forEach((resolve) => resolve());
-      this.pendingRequests = [];
-    } catch (error) {
-      throw error;
-    } finally {
-      this.isRefreshing = false;
-    }
+    return this.refreshPromise;
   }
 }

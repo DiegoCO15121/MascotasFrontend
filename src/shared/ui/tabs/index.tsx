@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useRef, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { createTabs, TabsContext } from '@gluestack-ui/core/tabs/creator';
 import { UIIcon } from '@gluestack-ui/core/icon/creator';
 import {
@@ -9,19 +9,16 @@ import {
   type VariantProps,
 } from '@gluestack-ui/utils/nativewind-utils';
 import { styled } from 'nativewind';
-import { Pressable, Text, View, FlatList, Platform } from 'react-native';
+import { Pressable, Text, View, Platform } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
-  useAnimatedScrollHandler,
-  runOnJS,
 } from 'react-native-reanimated';
 import { TabsAnimatedIndicator } from './TabsAnimatedIndicator';
 
 const SCOPE = 'TABS';
 const AnimatedView = Animated.createAnimatedComponent(View);
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
 /** Styles */
 
 const tabsStyle = tva({
@@ -151,79 +148,6 @@ const TabsList = React.forwardRef<
 >(({ className, children, ...props }, ref) => {
   const context = React.useContext(TabsContext);
 
-  const flatListRef = useRef<any>(null);
-
-  if (!context) return null;
-
-  const { orientation, setScrollOffset, selectedKey, listRef } = context;
-
-  // Shared value for indicator sync
-  const animatedScrollOffset = useSharedValue(0);
-
-  /**
-   * Expose shared value to context
-   */
-  useEffect(() => {
-    if (context) {
-      // @ts-ignore
-      context.animatedScrollOffset = animatedScrollOffset;
-    }
-  }, [context, animatedScrollOffset]);
-
-  /**
-   * Auto scroll to selected tab
-   */
-  useEffect(() => {
-    if (orientation !== 'horizontal' || !selectedKey) return;
-
-    const childArray = React.Children.toArray(children);
-    const triggers = childArray.filter(
-      (child: any) => child?.type?.displayName !== 'TabsIndicator'
-    );
-
-    const selectedIndex = triggers.findIndex(
-      (child: any) => child?.props?.value === selectedKey
-    );
-
-    if (selectedIndex >= 0 && flatListRef.current) {
-      const timer = setTimeout(() => {
-        try {
-          flatListRef.current.scrollToIndex({
-            index: selectedIndex,
-            animated: true,
-            viewPosition: 0.5,
-          });
-        } catch {}
-      }, 100);
-
-      return () => clearTimeout(timer);
-    }
-  }, [selectedKey, orientation, children]);
-
-  /**
-   * Native animated scroll handler (ONLY for iOS / Android)
-   */
-  const nativeScrollHandler =
-    Platform.OS === 'web'
-      ? undefined
-      : useAnimatedScrollHandler({
-          onScroll: (event) => {
-            'worklet';
-            const x = event.contentOffset.x;
-            animatedScrollOffset.value = x;
-            runOnJS(setScrollOffset)(x);
-          },
-        });
-
-  /**
-   * Web scroll handler (JS thread)
-   */
-  const handleWebScroll = (e: any) => {
-    const x = e.nativeEvent.contentOffset.x;
-    animatedScrollOffset.value = x;
-    setScrollOffset(x);
-  };
-
   /**
    * Horizontal tabs → FlatList
    */
@@ -242,6 +166,10 @@ const TabsList = React.forwardRef<
       ),
     };
   }, [children]);
+
+  if (!context) return null;
+
+  const { orientation, listRef } = context;
 
   if (orientation === 'horizontal') {
     return (

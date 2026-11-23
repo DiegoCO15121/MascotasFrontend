@@ -2,25 +2,13 @@ import axios from "axios";
 import { Platform } from "react-native";
 import Constants from "expo-constants";
 import { SecureStorage, AuthManager } from "@/core/contracts";
+import { applyAccessToken } from "./applyAccessToken";
 
 const { apiUrlAndroid, apiUrlIos } = Constants.expoConfig?.extra ?? {};
 
 const baseURL = Platform.OS === "android" ? apiUrlAndroid : apiUrlIos;
 
 let authManagerInstance: AuthManager | null = null;
-let isRefreshing = false;
-let failedQueue: Array<(value?: any) => void> = [];
-
-const processQueue = (error?: any) => {
-  failedQueue.forEach((prom) => {
-    if (error) {
-      prom(error);
-    } else {
-      prom();
-    }
-  });
-  failedQueue = [];
-};
 
 export function createHttpClient(secureStorageRepo: SecureStorage) {
   const client = axios.create({
@@ -30,10 +18,7 @@ export function createHttpClient(secureStorageRepo: SecureStorage) {
 
   client.interceptors.request.use(async (config) => {
     const token = await secureStorageRepo.getAccessToken();
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
+    return applyAccessToken(config, token);
   });
 
   client.interceptors.response.use(
@@ -47,30 +32,28 @@ export function createHttpClient(secureStorageRepo: SecureStorage) {
         );
       }
 
-      if (error.response?.status === 401 && !originalRequest._retry) {
-        if (isRefreshing) {
-          return new Promise((resolve, reject) => {
-            failedQueue.push(() => resolve(client(originalRequest)));
-            failedQueue.push(reject);
-          });
-        }
+      const authManager = authManagerInstance;
+      const canRefresh =
+        error.response?.status === 401 &&
+        originalRequest &&
+        !originalRequest._retry &&
+        originalRequest.url !== "/auth/refresh" &&
+        authManager;
 
+      if (canRefresh) {
         originalRequest._retry = true;
-        isRefreshing = true;
 
         try {
-          if (authManagerInstance) {
-            await authManagerInstance.refreshToken();
-            const newToken = await secureStorageRepo.getAccessToken();
+          await authManager.refreshToken();
+          const newToken = await secureStorageRepo.getAccessToken();
+
+          if (newToken) {
             originalRequest.headers.Authorization = `Bearer ${newToken}`;
-            processQueue();
-            return client(originalRequest);
           }
+
+          return client(originalRequest);
         } catch (refreshError) {
-          processQueue(refreshError);
           return Promise.reject(refreshError);
-        } finally {
-          isRefreshing = false;
         }
       }
 

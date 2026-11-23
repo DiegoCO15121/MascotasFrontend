@@ -11,13 +11,13 @@ export const useCreateComment = () => {
   return useMutation({
     mutationFn: async (data: CreateCommentDto) =>
       comment.createCommentUseCase.execute(data),
-    onSuccess: () => {
-
-      queryClient.invalidateQueries({ queryKey: ["comments"] });
-      queryClient.invalidateQueries({ queryKey: ["postById"] });
-
-      queryClient.refetchQueries({ queryKey: ["comments"] });
-      queryClient.refetchQueries({ queryKey: ["postById"] });
+    onSuccess: async (_response, variables) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["comments"] }),
+        queryClient.invalidateQueries({
+          queryKey: ["postById", variables.petPostId],
+        }),
+      ]);
     },
 
     onError: (error) => {

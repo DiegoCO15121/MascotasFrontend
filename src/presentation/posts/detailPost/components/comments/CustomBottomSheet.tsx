@@ -21,7 +21,7 @@ export default function CustomBottomSheet({
   postId,
 }: CustomBottomSheetProps) {
   const { currentComment, setCurrentComment } = useCurrentCommentStore();
-  const { control, submit, isValid, reset } = useSendMessage({
+  const { control, submit, isSubmitting, isValid, reset } = useSendMessage({
     postId,
     parentId: currentComment?.id,
   });
@@ -32,10 +32,11 @@ export default function CustomBottomSheet({
       props={props}
       control={control}
       isValid={isValid}
+      isSubmitting={isSubmitting}
       submit={submit}
     />
   ),
-  [control, submit]
+  [control, isSubmitting, isValid, submit]
 );
 
   return (

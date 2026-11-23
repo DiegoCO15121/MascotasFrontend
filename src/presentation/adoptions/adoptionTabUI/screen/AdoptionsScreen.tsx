@@ -14,11 +14,21 @@ import RequestContent from "../components/RequestContent";
 import { useGetMyReceivedAdoptionRequest } from "../../request/hooks/useGetMyReceivedAdoptionRequest";
 
 export default function AdoptionsScreen() {
-  const { data: myRequest, isLoading: isLoadingMyRequest } =
-    useGetMyAdoptionRequests({});
+  const {
+    data: myRequest,
+    fetchNextPage: fetchNextMyRequest,
+    hasNextPage: hasNextMyRequest,
+    isFetchingNextPage: isFetchingNextMyRequest,
+    isLoading: isLoadingMyRequest,
+  } = useGetMyAdoptionRequests({});
 
-  const { data: myReceivedRequest, isLoading: isLoadingMyReceviedRequest } =
-    useGetMyReceivedAdoptionRequest({});
+  const {
+    data: myReceivedRequest,
+    fetchNextPage: fetchNextReceivedRequest,
+    hasNextPage: hasNextReceivedRequest,
+    isFetchingNextPage: isFetchingNextReceivedRequest,
+    isLoading: isLoadingMyReceviedRequest,
+  } = useGetMyReceivedAdoptionRequest({});
 
   const allMyRequest = myRequest?.pages.flatMap((page) => page.data) ?? [];
 
@@ -44,7 +54,16 @@ export default function AdoptionsScreen() {
             <RequestContent
               data={allMyReceivedRequest}
               isLoading={isLoadingMyReceviedRequest}
+              isFetchingNextPage={isFetchingNextReceivedRequest}
               isMyRequest={false}
+              onEndReached={() => {
+                if (
+                  hasNextReceivedRequest &&
+                  !isFetchingNextReceivedRequest
+                ) {
+                  fetchNextReceivedRequest();
+                }
+              }}
             />
           </TabsContent>
 
@@ -52,7 +71,13 @@ export default function AdoptionsScreen() {
             <RequestContent
               data={allMyRequest}
               isLoading={isLoadingMyRequest}
+              isFetchingNextPage={isFetchingNextMyRequest}
               isMyRequest={true}
+              onEndReached={() => {
+                if (hasNextMyRequest && !isFetchingNextMyRequest) {
+                  fetchNextMyRequest();
+                }
+              }}
             />
           </TabsContent>
         </TabsContentWrapper>

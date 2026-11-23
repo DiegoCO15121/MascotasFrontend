@@ -1,10 +1,8 @@
 import { BREED_SPECIE } from "@/domain/breed/enum";
-import { POST_TYPE } from "@/domain/post/enums";
 import { PET_SEX, PET_SIZE } from "@/domain/shared/value-objects/pet";
 import { UpdatePostFormValuesType } from "./updatePost.type";
 
 export const updatePostDefaultValues: UpdatePostFormValuesType = {
-  postType: POST_TYPE.ADOPTION,
   specie: BREED_SPECIE.DOG,
   petName: "",
   yearOfBirth: "",
