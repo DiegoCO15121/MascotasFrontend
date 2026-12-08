@@ -30,11 +30,11 @@ export default function ConfirmEmailScreen() {
       </View>
 
       <View className="gap-y-4">
-        <Text className="text-3xl font-bold text-slate-700 text-center">
+        <Text className="text-3xl font-bold text-slate-700 dark:text-neutral-100 text-center">
           Verifica tu Email
         </Text>
 
-        <Text className="text-center text-xl text-slate-500">
+        <Text className="text-center text-xl text-slate-500 dark:text-neutral-400">
           Hemos mandado un código de verificación de 6 dígitos a tu correo. Por
           favor ingresalo para verificar tu cuenta.
         </Text>
@@ -52,7 +52,7 @@ export default function ConfirmEmailScreen() {
       </View>
 
       <View className="items-center gap-y-3">
-        <Text className="text-primary-color  bg-gray-200 py-1 px-2 rounded-xl font-bold">
+        <Text className="text-primary-color  bg-gray-200 dark:bg-neutral-800 py-1 px-2 rounded-xl font-bold">
           ¿No recibiste el código o este expiró?
         </Text>
 

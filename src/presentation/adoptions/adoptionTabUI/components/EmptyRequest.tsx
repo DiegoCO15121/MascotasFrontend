@@ -42,10 +42,10 @@ export default function EmptyRequest({ myRequest = false }: EmptyStateProps) {
         <View className="absolute bottom-2 left-0 w-2.5 h-2.5 rounded-full bg-primary-color" />
       </View>
 
-      <Text className="text-slate-700 text-2xl font-bold text-center mb-3 leading-tight">
+      <Text className="text-slate-700 dark:text-neutral-100 text-2xl font-bold text-center mb-3 leading-tight">
         {config.title}
       </Text>
-      <Text className="text-slate-500 text-sm text-center leading-relaxed max-w-xs">
+      <Text className="text-slate-500 dark:text-neutral-400 text-sm text-center leading-relaxed max-w-xs">
         {config.description}
       </Text>
 

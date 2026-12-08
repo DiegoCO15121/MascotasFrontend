@@ -39,7 +39,7 @@ const popoverStyle = tva({
 });
 
 const popoverArrowStyle = tva({
-  base: 'bg-white z-[1]  absolute overflow-hidden h-3.5 w-3.5 border-border dark:border-border/90',
+  base: 'bg-popover z-[1]  absolute overflow-hidden h-3.5 w-3.5 border-border dark:border-border/90',
   variants: {
     placement: {
       'top left':
@@ -79,7 +79,7 @@ const popoverCloseButtonStyle = tva({
 });
 
 const popoverContentStyle = tva({
-  base: 'bg-white text-popover-foreground rounded-lg overflow-hidden border border-border dark:border-border/10 shadow-md p-4 w-full max-w-xs web:pointer-events-auto',
+  base: 'bg-popover text-popover-foreground rounded-lg overflow-hidden border border-border dark:border-border/10 shadow-md p-4 w-full max-w-xs web:pointer-events-auto',
 });
 
 const popoverHeaderStyle = tva({

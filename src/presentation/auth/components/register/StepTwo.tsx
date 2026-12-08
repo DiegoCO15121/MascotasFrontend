@@ -32,7 +32,7 @@ export default function StepTwo() {
   return (
     <View className="gap-y-3">
       <View className="w-full h-70 gap-y-2">
-        <Text className="text-slate-500 font-bold">
+        <Text className="text-slate-500 dark:text-neutral-400 font-bold">
           Proporciona tu ubicación
         </Text>
 

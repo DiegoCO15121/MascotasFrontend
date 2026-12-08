@@ -91,7 +91,7 @@ export default function DetailPostScreen() {
               />
             </View>
 
-            <View className="bg-white rounded-xl p-10 gap-y-5">
+            <View className="bg-white dark:bg-neutral-900 rounded-xl p-10 gap-y-5">
               <View className="flex-row">
                 <Text
                   className={`rounded-full py-1 px-3 font-bold  text-center uppercase text-xl 
@@ -108,7 +108,7 @@ export default function DetailPostScreen() {
                 <Text className="text-primary-color text-lg font-black">
                   Descripción de la mascota:
                 </Text>
-                <Text className="text-lg text-slate-700 text-justify">
+                <Text className="text-lg text-slate-700 dark:text-neutral-100 text-justify">
                   {data.petPost.pet.description}
                 </Text>
               </View>
@@ -118,7 +118,7 @@ export default function DetailPostScreen() {
                   <Text className="text-primary-color text-lg font-black">
                     Detalles adicionales:
                   </Text>
-                  <Text className="text-lg text-slate-700 text-justify">
+                  <Text className="text-lg text-slate-700 dark:text-neutral-100 text-justify">
                     {data.petPost.lostPost.additionalInfo}
                   </Text>
                 </View>
@@ -126,16 +126,16 @@ export default function DetailPostScreen() {
 
               {isLostPost && (
                 <>
-                  <View className="border border-slate-200 w-full" />
+                  <View className="border border-slate-200 dark:border-neutral-800 w-full" />
 
                   <View>
                     <View className="flex-row items-center gap-1.5">
                       <Feather name="calendar" size={15} color="#94a3b8" />
 
-                      <Text className="text-slate-500 text-lg">
+                      <Text className="text-slate-500 dark:text-neutral-400 text-lg">
                         Ultimo visto:{" "}
                       </Text>
-                      <Text className="text-slate-500 text-lg">
+                      <Text className="text-slate-500 dark:text-neutral-400 text-lg">
                         {formatDate(data.petPost.lostPost?.lastSeenDate ?? "")}
                       </Text>
                     </View>
@@ -143,10 +143,10 @@ export default function DetailPostScreen() {
                     <View className="flex-row items-center gap-1.5">
                       <Feather name="clock" size={15} color="#94a3b8" />
 
-                      <Text className="text-slate-500 text-lg">
+                      <Text className="text-slate-500 dark:text-neutral-400 text-lg">
                         Ultima hora de visto:{" "}
                       </Text>
-                      <Text className="text-slate-500 text-lg">
+                      <Text className="text-slate-500 dark:text-neutral-400 text-lg">
                         {data.petPost.lostPost?.lastSeenTime} hrs
                       </Text>
                     </View>
@@ -159,10 +159,10 @@ export default function DetailPostScreen() {
                           color="#ebc454"
                         />
 
-                        <Text className="text-slate-500 text-lg">
+                        <Text className="text-slate-500 dark:text-neutral-400 text-lg">
                           Recompensa:{" "}
                         </Text>
-                        <Text className="text-slate-500 text-lg">
+                        <Text className="text-slate-500 dark:text-neutral-400 text-lg">
                           ${data.petPost.lostPost?.reward} MXN
                         </Text>
                       </View>
@@ -175,7 +175,7 @@ export default function DetailPostScreen() {
             <View className="flex-1 gap-y-7">
               <View className="gap-y-5">
                 <View className="flex-row items-center gap-x-5">
-                  <View className="size-17 rounded-full overflow-hidden bg-slate-100 shrink-0">
+                  <View className="size-17 rounded-full overflow-hidden bg-slate-100 dark:bg-neutral-950 shrink-0">
                     {data.petPost.user.profileImage ? (
                       <Image
                         source={{ uri: data.petPost.user.profileImage }}
@@ -188,7 +188,7 @@ export default function DetailPostScreen() {
                       </View>
                     )}
                   </View>
-                  <Text className="text-2xl text-slate-700 font-bold">
+                  <Text className="text-2xl text-slate-700 dark:text-neutral-100 font-bold">
                     Propietario:{" "}
                     {data.petPost.user.person
                       ? data.petPost.user.person.firstName
@@ -197,7 +197,7 @@ export default function DetailPostScreen() {
                 </View>
 
                 {data.petPost.user.shelter && (
-                  <Text className="text-slate-500 text-justify text-lg">
+                  <Text className="text-slate-500 dark:text-neutral-400 text-justify text-lg">
                     {data.petPost.user.shelter.description}
                   </Text>
                 )}
@@ -205,7 +205,7 @@ export default function DetailPostScreen() {
 
               <View className="gap-y-5">
                 <View>
-                  <Text className="text-slate-500 font-bold text-xl">
+                  <Text className="text-slate-500 dark:text-neutral-400 font-bold text-xl">
                     {!isLostPost
                       ? "Ubicación de adpción:"
                       : "Última ubicación conocida:"}
@@ -235,9 +235,9 @@ export default function DetailPostScreen() {
               </View>
             </View>
 
-            <View className="bg-white rounded-lg p-10 gap-y-10 flex-1">
+            <View className="bg-white dark:bg-neutral-900 rounded-lg p-10 gap-y-10 flex-1">
               <View className="gap-y-3">
-                <Text className="text-3xl font-black text-slate-700">
+                <Text className="text-3xl font-black text-slate-700 dark:text-neutral-100">
                   {data.petPost.pet.petName}
                 </Text>
                 <Text className="font-bold text-lg text-primary-color">

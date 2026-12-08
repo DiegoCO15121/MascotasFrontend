@@ -7,7 +7,7 @@ export default function NotificationButton() {
   const router = useRouter();
   return (
     <View
-      className="size-12 bg-gray-300 rounded-full 
+      className="size-12 bg-gray-300 dark:bg-neutral-700 rounded-full 
         overflow-hidden"
     >
       <Pressable

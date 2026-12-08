@@ -24,7 +24,7 @@ export function BreedDropdown({
 }: BreedDropdownProps) {
   return (
     <View
-      className="border border-slate-200 rounded-lg bg-white shadow-md overflow-hidden"
+      className="border border-slate-200 dark:border-neutral-800 rounded-lg bg-white dark:bg-neutral-900 shadow-md overflow-hidden"
       style={{ maxHeight: 220 }}
     >
       {isLoading ? (
@@ -52,7 +52,7 @@ export function BreedDropdown({
                   className={[
                     "flex-row items-center px-4 py-3 gap-x-3",
                     index !== data.length - 1
-                      ? "border-b border-slate-100"
+                      ? "border-b border-slate-100 dark:border-neutral-800"
                       : "",
                     isSelected ? "bg-blue-50" : "",
                   ].join(" ")}
@@ -62,7 +62,7 @@ export function BreedDropdown({
                       "flex-1 text-sm",
                       isSelected
                         ? "text-primary-color font-semibold"
-                        : "text-slate-700",
+                        : "text-slate-700 dark:text-neutral-100",
                     ].join(" ")}
                   >
                     {item.name}

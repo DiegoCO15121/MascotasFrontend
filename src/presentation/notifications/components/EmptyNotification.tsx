@@ -52,7 +52,7 @@ export default function EmptyNotifications() {
         </View>
       </Animated.View>
 
-      <Text className="text-gray-700 text-xl font-semibold text-center mb-2">
+      <Text className="text-gray-700 dark:text-neutral-100 text-xl font-semibold text-center mb-2">
         Sin notificaciones
       </Text>
 

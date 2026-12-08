@@ -14,14 +14,14 @@ export default function RequestLayout({ children }: PropsWithChildren) {
 
   return (
     <View className="my-10 gap-y-10 flex-1">
-      <Text className="text-3xl text-slate-700 font-bold">
+      <Text className="text-3xl text-slate-700 dark:text-neutral-100 font-bold">
         Solicita Adopción
       </Text>
 
       <Progress
         value={progress}
         orientation="horizontal"
-        className="bg-slate-300"
+        className="bg-slate-300 dark:bg-neutral-700"
       >
         <ProgressFilledTrack className="bg-primary-color" />
       </Progress>
@@ -35,7 +35,7 @@ export default function RequestLayout({ children }: PropsWithChildren) {
             >
               {progress === 0 ? "1" : progress === 33.33 ? "2" : "3"}
             </Text>
-            <Text className="text-slate-700 font-bold text-2xl">
+            <Text className="text-slate-700 dark:text-neutral-100 font-bold text-2xl">
               {progress === 0
                 ? "Entorno y Hogar"
                 : progress === 33.33

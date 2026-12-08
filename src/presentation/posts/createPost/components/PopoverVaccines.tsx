@@ -52,18 +52,18 @@ export default function PopoverVaccines({ specie }: PopoverVaccinesProps) {
             {specie === BREED_SPECIE.DOG ? (
               <>
                 <View className="flex-row gap-x-5 flex-1">
-                  <Text className="text-slate-700 shrink text-center">
+                  <Text className="text-slate-700 dark:text-neutral-100 shrink text-center">
                     • Moquillo
                   </Text>
-                  <Text className="text-slate-700 shrink text-center">
+                  <Text className="text-slate-700 dark:text-neutral-100 shrink text-center">
                     • Parvovirus
                   </Text>
                 </View>
                 <View className="flex-row gap-x-5 flex-1">
-                  <Text className="text-slate-700 shrink text-center">
+                  <Text className="text-slate-700 dark:text-neutral-100 shrink text-center">
                     • Adenovirus
                   </Text>
-                  <Text className="text-slate-700 shrink text-center">
+                  <Text className="text-slate-700 dark:text-neutral-100 shrink text-center">
                     • Rabia
                   </Text>
                 </View>
@@ -71,19 +71,19 @@ export default function PopoverVaccines({ specie }: PopoverVaccinesProps) {
             ) : (
               <>
                 <View className="flex-row gap-x-5 flex-1">
-                  <Text className="text-slate-700 shrink text-center">
+                  <Text className="text-slate-700 dark:text-neutral-100 shrink text-center">
                     • Panleucopenia felina
                   </Text>
-                  <Text className="text-slate-700 shrink text-center">
+                  <Text className="text-slate-700 dark:text-neutral-100 shrink text-center">
                     • Calicivirus felino
                   </Text>
                 </View>
 
                 <View className="flex-row gap-x-5 flex-1">
-                  <Text className="text-slate-700 shrink text-center">
+                  <Text className="text-slate-700 dark:text-neutral-100 shrink text-center">
                     • Herpesvirus felino
                   </Text>
-                  <Text className="text-slate-700 shrink text-center">
+                  <Text className="text-slate-700 dark:text-neutral-100 shrink text-center">
                     • Rabia
                   </Text>
                 </View>

@@ -1,50 +1,61 @@
-# Welcome to your Expo app 👋
+# Mascotas — App móvil
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App móvil para publicar mascotas perdidas y en adopción, comentar publicaciones y gestionar solicitudes de adopción. Hecha con **Expo / React Native** y una arquitectura por capas (dominio, aplicación, infraestructura, presentación).
 
-## Get started
+## Funcionalidades
 
-1. Install dependencies
+- Registro, inicio de sesión y confirmación de correo con código OTP.
+- Feed de mascotas perdidas y en adopción con filtros y mapa.
+- Crear, editar y eliminar publicaciones con fotos y ubicación.
+- Comentarios con respuestas anidadas.
+- Solicitudes de adopción por pasos y seguimiento de su estado.
+- Notificaciones push.
+- Modo claro / oscuro (botón en el encabezado, se guarda entre sesiones).
 
-   ```bash
-   npm install
-   ```
+## Stack
 
-2. Start the app
+| Área | Tecnología |
+| --- | --- |
+| App | Expo 54, React Native 0.81, Expo Router |
+| UI | NativeWind (Tailwind CSS), gluestack-ui |
+| Datos | Apollo Client (GraphQL), Axios (REST), TanStack Query |
+| Estado | Zustand |
+| Formularios y validación | React Hook Form, Zod |
+| Mapas | react-native-maps, Google Maps API |
 
-   ```bash
-   npx expo start
-   ```
+## Estructura
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── app/             # Rutas (Expo Router)
+├── domain/          # Entidades, contratos de repositorios, value objects
+├── application/     # Casos de uso
+├── infrastructure/  # Implementaciones REST / GraphQL, validación de respuestas
+├── presentation/    # Pantallas, componentes y hooks por funcionalidad
+├── core/            # Providers, cliente Apollo, contenedor de dependencias
+├── shared/          # UI y utilidades reutilizables
+└── store/           # Estado global (sesión, tema)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Cómo correrlo
 
-## Learn more
+Requiere Node 20+ y el backend del proyecto corriendo.
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm install
+cp .env.example .env   # y llena tus valores
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+La app usa módulos nativos (mapas, notificaciones), así que se recomienda un [development build](https://docs.expo.dev/develop/development-builds/introduction/) en lugar de Expo Go.
 
-## Join the community
+Para Android también necesitas tu propio `google-services.json` de Firebase en la raíz.
 
-Join our community of developers creating universal apps.
+## Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Comando | Qué hace |
+| --- | --- |
+| `npm start` | Inicia el servidor de desarrollo |
+| `npm run android` / `npm run ios` | Compila y abre la app nativa |
+| `npm test` | Corre las pruebas unitarias |
+| `npm run lint` | Revisa el código con ESLint |

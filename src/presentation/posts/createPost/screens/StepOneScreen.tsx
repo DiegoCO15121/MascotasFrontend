@@ -58,7 +58,7 @@ export default function StepOneScreen() {
             Crear Publicación
           </Text>
 
-          <Text className="text-center text-xl font-bold text-slate-700 uppercase">
+          <Text className="text-center text-xl font-bold text-slate-700 dark:text-neutral-100 uppercase">
             Datos Generales de la Mascota
           </Text>
 

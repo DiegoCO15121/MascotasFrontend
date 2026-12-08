@@ -17,7 +17,7 @@ export default function EmptyPosts({ isMyPosts = false }: Props) {
         />
       </View>
 
-      <Text className="text-slate-700 font-bold text-xl text-center mb-2">
+      <Text className="text-slate-700 dark:text-neutral-100 font-bold text-xl text-center mb-2">
         {isMyPosts ? "Sin publicaciones aún" : "No encontramos nada"}
       </Text>
 

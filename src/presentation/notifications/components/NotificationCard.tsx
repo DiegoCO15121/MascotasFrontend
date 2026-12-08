@@ -22,8 +22,8 @@ export default function NotificationCard({
       </View>
 
       <View className="gap-y-3  flex-1">
-        <Text className="text-2xl font-bold text-slate-700">{title}</Text>
-        <Text className="shrink text-slate-700">{body}</Text>
+        <Text className="text-2xl font-bold text-slate-700 dark:text-neutral-100">{title}</Text>
+        <Text className="shrink text-slate-700 dark:text-neutral-100">{body}</Text>
       </View>
     </View>
   );

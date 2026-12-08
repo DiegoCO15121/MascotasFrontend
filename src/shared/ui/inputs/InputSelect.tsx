@@ -30,7 +30,7 @@ export default function InputSelect({
 
   return (
     <View className="gap-y-2 ">
-      <Text className="text-slate-500 font-bold">{label}</Text>
+      <Text className="text-slate-500 dark:text-neutral-400 font-bold">{label}</Text>
       <Select
         key={value}
         selectedValue={value}
@@ -43,7 +43,7 @@ export default function InputSelect({
           size="md"
           className="flex flex-row justify-between border-slate-400!"
         >
-          <SelectInput className="text-slate-500" placeholder="Select option" />
+          <SelectInput className="text-slate-500 dark:text-neutral-400" placeholder="Select option" />
           <Entypo name="chevron-down" size={24} color="#62748e" />
         </SelectTrigger>
         <SelectPortal>

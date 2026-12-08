@@ -19,7 +19,7 @@ export default function CommentCard({ comment, onExpand }: CommentCardProps) {
       style={{ marginLeft: comment.depth * 20 }}
     >
       <View className="flex-row gap-x-5">
-        <View className="size-15 rounded-full overflow-hidden bg-slate-100 shrink-0">
+        <View className="size-15 rounded-full overflow-hidden bg-slate-100 dark:bg-neutral-950 shrink-0">
           {comment.profileImageUrl ? (
             <Image
               source={{ uri: comment.profileImageUrl }}
@@ -37,7 +37,7 @@ export default function CommentCard({ comment, onExpand }: CommentCardProps) {
           <Text className="text-primary-color font-bold text-md">
             {comment.userName}
           </Text>
-          <Text className="text-white text-[14px] shrink">
+          <Text className="text-foreground text-[14px] shrink">
             {comment.content}
           </Text>
         </View>

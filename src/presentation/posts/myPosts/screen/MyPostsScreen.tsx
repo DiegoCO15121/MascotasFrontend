@@ -61,7 +61,7 @@ export default function MyPostsScreen() {
         contentContainerStyle={{ paddingBottom: 30, gap: 20, paddingTop: 30 }}
         ListHeaderComponent={
           <View className="gap-y-6">
-            <Text className="text-slate-500 font-bold text-xl">Filtros</Text>
+            <Text className="text-slate-500 dark:text-neutral-400 font-bold text-xl">Filtros</Text>
 
             <Filters value={filter} onChange={setFilter} />
           </View>

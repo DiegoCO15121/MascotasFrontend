@@ -8,12 +8,8 @@ export const useRegisterPushToken = () => {
     mutationFn: async (token: string) =>
       notification.registerPushTokenUseCase.execute(token),
 
-    onSuccess: () => {
-console.log('pushToken enviado correctamente')
-    },
-
     onError: (error) => {
-      console.log(error);
+      console.error(error);
     },
   });
 };

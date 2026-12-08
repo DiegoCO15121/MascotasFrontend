@@ -38,8 +38,7 @@ export const useCreateAdoptionRequest = () => {
       router.replace("/adoption");
     },
 
-    onError: (error) => {
-      console.log(error);
+    onError: () => {
       showToast({
         title: "Error al enviar la petición",
         type: "error",
