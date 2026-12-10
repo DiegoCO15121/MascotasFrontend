@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "491008166697",
+    "project_id": "masacuatas-4d2c9",
+    "storage_bucket": "masacuatas-4d2c9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:491008166697:android:c37e247c619041aa924538",
+        "android_client_info": {
+          "package_name": "com.diego_gco.mapsplatformapikeymascotas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIKg8RoPNYvCTk-ZnuQKtVFNxLEdWz8x4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,5 @@
+mutation RegisterPushToken($registerPushTokenInput: RegisterPushTokenInput!) {
+  registerPushToken(registerPushTokenInput: $registerPushTokenInput) {
+    id
+  }
+}

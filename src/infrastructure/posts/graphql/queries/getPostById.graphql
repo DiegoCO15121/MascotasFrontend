@@ -1,0 +1,52 @@
+query PetPostDetails($petPostDetailsId: String!) {
+  petPostDetails(id: $petPostDetailsId) {
+   
+    petPost {
+      id
+      postType
+      petName
+      yearOfBirth
+      breed {
+        name
+        specie
+        id
+      }
+      user {
+        id
+        profileImageUrl
+        person {
+          firstName
+          lastName
+        }
+        shelter {
+          name
+          description
+        }
+      }
+      location {
+        latitude
+        longitude
+      }
+      sex
+      size
+      description
+      color
+      isSterilized
+      isVaccinated
+      images {
+        url
+      }
+      commentCount
+      lostPost {
+        lastSeenDate
+        lastSeenTime
+        additionalInfo
+        reward
+      }
+    }
+    canRequestAdoption {
+      canRequest
+      reason
+    }
+  }
+}

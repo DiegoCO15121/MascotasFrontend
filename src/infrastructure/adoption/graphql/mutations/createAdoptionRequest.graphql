@@ -1,0 +1,6 @@
+mutation CreateAdoptionRequest($createAdoptionRequestInput: CreateAdoptionRequestInput!) {
+  createAdoptionRequest(createAdoptionRequestInput: $createAdoptionRequestInput) {
+    id
+    status
+  }
+}

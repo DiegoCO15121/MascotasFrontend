@@ -1,0 +1,30 @@
+mutation UpdatePost($updatePostId: ID!, $updatePostInput: UpdatePetPostInput!) {
+  updatePost(id: $updatePostId, updatePostInput: $updatePostInput) {
+    id
+      postType
+      petName
+      yearOfBirth
+      breed {
+        name
+        specie
+        id
+      }
+      user {
+        id
+      }
+      location {
+        latitude
+        longitude
+      }
+      sex
+      size
+      description
+      color
+      isSterilized
+      isVaccinated
+      images {
+        url
+      }
+    commentCount
+  }
+}

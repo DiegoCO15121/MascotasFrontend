@@ -1,4 +1,5 @@
-import React from "react";
+import Feather from "@expo/vector-icons/Feather";
+import React, { useState } from "react";
 import {
   type Control,
   type FieldValues,
@@ -13,17 +14,20 @@ import {
   FormControlLabel,
   FormControlLabelText,
 } from "../gluestack/form-control";
-import { Input, InputField } from "../gluestack/input";
+import { Input, InputField, InputIcon, InputSlot } from "../gluestack/input";
+import { Textarea, TextareaInput } from "../gluestack/textarea";
+import { KeyboardTypeOptions } from "react-native";
 
 export type InputFormProps<T extends FieldValues> = {
   label: string;
-  placeholder: string;
+  placeholder?: string;
   name: Path<T>;
   control: Control<T>;
-  isInvalid: boolean;
   type?: "text" | "password";
   required?: string;
-  validate?: (password: string) => string | true;
+  validate?: (value: string) => string | true;
+  textArea?: boolean;
+  keyboardType?: KeyboardTypeOptions;
 };
 
 export default function InputForm<T extends FieldValues>({
@@ -32,31 +36,79 @@ export default function InputForm<T extends FieldValues>({
   placeholder,
   control,
   name,
-  isInvalid,
   required,
   validate,
+  textArea = false,
+  keyboardType,
 }: InputFormProps<T>) {
   const {
     field: { value, onChange },
     fieldState: { error },
   } = useController({ name, control, rules: { required, validate } });
+
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
-    <FormControl isInvalid={isInvalid}>
+    <FormControl isInvalid={!!error}>
       <View className="gap-y-1">
         <FormControlLabel>
-          <FormControlLabelText className="text-slate-500">
+          <FormControlLabelText className="text-slate-500 dark:text-neutral-400 font-bold text-lg text-justify">
             {label}
           </FormControlLabelText>
         </FormControlLabel>
 
-        <Input>
-          <InputField
-            type={type}
-            placeholder={placeholder}
-            value={value}
-            onChangeText={onChange}
-          />
-        </Input>
+        {!textArea ? (
+          <>
+            <Input className="p-1 border-slate-500">
+              <InputField
+                type={
+                  type === "password"
+                    ? showPassword
+                      ? "text"
+                      : "password"
+                    : type
+                }
+                placeholder={placeholder}
+                value={value}
+                onChangeText={onChange}
+                keyboardType={keyboardType}
+              />
+              {type === "password" && (
+                <InputSlot onPress={() => setShowPassword((prev) => !prev)}>
+                  <InputIcon
+                    as={() =>
+                      showPassword ? (
+                        <Feather
+                          name="eye"
+                          size={22}
+                          color="black"
+                          className="pr-4"
+                        />
+                      ) : (
+                        <Feather
+                          name="eye-off"
+                          size={22}
+                          color="black"
+                          className="pr-4"
+                        />
+                      )
+                    }
+                  />
+                </InputSlot>
+              )}
+            </Input>
+          </>
+        ) : (
+          <>
+            <Textarea className="border-slate-500">
+              <TextareaInput
+                placeholder={placeholder}
+                onChangeText={onChange}
+                value={value}
+              />
+            </Textarea>
+          </>
+        )}
 
         <FormControlError>
           <FormControlErrorText>{error?.message}</FormControlErrorText>

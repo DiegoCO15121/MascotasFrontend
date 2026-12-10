@@ -1,15 +1,14 @@
-import SocialMediaButtons from "@/shared/ui/buttons/SocialMediaButtons";
-import StandarButton from "@/shared/ui/buttons/StandarButton";
+import { SocialMediaButtons } from "@/shared/ui/buttons";
+import LoginForm from "../components/LoginForm";
 import { Link } from "expo-router";
 import React from "react";
 import { Image, Text, View } from "react-native";
-import LoginForm from "../components/LoginForm";
 
 export default function LoginScreen() {
   return (
-    <View className="h-screen gap-y-10">
+    <View className="gap-y-10">
       <View className="gap-y-7 mt-10">
-        <Text className="text-3xl text-center font-bold text-slate-700">
+        <Text className="text-3xl text-center font-bold text-slate-700 dark:text-neutral-100">
           ¡Bienvenido de nuevo!
         </Text>
 
@@ -20,31 +19,29 @@ export default function LoginScreen() {
           />
         </View>
 
-        <Text className=" text-2xl text-center text-slate-700">
+        <Text className=" text-2xl text-center text-slate-700 dark:text-neutral-100">
           Adopta a un amigo peludo
         </Text>
       </View>
 
       <View className="gap-y-6">
         <LoginForm />
-
-        <StandarButton text="Inciar Sesión" />
       </View>
 
-      <View className="relative">
-        <View className="border border-slate-200 w-full " />
+      {/* <View className="relative">
+        <View className="border border-slate-200 dark:border-neutral-800 w-full " />
         <Text
-          className="bg-slate-100 text-slate-500 absolute self-center-safe 
+          className="bg-slate-100 dark:bg-neutral-950 text-slate-500 dark:text-neutral-400 absolute self-center-safe 
         -translate-y-3 px-2 rounded-xl uppercase "
         >
           O continúa con
         </Text>
       </View>
 
-      <SocialMediaButtons />
+      <SocialMediaButtons /> */}
 
       <View className="flex flex-row gap-x-2 justify-center">
-        <Text className="text-slate-700">¿No tienes una cuenta?</Text>
+        <Text className="text-slate-700 dark:text-neutral-100">¿No tienes una cuenta?</Text>
 
         <Link href={"/auth/register"}>
           <Text className="text-primary-color underline">Crear Cuenta</Text>

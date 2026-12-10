@@ -1,0 +1,6 @@
+mutation CreateComment($createCommentInput: CreateCommentInput!) {
+  createComment(createCommentInput: $createCommentInput) {
+    success
+    message
+  }
+}
