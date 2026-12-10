@@ -14,7 +14,7 @@ export default function MyProfileButton({
 
   return (
     <View
-      className="size-15 bg-gray-300 rounded-full 
+      className="size-15 bg-gray-300 dark:bg-neutral-700 rounded-full 
         outline-2 outline-primary-color outline-offset-1
         overflow-hidden"
      

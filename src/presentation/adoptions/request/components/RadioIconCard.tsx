@@ -56,7 +56,7 @@ export default function RadioIconCard<T extends FieldValues>({
     <FormControl isInvalid={!!error}>
       <View className="gap-y-2">
         <FormControlLabel>
-          <FormControlLabelText className="text-slate-500 font-bold text-lg text-justify">
+          <FormControlLabelText className="text-slate-500 dark:text-neutral-400 font-bold text-lg text-justify">
             {label}
           </FormControlLabelText>
         </FormControlLabel>
@@ -73,7 +73,7 @@ export default function RadioIconCard<T extends FieldValues>({
               <Radio
                 value={item.value}
                 key={item.value}
-                className={`bg-white rounded-full flex-1 p-4 gap-y-2 justify-center flex-col
+                className={`bg-white dark:bg-neutral-900 rounded-full flex-1 p-4 gap-y-2 justify-center flex-col
                 ${value === item.value ? "bg-primary-color" : ""}`}
               >
                 {Icon && item.iconName && (
@@ -85,7 +85,7 @@ export default function RadioIconCard<T extends FieldValues>({
                 )}
 
                 <RadioLabel
-                  className={`text-slate-700 font-bold text-md text-center
+                  className={`text-slate-700 dark:text-neutral-100 font-bold text-md text-center
                   ${value === item.value ? "text-white" : ""}`}
                 >
                   {item.label}

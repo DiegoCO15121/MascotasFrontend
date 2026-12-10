@@ -61,7 +61,7 @@ export default function StepThreeScreen() {
     >
       <ScrollView>
         <View className="flex-1 gap-y-8 h-auto my-10">
-          <Text className="text-center text-xl font-bold text-slate-700 uppercase shrink">
+          <Text className="text-center text-xl font-bold text-slate-700 dark:text-neutral-100 uppercase shrink">
             Datos Específicos de la publicación
           </Text>
 

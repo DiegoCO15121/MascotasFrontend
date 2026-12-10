@@ -17,13 +17,13 @@ export default function UbicationButton({
 }: UbicationButtonProps) {
   return (
     <View className="gap-y-2">
-      <Text className="text-slate-500 font-bold">{label}</Text>
+      <Text className="text-slate-500 dark:text-neutral-400 font-bold">{label}</Text>
       <Pressable
         onPress={onPress}
-        className="bg-slate-200 border border-slate-500 rounded-lg p-4 justify-center"
+        className="bg-slate-200 dark:bg-neutral-800 border border-slate-500 rounded-lg p-4 justify-center"
       >
         {!isLoading ? (
-          <Text className="text-slate-700 font-black text-center shrink">
+          <Text className="text-slate-700 dark:text-neutral-100 font-black text-center shrink">
             {currentLocation}
           </Text>
         ) : (

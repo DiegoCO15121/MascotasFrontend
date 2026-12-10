@@ -19,7 +19,7 @@ export default function FilterSlot({
   return (
     <View
       className={`p-3 rounded-lg shadow-lg flex-row gap-x-2 border-2 border-primary-color/30 ${
-        condition ? "bg-primary-color" : "bg-neutral-100"
+        condition ? "bg-primary-color" : "bg-neutral-100 dark:bg-neutral-800"
       }`}
     >
       <Ionicons

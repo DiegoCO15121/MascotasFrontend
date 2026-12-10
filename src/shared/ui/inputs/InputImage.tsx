@@ -21,7 +21,7 @@ export default function InputImage({
   return (
     <View className="gap-y-3">
       <View
-        className={`bg-gray-300  mx-auto 
+        className={`bg-gray-300 dark:bg-neutral-700  mx-auto 
         outline-4 outline-dashed outline-slate-500 outline-offset-3 
         overflow-hidden ${variants[variant]}`}
       >
@@ -41,7 +41,7 @@ export default function InputImage({
         </Pressable>
       </View>
 
-      <Text className="text-center text-lg text-slate-500 font-bold">
+      <Text className="text-center text-lg text-slate-500 dark:text-neutral-400 font-bold">
         {!value
           ? isProfilePicture
             ? "Sube tu Foto de Perfil"

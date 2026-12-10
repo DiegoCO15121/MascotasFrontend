@@ -67,7 +67,7 @@ export default function BreedSearchInput<T extends FieldValues>({
     <FormControl isInvalid={!!error}>
       <View className="w-full gap-y-1">
         <FormControlLabel>
-          <FormControlLabelText className="text-slate-500">
+          <FormControlLabelText className="text-slate-500 dark:text-neutral-400">
             {label}
           </FormControlLabelText>
         </FormControlLabel>

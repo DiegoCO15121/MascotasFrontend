@@ -13,8 +13,8 @@ export default function UserInformationCard({
   iconName,
 }: UserInformationCardProps) {
   return (
-    <View className="bg-slate-200 rounded-full p-3 flex-row gap-x-3 items-center">
-      <View className="bg-white rounded-full p-3 justify-center items-center">
+    <View className="bg-slate-200 dark:bg-neutral-800 rounded-full p-3 flex-row gap-x-3 items-center">
+      <View className="bg-white dark:bg-neutral-900 rounded-full p-3 justify-center items-center">
         <MaterialIcons name={iconName} size={20} color={'#007595'} />
       </View>
 

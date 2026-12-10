@@ -18,7 +18,6 @@ export default function RehydrateSessionProvider({
         await auth.refreshSessionUseCase.execute();
         setAuth(true);
       } catch (error) {
-        console.log("ERROR REFRESH:", error);
         setAuth(false);
       } finally {
         setIsLoading(false);

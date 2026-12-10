@@ -27,7 +27,7 @@ export const STATUS_CONFIG: Record<REQUEST_STATUS, StatusConfig > = {
   },
   CANCELLED: {
     label: "Cancelado",
-    badge: "bg-gray-200 border border-gray-800",
+    badge: "bg-gray-200 dark:bg-neutral-800 border border-gray-800",
     iconColor: "#64748b",
     transitions: [], 
   },
@@ -37,5 +37,5 @@ export const STATUS_TEXT_COLOR: Record<REQUEST_STATUS, string> = {
   PENDING: "text-amber-600",
   APPROVED: "text-emerald-600",
   REJECTED: "text-red-600",
-  CANCELLED: "text-slate-500",
+  CANCELLED: "text-slate-500 dark:text-neutral-400",
 };

@@ -38,11 +38,11 @@ export default function RegisterScreen() {
       <ScrollView>
         <View className="flex-1 gap-y-10 my-10">
           <View className="gap-y-3 ">
-            <Text className="text-3xl text-center font-bold text-slate-700">
+            <Text className="text-3xl text-center font-bold text-slate-700 dark:text-neutral-100">
               Crea tu Cuenta
             </Text>
 
-            <Text className=" text-center text-lg text-slate-500">
+            <Text className=" text-center text-lg text-slate-500 dark:text-neutral-400">
               Únete a nuestra comunidad y encuentra a tu nuevo mejor amigo hoy.
             </Text>
           </View>
@@ -73,9 +73,9 @@ export default function RegisterScreen() {
 
           <View className="gap-y-10">
             {/* <View className="relative">
-              <View className="border border-slate-200 w-full " />
+              <View className="border border-slate-200 dark:border-neutral-800 w-full " />
               <Text
-                className="bg-slate-100 text-slate-500 absolute self-center-safe 
+                className="bg-slate-100 dark:bg-neutral-950 text-slate-500 dark:text-neutral-400 absolute self-center-safe 
                         -translate-y-3 px-2 rounded-xl uppercase "
               >
                 O regístrare con

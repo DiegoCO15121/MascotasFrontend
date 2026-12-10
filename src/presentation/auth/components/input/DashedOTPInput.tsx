@@ -54,11 +54,11 @@ export default function DashedOTPInput({
 function Slot({ char, isActive, hasFakeCaret }: SlotProps) {
   return (
     <View
-      className="w-12 h-12 mx-2 items-center justify-center bg-gray-200 border-primary-color 
+      className="w-12 h-12 mx-2 items-center justify-center bg-gray-200 dark:bg-neutral-800 border-primary-color 
     border-b-2 rounded-lg shadow-md"
     >
       {char !== null && (
-        <Text className="text-3xl font-medium text-slate-500">{char}</Text>
+        <Text className="text-3xl font-medium text-slate-500 dark:text-neutral-400">{char}</Text>
       )}
       {hasFakeCaret && <FakeCaret />}
       <View

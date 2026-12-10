@@ -48,7 +48,7 @@ export function SearchInputRow({
         placeholderTextColor="#94a3b8"
         onFocus={onFocus}
         onBlur={onBlur}
-        className="flex-1 text-slate-800 text-base py-1"
+        className="flex-1 text-slate-800 dark:text-neutral-100 text-base py-1"
         autoCapitalize="none"
         autoCorrect={false}
       />

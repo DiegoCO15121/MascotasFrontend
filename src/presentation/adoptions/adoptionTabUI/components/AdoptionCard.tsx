@@ -30,8 +30,8 @@ const statusConfig = {
     outline: "outline-amber-300",
   },
   [REQUEST_STATUS.CANCELLED]: {
-    badge: "bg-slate-100 text-slate-500",
-    dot: "bg-slate-300",
+    badge: "bg-slate-100 dark:bg-neutral-950 text-slate-500 dark:text-neutral-400",
+    dot: "bg-slate-300 dark:bg-neutral-700",
     outline: "outline-slate-200",
   },
 };
@@ -58,10 +58,10 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
       className="active:opacity-75"
     >
       <View
-        className={`flex-row bg-white rounded-2xl outline-3 outline-dashed ${config.outline} 
+        className={`flex-row bg-white dark:bg-neutral-900 rounded-2xl outline-3 outline-dashed ${config.outline} 
     items-center px-4 py-4 gap-x-4 shadow-sm shadow-slate-200`}
       >
-        <View className="size-17 rounded-full overflow-hidden bg-slate-100 shrink-0">
+        <View className="size-17 rounded-full overflow-hidden bg-slate-100 dark:bg-neutral-950 shrink-0">
           {profileImg ? (
             <Image
               source={{ uri: profileImg }}
@@ -80,14 +80,14 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
             {label}
           </Text>
           <Text
-            className="text-slate-800 font-semibold text-md leading-tight"
+            className="text-slate-800 dark:text-neutral-100 font-semibold text-md leading-tight"
             numberOfLines={1}
           >
             {displayName}
           </Text>
           <View className="flex-row items-center gap-x-1 mt-0.5">
             <FontAwesome name="paw" size={12} color="#62748e" />
-            <Text className="text-md text-slate-500" numberOfLines={1}>
+            <Text className="text-md text-slate-500 dark:text-neutral-400" numberOfLines={1}>
               {data.petPost.petName}
             </Text>
           </View>
@@ -97,7 +97,7 @@ export default function AdoptionCard({ isMyRequest, data }: AdoptionCardProps) {
           className={`flex-row items-center gap-x-1.5 px-2.5 py-1.5 rounded-xl ${config.badge}`}
         >
           <View className={`size-2 rounded-full ${config.dot}`} />
-          <Text className="text-md font-semibold capitalize text-slate-700">
+          <Text className="text-md font-semibold capitalize text-slate-700 dark:text-neutral-100">
             {translateAdoptionStatus(data.status)}
           </Text>
         </View>

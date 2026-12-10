@@ -73,14 +73,14 @@ export default function AdoptionDetailScreen() {
     return (
       <ScrollView>
         <View className="gap-y-15 flex-1 mb-10">
-        <View className="gap-y-5 bg-white px-5 py-7 rounded-xl">
+        <View className="gap-y-5 bg-white dark:bg-neutral-900 px-5 py-7 rounded-xl">
           <View className="flex-row justify-between items-center">
-            <Text className="text-slate-500 font-semibold">
+            <Text className="text-slate-500 dark:text-neutral-400 font-semibold">
               {data.createdAt.toLocaleDateString()}
             </Text>
 
-            <View className="flex-row gap-x-2 rounded-full p-2 bg-slate-200">
-              <Text className="font-bold text-slate-700">Estado:</Text>
+            <View className="flex-row gap-x-2 rounded-full p-2 bg-slate-200 dark:bg-neutral-800">
+              <Text className="font-bold text-slate-700 dark:text-neutral-100">Estado:</Text>
               <Text className="text-cyan-700 font-bold">
                 {translateAdoptionStatus(data.status)}
               </Text>
@@ -95,7 +95,7 @@ export default function AdoptionDetailScreen() {
             <View className="gap-y-7">
               <View className="flex-row justify-between items-center">
                 <View>
-                  <Text className="text-2xl text-slate-700 font-bold">
+                  <Text className="text-2xl text-slate-700 dark:text-neutral-100 font-bold">
                     {data.petPost.petName}
                   </Text>
                   <Text className="text-xl text-cyan-700 font-semibold">
@@ -118,7 +118,7 @@ export default function AdoptionDetailScreen() {
                 )}
               </View>
 
-              <Text className="text-slate-700 text-justify">
+              <Text className="text-slate-700 dark:text-neutral-100 text-justify">
                 {data.petPost.description}
               </Text>
             </View>
@@ -126,7 +126,7 @@ export default function AdoptionDetailScreen() {
         </View>
 
         <View className="gap-y-5">
-          <Text className="text-2xl text-slate-700 font-bold">
+          <Text className="text-2xl text-slate-700 dark:text-neutral-100 font-bold">
             {isMyRequest ? "El Dueño" : "El Aplicante"}
           </Text>
 
@@ -144,14 +144,14 @@ export default function AdoptionDetailScreen() {
             )}
 
             <View>
-              <Text className="text-slate-700 text-xl font-bold">
+              <Text className="text-slate-700 dark:text-neutral-100 text-xl font-bold">
                 {isMyRequest ? owner.displayName : requester.displayName}
               </Text>
 
               {!isMyRequest && (
                 <View className="flex-row gap-x-1">
-                  <Text className="text-slate-500">Solicitud enviada:</Text>
-                  <Text className="text-slate-500">
+                  <Text className="text-slate-500 dark:text-neutral-400">Solicitud enviada:</Text>
+                  <Text className="text-slate-500 dark:text-neutral-400">
                     {data.createdAt.toLocaleDateString()}
                   </Text>
                 </View>
@@ -178,9 +178,9 @@ export default function AdoptionDetailScreen() {
           </View>
         </View>
 
-        <View className="gap-y-5 bg-white px-5 py-7 rounded-xl">
+        <View className="gap-y-5 bg-white dark:bg-neutral-900 px-5 py-7 rounded-xl">
           <View>
-            <Text className="text-2xl text-slate-700 font-bold">
+            <Text className="text-2xl text-slate-700 dark:text-neutral-100 font-bold">
               Datos de Aplicación
             </Text>
             <Text className="text-md text-slate-400 font-semibold">

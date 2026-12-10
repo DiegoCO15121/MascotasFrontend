@@ -13,7 +13,7 @@ export default function FieldValue({
     );
   }
   return (
-    <Text className="text-slate-700" style={{ fontSize: 13 }}>
+    <Text className="text-slate-700 dark:text-neutral-100" style={{ fontSize: 13 }}>
       {String(value)}
     </Text>
   );

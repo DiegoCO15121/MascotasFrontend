@@ -90,7 +90,7 @@ export default function Feed() {
               <Text className="bg-red-200 rounded-full py-1 px-3 text-red-800 font-bold max-w-3/12 text-center">
                 Urgencia
               </Text>
-              <Text className="text-xl font-semibold text-slate-700">
+              <Text className="text-xl font-semibold text-slate-700 dark:text-neutral-100">
                 Recientemente Pérdidos
               </Text>
               <FlatList
@@ -122,9 +122,9 @@ export default function Feed() {
               }} */
               />
             </View>
-            <View className="border border-slate-200 w-full" />
+            <View className="border border-slate-200 dark:border-neutral-800 w-full" />
 
-            <Text className="text-slate-500 font-bold text-xl">Filtros</Text>
+            <Text className="text-slate-500 dark:text-neutral-400 font-bold text-xl">Filtros</Text>
 
             <Filters value={filter} onChange={setFilter} />
           </View>

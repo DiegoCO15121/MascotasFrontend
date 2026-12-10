@@ -40,7 +40,7 @@ export default function NotificationsScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingBottom: 30, gap: 20 }}
         ListHeaderComponent={
-          <Text className="text-2xl font-bold text-slate-500">
+          <Text className="text-2xl font-bold text-slate-500 dark:text-neutral-400">
             Actualizaciones para ti
           </Text>
         }

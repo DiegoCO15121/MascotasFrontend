@@ -29,13 +29,13 @@ export default function EditPostScreen() {
         />
       </View>
 
-      <View className="flex-row items-start gap-x-3 bg-white rounded-xl p-4 mx-4">
+      <View className="flex-row items-start gap-x-3 bg-white dark:bg-neutral-900 rounded-xl p-4 mx-4">
         <AntDesign name="info-circle" size={24} color="#59168b" />
         <View className="flex-1">
           <Text className="font-medium text-xl text-purple-900">
             Mantén tu post actualizado
           </Text>
-          <Text className="text-md text-gray-500 mt-0.5 leading-relaxed">
+          <Text className="text-md text-gray-500 dark:text-neutral-400 mt-0.5 leading-relaxed">
             {data?.petPost.postType === POST_TYPE.LOST
               ? "Cuanta más información proveas, más fácil será encontrar a tu mascota"
               : "Cuanta más información proveas, más fácil será adoptar a tu mascota"}
@@ -44,7 +44,7 @@ export default function EditPostScreen() {
       </View>
 
       <View className="gap-y-5">
-        <Text className="text-xl text-slate-500 font-bold">Secciones</Text>
+        <Text className="text-xl text-slate-500 dark:text-neutral-400 font-bold">Secciones</Text>
         <Accordion
           type="single"
           isCollapsible={true}

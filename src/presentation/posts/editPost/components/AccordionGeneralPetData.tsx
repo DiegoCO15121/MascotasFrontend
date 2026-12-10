@@ -53,7 +53,7 @@ export default function AccordionGeneralPetData() {
           /> */}
 
           <View className="gap-x-1">
-            <Text className="text-slate-700 font-bold text-md">
+            <Text className="text-slate-700 dark:text-neutral-100 font-bold text-md">
               Tipo de post:
             </Text>
             <Text

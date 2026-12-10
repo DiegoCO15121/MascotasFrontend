@@ -50,7 +50,7 @@ export default function InputDateTime<T extends FieldValues>({
     <FormControl isInvalid={!!error}>
       <View className="gap-y-1">
         <FormControlLabel>
-          <FormControlLabelText className="text-slate-500 font-bold">
+          <FormControlLabelText className="text-slate-500 dark:text-neutral-400 font-bold">
             {label}
           </FormControlLabelText>
         </FormControlLabel>

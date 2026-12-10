@@ -28,7 +28,7 @@ export default function MiniCard({ data }: MiniCardProps) {
       style={({ pressed }) => ({ opacity: pressed ? 0.96 : 1 })}
       
     >
-      <View className="w-70 rounded-2xl bg-white ">
+      <View className="w-70 rounded-2xl bg-white dark:bg-neutral-900 ">
         <View className="w-full h-40 relative">
           <Image
             source={{ uri: data.images[0] }}
@@ -57,7 +57,7 @@ export default function MiniCard({ data }: MiniCardProps) {
 
         <View className="px-2.5 pt-2.5 pb-3">
           <Text
-            className="text-slate-900 text-md font-bold mb-1.5"
+            className="text-slate-900 dark:text-neutral-100 text-md font-bold mb-1.5"
             numberOfLines={1}
           >
             {data.pet.petName}
@@ -66,7 +66,7 @@ export default function MiniCard({ data }: MiniCardProps) {
           <View className="flex-row items-center gap-1.5 mb-1">
             <Feather name="map-pin" size={12} color="#94a3b8" />
             <Text
-              className="text-slate-500 text-md flex-1 shrink"
+              className="text-slate-500 dark:text-neutral-400 text-md flex-1 shrink"
               numberOfLines={2}
             >
               {addressData?.address ?? "Cargando..."}
@@ -75,7 +75,7 @@ export default function MiniCard({ data }: MiniCardProps) {
 
           <View className="flex-row items-center gap-1.5">
             <Feather name="calendar" size={12} color="#94a3b8" />
-            <Text className="text-slate-500 text-md">
+            <Text className="text-slate-500 dark:text-neutral-400 text-md">
               {formatDate(data.lostPost?.lastSeenDate ?? "")}
             </Text>
           </View>
@@ -89,8 +89,8 @@ export default function MiniCard({ data }: MiniCardProps) {
               </View>
             ) : null}
             {data.pet.breed ? (
-              <View className="bg-slate-100 rounded-full px-2 py-0.5">
-                <Text className="text-slate-600 text-xs font-semibold">
+              <View className="bg-slate-100 dark:bg-neutral-950 rounded-full px-2 py-0.5">
+                <Text className="text-slate-600 dark:text-neutral-400 text-xs font-semibold">
                   {formatBreedSpecie(data.pet.breed.specie)}
                 </Text>
               </View>

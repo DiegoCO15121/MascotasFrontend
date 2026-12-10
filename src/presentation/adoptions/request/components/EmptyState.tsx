@@ -10,7 +10,7 @@ export default function EmptyState({ isMyRequest }: { isMyRequest: boolean }) {
       </View>
 
     
-      <Text className="text-xl font-bold text-gray-800 text-center">
+      <Text className="text-xl font-bold text-gray-800 dark:text-neutral-100 text-center">
         {isMyRequest
           ? "Aún no has hecho solicitudes"
           : "No tienes aplicaciones recibidas"}

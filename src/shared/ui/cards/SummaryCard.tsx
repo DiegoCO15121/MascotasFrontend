@@ -35,9 +35,9 @@ export default function SummaryCard({
       }
       android_ripple={{ color: "rgba(0,0,0,0.06)" }}
       style={({ pressed }) => ({ opacity: pressed ? 0.96 : 1 })}
-      className="bg-white rounded-2xl shadow-md"
+      className="bg-white dark:bg-neutral-900 rounded-2xl shadow-md"
     >
-      <View className="rounded-2xl overflow-hidden border border-neutral-100 shadow-sm">
+      <View className="rounded-2xl overflow-hidden border border-neutral-100 dark:border-neutral-800 shadow-sm">
         <View className="h-60 bg-slate-800 relative">
           {data.images ? (
             <Image
@@ -97,25 +97,25 @@ export default function SummaryCard({
 
       <View className="px-3.5 pt-3 pb-3.5">
         <View className="flex-row gap-2 mb-3">
-          <View className="flex-1 bg-neutral-100 rounded-xl px-3 py-2">
-            <Text className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">
+          <View className="flex-1 bg-neutral-100 dark:bg-neutral-800 rounded-xl px-3 py-2">
+            <Text className="text-[10px] text-slate-500 dark:text-neutral-400 uppercase tracking-wider mb-0.5">
               Raza
             </Text>
-            <Text className="text-[13px] font-medium text-slate-700 leading-tight">
+            <Text className="text-[13px] font-medium text-slate-700 dark:text-neutral-100 leading-tight">
               {data.pet.breed.name}
             </Text>
           </View>
-          <View className="flex-1 bg-neutral-100 rounded-xl px-3 py-2">
-            <Text className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">
+          <View className="flex-1 bg-neutral-100 dark:bg-neutral-800 rounded-xl px-3 py-2">
+            <Text className="text-[10px] text-slate-500 dark:text-neutral-400 uppercase tracking-wider mb-0.5">
               Nacimiento
             </Text>
-            <Text className="text-[13px] font-medium text-slate-700">
+            <Text className="text-[13px] font-medium text-slate-700 dark:text-neutral-100">
               {data.pet.yearOfBirth}
             </Text>
           </View>
         </View>
 
-        <View className="h-px bg-neutral-100 mb-3" />
+        <View className="h-px bg-neutral-100 dark:bg-neutral-800 mb-3" />
 
         <View className="flex-row items-center">
           {/* <View className="flex-row items-center gap-2">

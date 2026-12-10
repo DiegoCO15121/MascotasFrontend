@@ -17,9 +17,9 @@ function CarouselSlide({ item, bottomData }: { item: string; bottomData?: string
   const [hasError, setHasError] = useState(false);
 
   return (
-    <View className="flex-1 rounded-xl overflow-hidden mx-1 bg-gray-100" style={{ elevation: 4, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.12, shadowRadius: 6 }}>
+    <View className="flex-1 rounded-xl overflow-hidden mx-1 bg-gray-100 dark:bg-neutral-800" style={{ elevation: 4, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.12, shadowRadius: 6 }}>
       {hasError ? (
-        <View className="flex-1 justify-center items-center gap-2 bg-gray-100">
+        <View className="flex-1 justify-center items-center gap-2 bg-gray-100 dark:bg-neutral-800">
           <Feather name="image" size={40} color="#aaa" />
           <Text className="text-sm text-gray-400 font-medium">Imagen no disponible</Text>
         </View>
@@ -63,7 +63,7 @@ export default function CarouselComponent({ images, bottomData }: CarouselCompon
           {images.map((_, index) => (
             <View
               key={index}
-              className={`h-1.5 rounded-full ${index === activeIndex ? "w-4.5 bg-gray-800" : "w-1.5 bg-gray-300"}`}
+              className={`h-1.5 rounded-full ${index === activeIndex ? "w-4.5 bg-gray-800" : "w-1.5 bg-gray-300 dark:bg-neutral-700"}`}
             />
           ))}
         </View>

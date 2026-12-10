@@ -67,7 +67,7 @@ export default function StepTwoScreen() {
     >
       <ScrollView keyboardShouldPersistTaps="always">
         <View className="flex-1 gap-y-10  my-10">
-          <Text className="text-center text-xl font-bold text-slate-700 uppercase shrink">
+          <Text className="text-center text-xl font-bold text-slate-700 dark:text-neutral-100 uppercase shrink">
             Datos Específicos de la Mascota
           </Text>
 

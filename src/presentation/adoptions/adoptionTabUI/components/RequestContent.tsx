@@ -52,7 +52,7 @@ export default function RequestContent({
               {isMyRequest? 'Mis Aplicaciones' : 'Mis Solicitudes'}
             </Text>
           </View> */}
-          <Text className="text-slate-500 text-md text-center">
+          <Text className="text-slate-500 dark:text-neutral-400 text-md text-center">
             {isMyRequest
               ? "En esta sección puedes ver las aplicaciones que has hecho para adoptar mascotas."
               : "En esta sección puedes ver las solicitudes que te hacen para adoptar a tus mascotas."}

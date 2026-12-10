@@ -47,7 +47,7 @@ const tabsTriggerStyle = tva({
 });
 
 const tabsTriggerTextStyle = tva({
-  base: 'text-slate-700  data-[selected=true]:text-foreground font-bold data-[hover=true]:text-foreground/90 ',
+  base: 'text-slate-700 dark:text-neutral-100  data-[selected=true]:text-foreground font-bold data-[hover=true]:text-foreground/90 ',
  
 });
 
@@ -69,7 +69,7 @@ const tabsIndicatorStyle = tva({
   parentVariants: {
     variant: {
       underlined: 'border-b  border-primary',
-      filled: 'bg-white z-20  rounded-lg',
+      filled: 'bg-white dark:bg-neutral-900 z-20  rounded-lg',
     },
   },
 });

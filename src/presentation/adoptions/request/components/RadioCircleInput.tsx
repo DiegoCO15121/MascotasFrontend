@@ -46,7 +46,7 @@ export default function RadioCircleInput<T extends FieldValues>({
     <FormControl isInvalid={!!error}>
       <View className="gap-y-2">
         <FormControlLabel>
-          <FormControlLabelText className="text-slate-500 font-bold text-lg ">
+          <FormControlLabelText className="text-slate-500 dark:text-neutral-400 font-bold text-lg ">
             {label}
           </FormControlLabelText>
         </FormControlLabel>
@@ -56,7 +56,7 @@ export default function RadioCircleInput<T extends FieldValues>({
             <Radio
               value={item.value}
               key={item.value}
-              className="bg-white rounded-full p-4 gap-x-5"
+              className="bg-white dark:bg-neutral-900 rounded-full p-4 gap-x-5"
             >
               <RadioIndicator className="bg-white! border border-gray-400!">
                 <RadioIcon
@@ -64,7 +64,7 @@ export default function RadioCircleInput<T extends FieldValues>({
                 />
               </RadioIndicator>
 
-              <RadioLabel className="text-slate-700 font-bold text-md">
+              <RadioLabel className="text-slate-700 dark:text-neutral-100 font-bold text-md">
                 {item.label}
               </RadioLabel>
             </Radio>

@@ -7,7 +7,7 @@ export default function RecentlyLostEmpty() {
       <View className="bg-red-50 rounded-full p-4 mb-1">
         <Ionicons name="alert-circle-outline" size={28} color="#f87171" />
       </View>
-      <Text className="text-slate-600 font-semibold text-base text-center">
+      <Text className="text-slate-600 dark:text-neutral-400 font-semibold text-base text-center">
         Sin urgencias recientes
       </Text>
       <Text className="text-slate-400 text-xs text-center leading-4 max-w-xs">

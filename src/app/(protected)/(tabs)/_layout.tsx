@@ -2,19 +2,21 @@ import CustomTabBarButton from "@/shared/ui/buttons/CustomTabBarButton";
 import TabsNavigationHeader from "@/shared/ui/headers/TabsNavigationHeader";
 import AppLayoutShell from "@/shared/ui/layouts/AppLayoutShell";
 import {
-  Entypo,
   FontAwesome,
   MaterialCommunityIcons,
   MaterialIcons,
 } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import { useThemeStore } from "@/store/theme.store";
 
-export default function _layout() {
+export default function TabsLayout() {
+  const isDark = useThemeStore((s) => s.mode === "dark");
+
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: "#80c8ed",
-        tabBarInactiveTintColor: "#45556c",
+        tabBarInactiveTintColor: isDark ? "#a1a1a1" : "#45556c",
         header: () => <TabsNavigationHeader />,
       }}
       screenLayout={({ children }) => (
